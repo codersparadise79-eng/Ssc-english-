@@ -1,22 +1,431 @@
 [
-  {"id":"sy-01","d":1,"q":"ABANDON","o":["Adopt","Desert","Keep","Support"],"a":1,"e":"Abandon = to leave completely; desert."},
-  {"id":"sy-02","d":1,"q":"BENEVOLENT","o":["Kind","Cruel","Selfish","Angry"],"a":0,"e":"Benevolent = well-meaning and kindly."},
-  {"id":"sy-03","d":1,"q":"CANDID","o":["Secretive","Shy","Frank","Polite"],"a":2,"e":"Candid = truthful and straightforward; frank."},
-  {"id":"sy-04","d":1,"q":"DILIGENT","o":["Lazy","Careless","Clever","Hardworking"],"a":3,"e":"Diligent = showing care and steady effort; hardworking."},
-  {"id":"sy-05","d":2,"q":"EMINENT","o":["Distinguished","Ordinary","Wealthy","Arrogant"],"a":0,"e":"Eminent = famous and respected; distinguished."},
-  {"id":"sy-06","d":2,"q":"FRUGAL","o":["Wasteful","Thrifty","Greedy","Rich"],"a":1,"e":"Frugal = economical with money or food; thrifty."},
-  {"id":"sy-07","d":2,"q":"GREGARIOUS","o":["Lonely","Talkative","Sociable","Quarrelsome"],"a":2,"e":"Gregarious = fond of company; sociable."},
-  {"id":"sy-08","d":1,"q":"HOSTILE","o":["Friendly","Calm","Helpful","Unfriendly"],"a":3,"e":"Hostile = unfriendly; antagonistic."},
-  {"id":"sy-09","d":2,"q":"IMPECCABLE","o":["Flawless","Faulty","Impatient","Ordinary"],"a":0,"e":"Impeccable = without fault; flawless."},
-  {"id":"sy-10","d":1,"q":"JUBILANT","o":["Sad","Joyful","Tired","Nervous"],"a":1,"e":"Jubilant = feeling great happiness, especially after success."},
-  {"id":"sy-11","d":2,"q":"LUCID","o":["Confusing","Dark","Clear","Lengthy"],"a":2,"e":"Lucid = expressed clearly; easy to understand."},
-  {"id":"sy-12","d":2,"q":"METICULOUS","o":["Careless","Hasty","Generous","Painstaking"],"a":3,"e":"Meticulous = showing great attention to detail; painstaking."},
-  {"id":"sy-13","d":1,"q":"OBSOLETE","o":["Outdated","Modern","Useful","Rare"],"a":0,"e":"Obsolete = no longer produced or used; outdated."},
-  {"id":"sy-14","d":2,"q":"PRAGMATIC","o":["Idealistic","Practical","Theoretical","Emotional"],"a":1,"e":"Pragmatic = dealing with things sensibly and realistically; practical."},
-  {"id":"sy-15","d":3,"q":"RETICENT","o":["Talkative","Bold","Reserved","Rude"],"a":2,"e":"Reticent = not revealing one's thoughts readily; reserved."},
-  {"id":"sy-16","d":2,"q":"SCRUTINIZE","o":["Ignore","Overlook","Praise","Examine"],"a":3,"e":"Scrutinize = to examine closely and thoroughly."},
-  {"id":"sy-17","d":1,"q":"TRANQUIL","o":["Calm","Noisy","Busy","Angry"],"a":0,"e":"Tranquil = free from disturbance; calm."},
-  {"id":"sy-18","d":2,"q":"VINDICTIVE","o":["Forgiving","Revengeful","Generous","Sincere"],"a":1,"e":"Vindictive = having a strong desire for revenge."},
-  {"id":"sy-19","d":1,"q":"ZEAL","o":["Laziness","Fear","Enthusiasm","Doubt"],"a":2,"e":"Zeal = great energy or enthusiasm for a cause."},
-  {"id":"sy-20","d":2,"q":"OMINOUS","o":["Hopeful","Pleasant","Harmless","Threatening"],"a":3,"e":"Ominous = suggesting that something bad will happen; threatening."}
+ {
+  "id": "sy-01",
+  "d": 1,
+  "q": "ABANDON",
+  "o": [
+   "Adopt",
+   "Desert",
+   "Keep",
+   "Support"
+  ],
+  "a": 1,
+  "e": "Abandon = to leave completely; desert."
+ },
+ {
+  "id": "sy-02",
+  "d": 1,
+  "q": "BENEVOLENT",
+  "o": [
+   "Kind",
+   "Cruel",
+   "Selfish",
+   "Angry"
+  ],
+  "a": 0,
+  "e": "Benevolent = well-meaning and kindly."
+ },
+ {
+  "id": "sy-03",
+  "d": 1,
+  "q": "CANDID",
+  "o": [
+   "Secretive",
+   "Shy",
+   "Frank",
+   "Polite"
+  ],
+  "a": 2,
+  "e": "Candid = truthful and straightforward; frank."
+ },
+ {
+  "id": "sy-04",
+  "d": 1,
+  "q": "DILIGENT",
+  "o": [
+   "Lazy",
+   "Careless",
+   "Clever",
+   "Hardworking"
+  ],
+  "a": 3,
+  "e": "Diligent = showing care and steady effort; hardworking."
+ },
+ {
+  "id": "sy-05",
+  "d": 2,
+  "q": "EMINENT",
+  "o": [
+   "Distinguished",
+   "Ordinary",
+   "Wealthy",
+   "Arrogant"
+  ],
+  "a": 0,
+  "e": "Eminent = famous and respected; distinguished."
+ },
+ {
+  "id": "sy-06",
+  "d": 2,
+  "q": "FRUGAL",
+  "o": [
+   "Wasteful",
+   "Thrifty",
+   "Greedy",
+   "Rich"
+  ],
+  "a": 1,
+  "e": "Frugal = economical with money or food; thrifty."
+ },
+ {
+  "id": "sy-07",
+  "d": 2,
+  "q": "GREGARIOUS",
+  "o": [
+   "Lonely",
+   "Talkative",
+   "Sociable",
+   "Quarrelsome"
+  ],
+  "a": 2,
+  "e": "Gregarious = fond of company; sociable."
+ },
+ {
+  "id": "sy-08",
+  "d": 1,
+  "q": "HOSTILE",
+  "o": [
+   "Friendly",
+   "Calm",
+   "Helpful",
+   "Unfriendly"
+  ],
+  "a": 3,
+  "e": "Hostile = unfriendly; antagonistic."
+ },
+ {
+  "id": "sy-09",
+  "d": 2,
+  "q": "IMPECCABLE",
+  "o": [
+   "Flawless",
+   "Faulty",
+   "Impatient",
+   "Ordinary"
+  ],
+  "a": 0,
+  "e": "Impeccable = without fault; flawless."
+ },
+ {
+  "id": "sy-10",
+  "d": 1,
+  "q": "JUBILANT",
+  "o": [
+   "Sad",
+   "Joyful",
+   "Tired",
+   "Nervous"
+  ],
+  "a": 1,
+  "e": "Jubilant = feeling great happiness, especially after success."
+ },
+ {
+  "id": "sy-11",
+  "d": 2,
+  "q": "LUCID",
+  "o": [
+   "Confusing",
+   "Dark",
+   "Clear",
+   "Lengthy"
+  ],
+  "a": 2,
+  "e": "Lucid = expressed clearly; easy to understand."
+ },
+ {
+  "id": "sy-12",
+  "d": 2,
+  "q": "METICULOUS",
+  "o": [
+   "Careless",
+   "Hasty",
+   "Generous",
+   "Painstaking"
+  ],
+  "a": 3,
+  "e": "Meticulous = showing great attention to detail; painstaking."
+ },
+ {
+  "id": "sy-13",
+  "d": 1,
+  "q": "OBSOLETE",
+  "o": [
+   "Outdated",
+   "Modern",
+   "Useful",
+   "Rare"
+  ],
+  "a": 0,
+  "e": "Obsolete = no longer produced or used; outdated."
+ },
+ {
+  "id": "sy-14",
+  "d": 2,
+  "q": "PRAGMATIC",
+  "o": [
+   "Idealistic",
+   "Practical",
+   "Theoretical",
+   "Emotional"
+  ],
+  "a": 1,
+  "e": "Pragmatic = dealing with things sensibly and realistically; practical."
+ },
+ {
+  "id": "sy-15",
+  "d": 3,
+  "q": "RETICENT",
+  "o": [
+   "Talkative",
+   "Bold",
+   "Reserved",
+   "Rude"
+  ],
+  "a": 2,
+  "e": "Reticent = not revealing one's thoughts readily; reserved."
+ },
+ {
+  "id": "sy-16",
+  "d": 2,
+  "q": "SCRUTINIZE",
+  "o": [
+   "Ignore",
+   "Overlook",
+   "Praise",
+   "Examine"
+  ],
+  "a": 3,
+  "e": "Scrutinize = to examine closely and thoroughly."
+ },
+ {
+  "id": "sy-17",
+  "d": 1,
+  "q": "TRANQUIL",
+  "o": [
+   "Calm",
+   "Noisy",
+   "Busy",
+   "Angry"
+  ],
+  "a": 0,
+  "e": "Tranquil = free from disturbance; calm."
+ },
+ {
+  "id": "sy-18",
+  "d": 2,
+  "q": "VINDICTIVE",
+  "o": [
+   "Forgiving",
+   "Revengeful",
+   "Generous",
+   "Sincere"
+  ],
+  "a": 1,
+  "e": "Vindictive = having a strong desire for revenge."
+ },
+ {
+  "id": "sy-19",
+  "d": 1,
+  "q": "ZEAL",
+  "o": [
+   "Laziness",
+   "Fear",
+   "Enthusiasm",
+   "Doubt"
+  ],
+  "a": 2,
+  "e": "Zeal = great energy or enthusiasm for a cause."
+ },
+ {
+  "id": "sy-20",
+  "d": 2,
+  "q": "OMINOUS",
+  "o": [
+   "Hopeful",
+   "Pleasant",
+   "Harmless",
+   "Threatening"
+  ],
+  "a": 3,
+  "e": "Ominous = suggesting that something bad will happen; threatening."
+ },
+ {
+  "id": "sy-21",
+  "d": 3,
+  "q": "OBSEQUIOUS",
+  "o": [
+   "Arrogant",
+   "Servile",
+   "Generous",
+   "Cautious"
+  ],
+  "a": 1,
+  "e": "Obsequious = too eager to please or obey; servile."
+ },
+ {
+  "id": "sy-22",
+  "d": 3,
+  "q": "SANGUINE",
+  "o": [
+   "Gloomy",
+   "Angry",
+   "Optimistic",
+   "Timid"
+  ],
+  "a": 2,
+  "e": "Sanguine = cheerfully optimistic, especially in a difficult situation."
+ },
+ {
+  "id": "sy-23",
+  "d": 3,
+  "q": "LACONIC",
+  "o": [
+   "Talkative",
+   "Lazy",
+   "Rude",
+   "Concise"
+  ],
+  "a": 3,
+  "e": "Laconic = using very few words; concise."
+ },
+ {
+  "id": "sy-24",
+  "d": 2,
+  "q": "OSTENTATIOUS",
+  "o": [
+   "Showy",
+   "Modest",
+   "Hidden",
+   "Humble"
+  ],
+  "a": 0,
+  "e": "Ostentatious = designed to impress or attract notice; showy."
+ },
+ {
+  "id": "sy-25",
+  "d": 3,
+  "q": "PERNICIOUS",
+  "o": [
+   "Beneficial",
+   "Harmful",
+   "Precious",
+   "Careless"
+  ],
+  "a": 1,
+  "e": "Pernicious = having a harmful effect, especially gradually."
+ },
+ {
+  "id": "sy-26",
+  "d": 2,
+  "q": "SAGACIOUS",
+  "o": [
+   "Foolish",
+   "Sad",
+   "Wise",
+   "Greedy"
+  ],
+  "a": 2,
+  "e": "Sagacious = having good judgement; wise."
+ },
+ {
+  "id": "sy-27",
+  "d": 3,
+  "q": "INDIGENT",
+  "o": [
+   "Wealthy",
+   "Lazy",
+   "Angry",
+   "Poor"
+  ],
+  "a": 3,
+  "e": "Indigent = very poor. (Do not confuse with 'indolent' = lazy.)"
+ },
+ {
+  "id": "sy-28",
+  "d": 3,
+  "q": "ALACRITY",
+  "o": [
+   "Eagerness",
+   "Reluctance",
+   "Sorrow",
+   "Anger"
+  ],
+  "a": 0,
+  "e": "Alacrity = cheerful readiness or eagerness."
+ },
+ {
+  "id": "sy-29",
+  "d": 2,
+  "q": "CAPRICIOUS",
+  "o": [
+   "Steady",
+   "Unpredictable",
+   "Generous",
+   "Careful"
+  ],
+  "a": 1,
+  "e": "Capricious = given to sudden changes of mood or behaviour; unpredictable."
+ },
+ {
+  "id": "sy-30",
+  "d": 3,
+  "q": "ABSTRUSE",
+  "o": [
+   "Simple",
+   "Obvious",
+   "Obscure",
+   "Brief"
+  ],
+  "a": 2,
+  "e": "Abstruse = difficult to understand; obscure."
+ },
+ {
+  "id": "sy-31",
+  "d": 2,
+  "q": "MAGNANIMOUS",
+  "o": [
+   "Petty",
+   "Huge",
+   "Proud",
+   "Generous"
+  ],
+  "a": 3,
+  "e": "Magnanimous = generous and forgiving, especially towards a rival."
+ },
+ {
+  "id": "sy-32",
+  "d": 1,
+  "q": "AMIABLE",
+  "o": [
+   "Friendly",
+   "Hostile",
+   "Clever",
+   "Shy"
+  ],
+  "a": 0,
+  "e": "Amiable = pleasant and friendly."
+ },
+ {
+  "id": "sy-33",
+  "d": 2,
+  "q": "FERVENT",
+  "o": [
+   "Indifferent",
+   "Passionate",
+   "Calm",
+   "Weak"
+  ],
+  "a": 1,
+  "e": "Fervent = having or showing strong, passionate feeling."
+ }
 ]

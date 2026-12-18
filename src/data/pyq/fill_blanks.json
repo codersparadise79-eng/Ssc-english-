@@ -1,0 +1,2402 @@
+[
+ {
+  "id": "pin-fi-1",
+  "d": 2,
+  "q": "Select the correct option. The tiny rabbit kept staring at them with ________ eyes.",
+  "o": [
+   "Luminous",
+   "Dry",
+   "Stationary",
+   "Transparent"
+  ],
+  "a": 0,
+  "e": "'Luminous' means shining or glowing, which suits eyes that stare in the dark.",
+  "src": "SSC CGL Tier-II (19/01/2026)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-2",
+  "d": 2,
+  "q": "Fill in the blank with the appropriate article. There was hardly ________ hope left after repeated attempts.",
+  "o": [
+   "a",
+   "an",
+   "the",
+   "no article"
+  ],
+  "a": 3,
+  "e": "'Hope' here is an uncountable abstract noun, so no article is used: 'hardly hope left' (more naturally 'hardly any hope').",
+  "src": "SSC CPO 09/12/2025 (1st Shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-3",
+  "d": 3,
+  "q": "Fill in the blank with the appropriate article. Had she shown ________ foresight to predict such consequences, the outcome of the plan could have changed significantly.",
+  "o": [
+   "a",
+   "an",
+   "the",
+   "no article"
+  ],
+  "a": 2,
+  "e": "'The' is used before a quality defined by what follows: 'the foresight to predict such consequences'.",
+  "src": "SSC CPO 09/12/2025 (1st Shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-5",
+  "d": 1,
+  "q": "Choose the correct adverb to complete the sentence: “To avoid missing the deadline, Riya finished the work ______.”",
+  "o": [
+   "hurried",
+   "hurrying",
+   "hurry",
+   "hurriedly"
+  ],
+  "a": 3,
+  "e": "An adverb is needed to describe how she finished: 'hurriedly'.",
+  "src": "SSC CPO 10/12/2025 (1st Shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-26",
+  "d": 1,
+  "q": "Neither of the biscuits you gave me _________ chocolate chips.",
+  "o": [
+   "contain",
+   "are contained",
+   "is contain",
+   "contains"
+  ],
+  "a": 3,
+  "e": "'Neither of' takes a singular verb: 'contains'.",
+  "src": "SSC CHSL Tier II (02/11/2023)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-27",
+  "d": 1,
+  "q": "Mohnish and Ravi _______ to Canada next month.",
+  "o": [
+   "are moving",
+   "is moving",
+   "has moving",
+   "has move"
+  ],
+  "a": 0,
+  "e": "A plural subject with a planned future action takes the present continuous: 'are moving'.",
+  "src": "SSC CHSL Tier II (02/11/2023)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-28",
+  "d": 1,
+  "q": "The war _______ badly damaged the country’s infrastructure.",
+  "o": [
+   "has",
+   "have",
+   "was",
+   "is"
+  ],
+  "a": 0,
+  "e": "A singular subject in the present perfect takes 'has': 'The war has badly damaged...'.",
+  "src": "SSC CHSL Tier II (10/01/2024)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-29",
+  "d": 1,
+  "q": "The small coffee shop at the end of the road is____________.",
+  "o": [
+   "our",
+   "my",
+   "mine",
+   "their"
+  ],
+  "a": 2,
+  "e": "At the end of a sentence (no noun after it), use the possessive pronoun 'mine'.",
+  "src": "SSC CPO Tier II (08/01/2024)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-30",
+  "d": 3,
+  "q": "She was so busy ______writing that when the maid came ______she didn’t hear her.",
+  "o": [
+   "in, in",
+   "at, up",
+   "with, by",
+   "to, in"
+  ],
+  "a": 0,
+  "e": "Exam grammar uses 'busy in + -ing' (also 'busy writing'), and 'came in' means entered.",
+  "src": "SSC CPO Tier II (08/01/2024)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-31",
+  "d": 1,
+  "q": "Hurry up ! There’s still ________ work left to do.",
+  "o": [
+   "lot",
+   "much",
+   "whole",
+   "many"
+  ],
+  "a": 1,
+  "e": "'Work' is uncountable, so use 'much': 'much work left'.",
+  "src": "SSC CPO Tier II (08/01/2024)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-33",
+  "d": 2,
+  "q": "(Ø= No article) ______year ago, Arihant decided to join______ NCC.",
+  "o": [
+   "A; an",
+   "The; Ø",
+   "The; a",
+   "A; the"
+  ],
+  "a": 3,
+  "e": "'Year' starts with a consonant sound ('a year'), and names of organisations like the NCC take 'the'.",
+  "src": "SSC CHSL 11/08/2023 (1st Shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-34",
+  "d": 1,
+  "q": "She is _____ a peacock in the blue satin saree",
+  "o": [
+   "very beautiful as",
+   "so beautiful as",
+   "as beautiful as",
+   "beautiful like"
+  ],
+  "a": 2,
+  "e": "Comparisons of equality use 'as ... as': 'as beautiful as a peacock'.",
+  "src": "SSC CGL 14/07/2023 (1st shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-35",
+  "d": 2,
+  "q": "She reminds me always that I _________ to be a little more careful.",
+  "o": [
+   "had",
+   "have",
+   "must",
+   "has"
+  ],
+  "a": 1,
+  "e": "'Reminds' is present, so the obligation is present too: 'I have to be a little more careful'.",
+  "src": "SSC CGL 14/07/2023 (2nd shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-36",
+  "d": 1,
+  "q": "Meenakshi sweeps the ball excellently when she ________ an off - spin delivery.",
+  "o": [
+   "will get",
+   "has got",
+   "got",
+   "gets"
+  ],
+  "a": 3,
+  "e": "A habitual action takes the simple present: 'when she gets an off-spin delivery'.",
+  "src": "SSC CGL 20/07/2023 (2nd shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-38",
+  "d": 2,
+  "q": "One is sure _______ what one sees.",
+  "o": [
+   "about",
+   "with",
+   "around",
+   "without"
+  ],
+  "a": 0,
+  "e": "'Sure about' (or 'sure of') means certain about something.",
+  "src": "SSC Higher Secondary 28/06/2023 (Shift 2)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-40",
+  "d": 3,
+  "q": "The humour of the gods is cruel; or________ they see more than we do.",
+  "o": [
+   "unlikely",
+   "odds",
+   "perhaps",
+   "however"
+  ],
+  "a": 2,
+  "e": "'Perhaps' expresses uncertainty, matching the idea that the gods may simply see more than we do.",
+  "src": "SSC CHSL 21/03/2023 (4th Shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-41",
+  "d": 1,
+  "q": "We decided to _______ as we were missing him a lot.",
+  "o": [
+   "give a visit",
+   "take a visit",
+   "bring in a visit",
+   "pay him a visit"
+  ],
+  "a": 3,
+  "e": "The idiom is 'pay someone a visit'.",
+  "src": "SSC CGL 03/12/2022 (1st Shift)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-42",
+  "d": 1,
+  "q": "The mystery behind the extinction of the dinosaurs______obscure.",
+  "o": [
+   "is still",
+   "are still",
+   "be still",
+   "being still"
+  ],
+  "a": 0,
+  "e": "The subject 'The mystery' is singular: 'is still obscure'.",
+  "src": "SSC MTS 21/07/2022 (Afternoon)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-43",
+  "d": 2,
+  "q": "She swallowed _____________ her breakfast in a hurry.",
+  "o": [
+   "in",
+   "up",
+   "into",
+   "down"
+  ],
+  "a": 3,
+  "e": "'Swallow down' means to eat or drink something quickly.",
+  "src": "SSC CHSL 07/06/2022 (Evening)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-44",
+  "d": 2,
+  "q": "Their idea of a holiday ______ at a luxury resort.",
+  "o": [
+   "is relax",
+   "is relaxed",
+   "is to relaxing",
+   "is relaxing"
+  ],
+  "a": 3,
+  "e": "'Is' + '-ing' (a gerund as complement): 'Their idea of a holiday is relaxing at a luxury resort'.",
+  "src": "SSC CGL 11/04/2022 (Evening)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-45",
+  "d": 1,
+  "q": "All is calm now ______ the heart of Paris due to the lock-down.",
+  "o": [
+   "in",
+   "at",
+   "on",
+   "by"
+  ],
+  "a": 0,
+  "e": "'In' is used for a position inside an area: 'in the heart of Paris'.",
+  "src": "SSC CGL Tier-II (03/02/2022)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-46",
+  "d": 1,
+  "q": "Doctors and nurses who are treating COVID-19 patients are finding it difficult ______ long working hours.",
+  "o": [
+   "for manage with",
+   "to cope with",
+   "to service for",
+   "to carry on"
+  ],
+  "a": 1,
+  "e": "'Cope with' means to deal with a difficult situation: 'difficult to cope with long working hours'.",
+  "src": "SSC CHSL 11/08/2021 (Morning)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-47",
+  "d": 1,
+  "q": "The Allies ______ the war in 1945.",
+  "o": [
+   "won",
+   "win",
+   "have won",
+   "were winning"
+  ],
+  "a": 0,
+  "e": "A completed past event with a date takes the simple past: 'won the war in 1945'.",
+  "src": "SSC CPO Tier II (26/07/2021)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-48",
+  "d": 2,
+  "q": "I request the favour of ______ granting me two days’ leave.",
+  "o": [
+   "your",
+   "yours",
+   "you",
+   "yourself"
+  ],
+  "a": 0,
+  "e": "Before the gerund 'granting', use the possessive: 'the favour of your granting me leave'.",
+  "src": "SSC CPO Tier II (26/07/2021)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-49",
+  "d": 3,
+  "q": "There ______ no porters on the platform, he had to carry his luggage himself.",
+  "o": [
+   "going",
+   "being",
+   "having",
+   "been"
+  ],
+  "a": 1,
+  "e": "An absolute phrase gives the reason: 'There being no porters ..., he had to carry his luggage himself'.",
+  "src": "SSC CGL Tier-II (18/11/2020)",
+  "k": "pyq"
+ },
+ {
+  "id": "pin-fi-50",
+  "d": 2,
+  "q": "______ of these boys is doing anything worthwhile.",
+  "o": [
+   "Either",
+   "Each",
+   "None",
+   "Both"
+  ],
+  "a": 2,
+  "e": "'None' means not one, matching the negative idea that no boy is doing anything worthwhile.",
+  "src": "SSC CPO 12/12/2019 (Morning)",
+  "k": "pyq"
+ },
+ {
+  "id": "cgl-168",
+  "d": 1,
+  "q": "She has a strong _____ of responsibility.",
+  "o": [
+   "idea",
+   "belief",
+   "sense",
+   "view"
+  ],
+  "a": 2,
+  "e": "The collocation is 'a strong sense of responsibility'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-169",
+  "d": 2,
+  "q": "The manuscript was replete with obscure references, many of_____ baffled reviewers.",
+  "o": [
+   "whom",
+   "which",
+   "them",
+   "those"
+  ],
+  "a": 1,
+  "e": "For things ('obscure references'), the relative pronoun is 'which': 'many of which baffled reviewers'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-170",
+  "d": 1,
+  "q": "The scholar's interpretation was based on a_____ understanding of the philosophy.",
+  "o": [
+   "superficial",
+   "supperficial",
+   "supurficial",
+   "supperficiall"
+  ],
+  "a": 0,
+  "e": "The correct spelling is 'superficial'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-171",
+  "d": 2,
+  "q": "_____ famous poem 'Ode to a Nightingale' is by _____ Romantic poet John Keats.",
+  "o": [
+   "The,the",
+   "An,the",
+   "A,the",
+   "A,a"
+  ],
+  "a": 2,
+  "e": "'Famous' begins with a consonant sound ('a'), and 'the' is used before a known description of a person ('the Romantic poet').",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-172",
+  "d": 1,
+  "q": "No sooner had he entered the room_____ the fire alarm went off.",
+  "o": [
+   "when",
+   "than",
+   "but",
+   "and then"
+  ],
+  "a": 1,
+  "e": "'No sooner' is always followed by 'than'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-173",
+  "d": 2,
+  "q": "No sooner_____ the findings published than critics began questioning their legitimacy.",
+  "o": [
+   "was",
+   "had",
+   "were",
+   "have"
+  ],
+  "a": 2,
+  "e": "'Findings' is plural and passive: 'No sooner were the findings published than...'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-175",
+  "d": 3,
+  "q": "The artifact was notable not merely for its age but also for the_____ with which it was preserved.",
+  "o": [
+   "meticulousness",
+   "velocity",
+   "brevity",
+   "severity"
+  ],
+  "a": 0,
+  "e": "'Meticulousness' means great care with details, which fits how an artifact is preserved.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-176",
+  "d": 2,
+  "q": "The finance minister's statement was laden with caveats, none of ______were explained.\"",
+  "o": [
+   "the",
+   "that",
+   "which",
+   "it"
+  ],
+  "a": 2,
+  "e": "For things, use 'which': 'none of which were explained'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-177",
+  "d": 2,
+  "q": "The intervention was seen as a _____ to escalating tensions.",
+  "o": [
+   "deterrent",
+   "detention",
+   "detraction",
+   "derision"
+  ],
+  "a": 0,
+  "e": "A 'deterrent' discourages something from happening, here escalating tensions.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-178",
+  "d": 1,
+  "q": "While the proposal appeared pragmatic on paper, its implementation proved _____ complicated than expected.",
+  "o": [
+   "less",
+   "more",
+   "much",
+   "rather"
+  ],
+  "a": 1,
+  "e": "'Than' needs a comparative, and the sense is that it was harder than expected: 'more complicated'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-180",
+  "d": 3,
+  "q": "The physician spoke _____, avoiding technical jargon so patients could understand.",
+  "o": [
+   "perspicuously",
+   "perspicaciously",
+   "perspicuity",
+   "perspiringly"
+  ],
+  "a": 0,
+  "e": "'Perspicuously' means clearly and understandably. ('Perspicaciously' means with sharp insight.)",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-181",
+  "d": 2,
+  "q": "The philosopher's stance was diametrically_____ to the prevailing orthodoxy.",
+  "o": [
+   "adverse",
+   "averse",
+   "converse",
+   "opposed"
+  ],
+  "a": 3,
+  "e": "The fixed phrase is 'diametrically opposed' (completely opposite).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-182",
+  "d": 2,
+  "q": "They_____ their objections by the time the committee convened.",
+  "o": [
+   "raised",
+   "had raised",
+   "were raising",
+   "raise"
+  ],
+  "a": 1,
+  "e": "An action completed before another past event takes the past perfect: 'had raised'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-183",
+  "d": 1,
+  "q": "The committee,along with its chairperson,_____ scheduled to meet on Monday.",
+  "o": [
+   "are",
+   "is",
+   "were",
+   "have been"
+  ],
+  "a": 1,
+  "e": "'Along with its chairperson' does not change the singular subject 'The committee': 'is scheduled'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-184",
+  "d": 1,
+  "q": "The policy's lack of clarity led to widespread _____·",
+  "o": [
+   "confuse",
+   "confused",
+   "confusion",
+   "confusing"
+  ],
+  "a": 2,
+  "e": "After 'widespread', a noun is needed: 'confusion'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-185",
+  "d": 2,
+  "q": "She arrived at the interview ten minutes early,_____ professionalism.",
+  "o": [
+   "showed",
+   "shows",
+   "showing",
+   "show"
+  ],
+  "a": 2,
+  "e": "A participle phrase describing the action that shows the result: 'arrived early, showing professionalism'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-186",
+  "d": 2,
+  "q": "The intervention aimed to _____ the adverse effects rather than exacerbate them.",
+  "o": [
+   "ameliorate",
+   "aggravate",
+   "annihilate",
+   "alleviate"
+  ],
+  "a": 0,
+  "e": "'Ameliorate' means to make better, the opposite of 'exacerbate'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-187",
+  "d": 2,
+  "q": "Her rebuttal, though eloquent, failed to _____ the central issue raised by the opposition.",
+  "o": [
+   "address",
+   "avoid",
+   "redress",
+   "assess"
+  ],
+  "a": 0,
+  "e": "To deal with an issue is to 'address' it.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-188",
+  "d": 3,
+  "q": "Had it not been for her timely intervention, the discussion might well have _____ into an acrimonious stalemate.",
+  "o": [
+   "devolved",
+   "dissolved",
+   "resolved",
+   "evolved"
+  ],
+  "a": 0,
+  "e": "'Devolve into' means to gradually degenerate into something worse.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-191",
+  "d": 3,
+  "q": "It is critical that every participant _____ prepared thoroughly in advance.",
+  "o": [
+   "is",
+   "are",
+   "be",
+   "were"
+  ],
+  "a": 2,
+  "e": "'It is critical that' takes the subjunctive (base form): 'that every participant be prepared'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-192",
+  "d": 1,
+  "q": "The government has pledged to prioritize_____ education funding.",
+  "o": [
+   "public",
+   "publicity",
+   "publication",
+   "publicise"
+  ],
+  "a": 0,
+  "e": "An adjective is needed before 'education funding': 'public'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-193",
+  "d": 1,
+  "q": "She was known for her_____ approach in resolving conflicts effectively.",
+  "o": [
+   "diplomatic",
+   "dramatical",
+   "dogmatic",
+   "drastic"
+  ],
+  "a": 0,
+  "e": "A 'diplomatic' approach is tactful and suits resolving conflicts.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-195",
+  "d": 1,
+  "q": "The new initiative aims to_____ the quality of healthcare services.",
+  "o": [
+   "augment",
+   "argument",
+   "augmentations",
+   "arguments"
+  ],
+  "a": 0,
+  "e": "'Augment' means to increase or improve.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-196",
+  "d": 2,
+  "q": "We must adhere strictly to the guidelines put_____ by the authorities.",
+  "o": [
+   "forth",
+   "fourth",
+   "for",
+   "fore"
+  ],
+  "a": 0,
+  "e": "'Put forth' means to propose or present.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-197",
+  "d": 2,
+  "q": "® The scientist's hypothesis was_____ by subsequent experiments.",
+  "o": [
+   "corroborated",
+   "contradicted",
+   "correlated",
+   "conjectured"
+  ],
+  "a": 0,
+  "e": "'Corroborated' means confirmed or supported by evidence.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-198",
+  "d": 2,
+  "q": "The report was written in a style that was both_____ and accessible.",
+  "o": [
+   "obscure",
+   "lucid",
+   "ambiguous",
+   "abstruse"
+  ],
+  "a": 1,
+  "e": "'Lucid' (clear) pairs naturally with 'accessible'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-199",
+  "d": 2,
+  "q": "To foster collaboration, it is imperative that all stakeholders _____ their reservations.",
+  "o": [
+   "disclose",
+   "conceal",
+   "misplace",
+   "abolish"
+  ],
+  "a": 0,
+  "e": "To foster collaboration, stakeholders should 'disclose' (reveal) their reservations.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-200",
+  "d": 2,
+  "q": "His argument was founded on_____ evidence that failed to convince the panel.",
+  "o": [
+   "tenuous",
+   "solid",
+   "concrete",
+   "substantial"
+  ],
+  "a": 0,
+  "e": "'Tenuous' means weak, which explains why the evidence failed to convince.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-201",
+  "d": 2,
+  "q": "The policy makers were urged to consider the socioeconomic impacts before _____ new legislation.",
+  "o": [
+   "instigating",
+   "repealing",
+   "endorsing",
+   "drafting"
+  ],
+  "a": 3,
+  "e": "Impacts should be considered before 'drafting' (writing) new legislation.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-202",
+  "d": 1,
+  "q": "The government's response was _____, marked by swift and decisive action.",
+  "o": [
+   "lethargic",
+   "prompt",
+   "tardy",
+   "belated"
+  ],
+  "a": 1,
+  "e": "'Prompt' means quick, matching 'swift and decisive action'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-203",
+  "d": 2,
+  "q": "She has an innate ability to_____ complex ideas into simple terms.",
+  "o": [
+   "convolute",
+   "elucidate",
+   "obfuscate",
+   "complicate"
+  ],
+  "a": 1,
+  "e": "'Elucidate' means to make clear or explain.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-204",
+  "d": 1,
+  "q": "The findings were_____ by rigorous testing over several months.",
+  "o": [
+   "validated",
+   "invalidated",
+   "neglected",
+   "dismissed"
+  ],
+  "a": 0,
+  "e": "Rigorous testing 'validated' (confirmed) the findings.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-205",
+  "d": 3,
+  "q": "The seminar proved to be a_____ forum for exchanging innovative ideas.",
+  "o": [
+   "barren",
+   "prolific",
+   "sterile",
+   "futile"
+  ],
+  "a": 1,
+  "e": "'Prolific' means producing a lot; a forum that produces many ideas. The others mean unproductive.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-206",
+  "d": 2,
+  "q": "The negotiation reached an impasse due to_____ demands from both sides.",
+  "o": [
+   "conciliatory",
+   "inflexible",
+   "negotiable",
+   "amenable"
+  ],
+  "a": 1,
+  "e": "'Inflexible' (unwilling to change) demands lead to a deadlock.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-207",
+  "d": 2,
+  "q": "The legislation aims to _____ environmental degradation caused by industrial activities.",
+  "o": [
+   "mitigate",
+   "exacerbate",
+   "provoke",
+   "neglect"
+  ],
+  "a": 0,
+  "e": "'Mitigate' means to reduce the severity of something.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-208",
+  "d": 3,
+  "q": "The executive's decision was met with _____ from shareholders concerned about financial risk.",
+  "o": [
+   "acclaim",
+   "consternation",
+   "approval",
+   "endorsement"
+  ],
+  "a": 1,
+  "e": "'Consternation' means alarm or anxiety, matching concern about financial risk.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-209",
+  "d": 1,
+  "q": "The research team faced numerous_____ before reaching a viable solution.",
+  "o": [
+   "setbacks",
+   "breakthroughs",
+   "successes",
+   "advantages"
+  ],
+  "a": 0,
+  "e": "'Setbacks' are problems that delay progress.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-210",
+  "d": 2,
+  "q": "The novel's plot was_____ with unexpected twists and dramatic revelations.",
+  "o": [
+   "devoid",
+   "fraught",
+   "empty",
+   "bereft"
+  ],
+  "a": 1,
+  "e": "'Fraught with' means full of.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-211",
+  "d": 3,
+  "q": "The project was delayed due to unforeseen _____ that demanded immediate attention.",
+  "o": [
+   "contingencies",
+   "certainties",
+   "conditions",
+   "situations"
+  ],
+  "a": 0,
+  "e": "'Contingencies' are unforeseen events that must be dealt with.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-212",
+  "d": 3,
+  "q": "He was recognized for his_____ contributions to the field of renewable energy.",
+  "o": [
+   "negligible",
+   "seminal",
+   "trivial",
+   "inconsequential"
+  ],
+  "a": 1,
+  "e": "'Seminal' means highly influential; you are recognised for such contributions.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-213",
+  "d": 1,
+  "q": "The company's financial health was ______ following the successful merger.",
+  "o": [
+   "compromised",
+   "strengthened",
+   "weakened",
+   "jeopardized"
+  ],
+  "a": 1,
+  "e": "A successful merger 'strengthened' the company's financial health.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-214",
+  "d": 1,
+  "q": "The policy is designed to ______ equal opportunities across all demographics.",
+  "o": [
+   "hinder",
+   "promote",
+   "suppress",
+   "obstruct"
+  ],
+  "a": 1,
+  "e": "A policy designed for equal opportunities would 'promote' them.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-216",
+  "d": 1,
+  "q": "The speaker emphasized the importance of ______ leadership in times of crisis.",
+  "o": [
+   "passive",
+   "decisive",
+   "indifferent",
+   "hesitant"
+  ],
+  "a": 1,
+  "e": "In a crisis, 'decisive' leadership is valued.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-217",
+  "d": 1,
+  "q": "The new regulations are intended to ______ consumer protection standards.",
+  "o": [
+   "undermine",
+   "enhance",
+   "deteriorate",
+   "ignore"
+  ],
+  "a": 1,
+  "e": "Regulations meant to protect consumers 'enhance' standards.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-219",
+  "d": 1,
+  "q": "The participants were encouraged to ______ freely during the brainstorming session.",
+  "o": [
+   "hesitate",
+   "contribute",
+   "withdraw",
+   "flinch"
+  ],
+  "a": 1,
+  "e": "In brainstorming, participants are encouraged to 'contribute'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-220",
+  "d": 1,
+  "q": "The policy framework was developed after extensive ______ with community leaders.",
+  "o": [
+   "consultations",
+   "disputes",
+   "conflicts",
+   "confrontations"
+  ],
+  "a": 0,
+  "e": "A framework is developed after 'consultations' with leaders.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-221",
+  "d": 1,
+  "q": "The treaty seeks to ______ conflicts and foster cooperation among nations.",
+  "o": [
+   "escalate",
+   "resolve",
+   "provoke",
+   "inflame"
+  ],
+  "a": 1,
+  "e": "'Resolve' fits with 'foster cooperation'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-224",
+  "d": 1,
+  "q": "The legislation aims to ______ transparency and accountability in public offices.",
+  "o": [
+   "reduce",
+   "hinder",
+   "promote",
+   "obstruct"
+  ],
+  "a": 2,
+  "e": "Laws aim to 'promote' transparency and accountability.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-226",
+  "d": 1,
+  "q": "The negotiations were marked by ______,leading to a mutually beneficial agreement",
+  "o": [
+   "discord",
+   "hostility",
+   "cooperation",
+   "resentment"
+  ],
+  "a": 2,
+  "e": "A mutually beneficial agreement results from 'cooperation'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-234",
+  "d": 1,
+  "q": "The new project promises to ______ the company's market share significantly.",
+  "o": [
+   "diminish",
+   "expand",
+   "restrict",
+   "reduce"
+  ],
+  "a": 1,
+  "e": "A promising project would 'expand' market share.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-235",
+  "d": 1,
+  "q": "The environmental agency has ______ a new set of standards to reduce pollution.",
+  "o": [
+   "repealed",
+   "implemented",
+   "ignored",
+   "delayed"
+  ],
+  "a": 1,
+  "e": "An agency 'implements' (puts into effect) new standards to reduce pollution.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-237",
+  "d": 1,
+  "q": "The team worked tirelessly to ______ the project before the deadline.",
+  "o": [
+   "delay",
+   "finalize",
+   "abandon",
+   "halt"
+  ],
+  "a": 1,
+  "e": "Working tirelessly before a deadline is done to 'finalize' (complete) a project.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-238",
+  "d": 2,
+  "q": "The new policies will ______ the existing framework and create a more efficient system.",
+  "o": [
+   "undermine",
+   "overhaul",
+   "weaken",
+   "delay"
+  ],
+  "a": 1,
+  "e": "'Overhaul' means to examine and improve thoroughly, matching 'create a more efficient system'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-239",
+  "d": 1,
+  "q": "The manager urged the staff to ______ their efforts to meet the quarterly targets.",
+  "o": [
+   "lessen",
+   "intensify",
+   "diminish",
+   "reduce"
+  ],
+  "a": 1,
+  "e": "To meet targets, staff must 'intensify' (increase) their efforts.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-240",
+  "d": 1,
+  "q": "The students were ______ to learn more about climate change and sustainable development.",
+  "o": [
+   "eager",
+   "reluctant",
+   "indifferent",
+   "apathetic"
+  ],
+  "a": 0,
+  "e": "'Eager' means keen to learn; the others show lack of interest.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-241",
+  "d": 1,
+  "q": "The cross-border trade agreement aims to ______ economic cooperation among neighboring countries.",
+  "o": [
+   "hinder",
+   "promote",
+   "restrict",
+   "delay"
+  ],
+  "a": 1,
+  "e": "A trade agreement aims to 'promote' cooperation.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-242",
+  "d": 1,
+  "q": "The new regulations are designed to ______ the welfare of rural communities.",
+  "o": [
+   "diminish",
+   "threaten",
+   "enhance",
+   "ignore"
+  ],
+  "a": 2,
+  "e": "Regulations designed for welfare would 'enhance' (improve) it.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-243",
+  "d": 2,
+  "q": "The artist's work was ______ by critics for its innovation and originality.",
+  "o": [
+   "condemned",
+   "lauded",
+   "ignored",
+   "criticized"
+  ],
+  "a": 1,
+  "e": "'Lauded' means highly praised, which fits innovation and originality.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-244",
+  "d": 1,
+  "q": "The economic reforms will ______ fair opportunities for all sections of society.",
+  "o": [
+   "deny",
+   "impede",
+   "provide",
+   "restrict"
+  ],
+  "a": 2,
+  "e": "Reforms for all sections of society 'provide' fair opportunities.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-245",
+  "d": 1,
+  "q": "After a series of meetings, the two parties finally reached an _____ agreement.",
+  "o": [
+   "ambiguous",
+   "unstable",
+   "amicable",
+   "contentious"
+  ],
+  "a": 2,
+  "e": "After meetings, parties reach an 'amicable' (friendly) agreement.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-246",
+  "d": 2,
+  "q": "That documentary was ______ for its honest portrayal of social issues.",
+  "o": [
+   "lauded",
+   "criticized",
+   "ignored",
+   "ridiculed"
+  ],
+  "a": 0,
+  "e": "An honest portrayal earns praise: 'lauded'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-247",
+  "d": 1,
+  "q": "The education system needs to ______ to meet the demands of modern society.",
+  "o": [
+   "adapt",
+   "resist",
+   "delay",
+   "dismiss"
+  ],
+  "a": 0,
+  "e": "To meet new demands, a system must 'adapt'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-248",
+  "d": 1,
+  "q": "The new policy aims to ______ the quality of healthcare services across the country.",
+  "o": [
+   "diminish",
+   "improve",
+   "ignore",
+   "delay"
+  ],
+  "a": 1,
+  "e": "A policy aims to 'improve' the quality of services.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-249",
+  "d": 1,
+  "q": "Strategic planning plays a crucial role in ______ organizational goals effectively.",
+  "o": [
+   "achieving",
+   "neglecting",
+   "delaying",
+   "undermining"
+  ],
+  "a": 0,
+  "e": "Planning helps in 'achieving' goals.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-251",
+  "d": 1,
+  "q": "The project was ______ due to a lack of sufficient funding.",
+  "o": [
+   "successful",
+   "delayed",
+   "completed",
+   "accelerated"
+  ],
+  "a": 1,
+  "e": "A lack of funding causes a project to be 'delayed'.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-252",
+  "d": 1,
+  "q": "The new law is intended to ______ the rights of consumers.",
+  "o": [
+   "restrict",
+   "threaten",
+   "safeguard",
+   "suppress"
+  ],
+  "a": 2,
+  "e": "A consumer law is meant to 'safeguard' (protect) rights.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-254",
+  "d": 1,
+  "q": "The policy was ______ by many experts due to its potential negative effects.",
+  "o": [
+   "supported",
+   "criticized",
+   "celebrated",
+   "endorsed"
+  ],
+  "a": 1,
+  "e": "'Due to its potential negative effects' shows the experts 'criticized' it.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-255",
+  "d": 1,
+  "q": "The report highlighted the ______ of climate change on coastal areas.",
+  "o": [
+   "insignificance",
+   "severity",
+   "irrelevance",
+   "reduction"
+  ],
+  "a": 1,
+  "e": "A report would highlight the 'severity' (seriousness) of climate change.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-256",
+  "d": 1,
+  "q": "The government has introduced new measures to ______ the spread of infectious diseases.",
+  "o": [
+   "encourage",
+   "hinder",
+   "control",
+   "promote"
+  ],
+  "a": 2,
+  "e": "Measures are introduced to 'control' the spread of disease.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-257",
+  "d": 1,
+  "q": "The international community must work together to ______ global challenges like climate change and poverty.",
+  "o": [
+   "ignore",
+   "address",
+   "delay",
+   "avoid"
+  ],
+  "a": 1,
+  "e": "To 'address' a challenge means to deal with it.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-0",
+  "d": 1,
+  "q": "As the deadline approached, the team was working _____ to finalize the report.",
+  "o": [
+   "under wraps",
+   "around the corner",
+   "against the clock",
+   "in high spirits"
+  ],
+  "a": 2,
+  "e": "'Against the clock' means working fast to finish before a deadline.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-1",
+  "d": 1,
+  "q": "Negotiations broke down when both sides refused to meet _____.",
+  "o": [
+   "with open arms",
+   "half the battle",
+   "in the same breath",
+   "halfway"
+  ],
+  "a": 3,
+  "e": "'Meet halfway' means to compromise. Refusing to compromise makes negotiations break down.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-2",
+  "d": 1,
+  "q": "The board's decision to withdraw the bid came completely _____ for the stakeholders.",
+  "o": [
+   "off the wall",
+   "out of the blue",
+   "behind closed doors",
+   "under fire"
+  ],
+  "a": 1,
+  "e": "'Out of the blue' means completely unexpected.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-3",
+  "d": 2,
+  "q": "Due to the budget cuts, the organization had to operate strictly _____.",
+  "o": [
+   "in a nutshell",
+   "on a shoestring",
+   "with flying colors",
+   "under the radar"
+  ],
+  "a": 1,
+  "e": "'On a shoestring' means with very little money, which fits budget cuts.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-4",
+  "d": 2,
+  "q": "She took the criticism _____ and used it to improve her performance.",
+  "o": [
+   "at face value",
+   "with a grain of salt",
+   "in stride",
+   "out of context"
+  ],
+  "a": 2,
+  "e": "'Take something in stride' means to deal with it calmly and use it well.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-6",
+  "d": 3,
+  "q": "The philosopher's ideas were so _____ that they challenged conventional understanding of time and existence.",
+  "o": [
+   "pedestrian",
+   "recondite",
+   "literal",
+   "didactic"
+  ],
+  "a": 1,
+  "e": "'Recondite' means obscure and hard to understand, matching ideas that challenge conventional understanding.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-7",
+  "d": 2,
+  "q": "The ambassador's tone was _____, balancing diplomacy with quiet authority.",
+  "o": [
+   "belligerent",
+   "conciliatory",
+   "erratic",
+   "morose"
+  ],
+  "a": 1,
+  "e": "'Conciliatory' means intended to make peace, which balances diplomacy with authority.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-8",
+  "d": 1,
+  "q": "After months of silence, the author finally _____ the controversy in a detailed blog post.",
+  "o": [
+   "addressed",
+   "suppressed",
+   "diverted",
+   "evaded"
+  ],
+  "a": 0,
+  "e": "To 'address' a controversy means to deal with it openly.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-9",
+  "d": 2,
+  "q": "She _____ her position on the matter only after repeated questioning by the press.",
+  "o": [
+   "reiterates",
+   "clarified",
+   "deflects",
+   "assumes"
+  ],
+  "a": 1,
+  "e": "After repeated questioning, she 'clarified' (made clear) her position. The tense must be past to match 'only after'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-10",
+  "d": 2,
+  "q": "The witness _____ under cross-examination, revealing inconsistencies in the testimony.",
+  "o": [
+   "collapsed",
+   "admitted",
+   "faltered",
+   "insisted"
+  ],
+  "a": 2,
+  "e": "'Faltered' means lost confidence or hesitated, which is how inconsistencies get revealed.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-11",
+  "d": 1,
+  "q": "During the debate, he was clearly uncomfortable and kept trying to _____.",
+  "o": [
+   "bite the bullet",
+   "face the music",
+   "beat around the bush",
+   "let the cat out of the bag"
+  ],
+  "a": 2,
+  "e": "'Beat around the bush' means to avoid the main point, which an uncomfortable debater does.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-12",
+  "d": 2,
+  "q": "The professor's remarks were so _____ that even seasoned scholars found them difficult to decipher.",
+  "o": [
+   "translucent",
+   "enigmatic",
+   "arbitrary",
+   "verbose"
+  ],
+  "a": 1,
+  "e": "'Enigmatic' means mysterious and hard to understand.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-13",
+  "d": 3,
+  "q": "The novel's protagonist is portrayed as a _____ hero, flawed yet striving for redemption.",
+  "o": [
+   "vindictive",
+   "quixotic",
+   "fallible",
+   "truculent"
+  ],
+  "a": 2,
+  "e": "'Fallible' means capable of making mistakes, matching 'flawed yet striving for redemption'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-14",
+  "d": 1,
+  "q": "The legislation was passed with _____ support, uniting parties across the political spectrum.",
+  "o": [
+   "partisan",
+   "unanimous",
+   "perfunctory",
+   "nominal"
+  ],
+  "a": 1,
+  "e": "Support that unites all parties is 'unanimous'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-15",
+  "d": 1,
+  "q": "When filling out admission forms, it is _____ to fill up our complete names and date of birth.",
+  "o": [
+   "mandatory",
+   "voluntary",
+   "optional",
+   "discretionary"
+  ],
+  "a": 0,
+  "e": "Names and date of birth are 'mandatory' (compulsory) on admission forms.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-16",
+  "d": 2,
+  "q": "She decided to _____ down and rest for a while.",
+  "o": [
+   "lie",
+   "lye",
+   "lay",
+   "lei"
+  ],
+  "a": 0,
+  "e": "'Lie down' means to recline (lie–lay–lain). 'Lay' needs an object.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-193",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate conjunction: The patient responded well to the treatment, _____ the prognosis remains guarded.",
+  "o": [
+   "hence",
+   "therefore",
+   "yet",
+   "because"
+  ],
+  "a": 2,
+  "e": "'Yet' introduces a contrast: the patient improved, yet the prognosis is still guarded.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-194",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate conjunction: He neither attended the seminar _____ submitted his report on time.",
+  "o": [
+   "but also",
+   "or",
+   "nor",
+   "and"
+  ],
+  "a": 2,
+  "e": "'Neither' is paired with 'nor'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-196",
+  "d": 2,
+  "q": "The investigation team will _____ every detail before concluding the report.",
+  "o": [
+   "look over",
+   "go through",
+   "call off",
+   "fall back"
+  ],
+  "a": 1,
+  "e": "'Go through' means to examine carefully, as a team does before concluding a report.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-197",
+  "d": 2,
+  "q": "She was so overwhelmed with tasks that she had to _____ some responsibilities to her assistant.",
+  "o": [
+   "hand out",
+   "hand down",
+   "hand over",
+   "hand in"
+  ],
+  "a": 2,
+  "e": "'Hand over' means to pass responsibility to someone else.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-198",
+  "d": 3,
+  "q": "She always _____ her failures to bad luck rather than taking ownership.",
+  "o": [
+   "puts down",
+   "turns out",
+   "breaks into",
+   "boils down"
+  ],
+  "a": 0,
+  "e": "'Put something down to' means to attribute it to a cause: 'puts her failures down to bad luck'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-205",
+  "d": 1,
+  "q": "The startup failed to _____ the expectations it had generated among investors.",
+  "o": [
+   "live down",
+   "live through",
+   "live up to",
+   "live over"
+  ],
+  "a": 2,
+  "e": "'Live up to' means to meet expectations.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-206",
+  "d": 1,
+  "q": "The deal fell through because the parties couldn't _____ on the terms.",
+  "o": [
+   "take over",
+   "put across",
+   "see eye to eye",
+   "carry on"
+  ],
+  "a": 2,
+  "e": "'See eye to eye' means to agree.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-207",
+  "d": 2,
+  "q": "When the scandal broke, the minister tried to _____ responsibility and blame his aides.",
+  "o": [
+   "frown upon",
+   "brush off",
+   "pass the buck",
+   "touch on"
+  ],
+  "a": 2,
+  "e": "'Pass the buck' means to shift responsibility or blame to someone else.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-209",
+  "d": 2,
+  "q": "The spokesperson tried to _____ the media frenzy by issuing a calm, factual statement.",
+  "o": [
+   "tone down",
+   "carry out",
+   "take off",
+   "crack down"
+  ],
+  "a": 0,
+  "e": "'Tone down' means to make something less intense.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-263",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The solution is not compatible _____ older versions of the software.",
+  "o": [
+   "for",
+   "to",
+   "with",
+   "at"
+  ],
+  "a": 2,
+  "e": "'Compatible' takes 'with'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-264",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The policy was implemented _____ accordance with international standards.",
+  "o": [
+   "in",
+   "by",
+   "to",
+   "under"
+  ],
+  "a": 0,
+  "e": "The fixed phrase is 'in accordance with'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-265",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The witness was reluctant to testify _____ fear of retaliation.",
+  "o": [
+   "from",
+   "of",
+   "for",
+   "in"
+  ],
+  "a": 2,
+  "e": "The fixed phrase is 'for fear of' (because of being afraid of).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-266",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The athlete was disqualified _____ violating the rules of the competition.",
+  "o": [
+   "with",
+   "for",
+   "to",
+   "from"
+  ],
+  "a": 1,
+  "e": "One is disqualified 'for' a reason: 'for violating the rules'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-267",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The director insisted _____ absolute silence during the rehearsal.",
+  "o": [
+   "on",
+   "at",
+   "over",
+   "with"
+  ],
+  "a": 0,
+  "e": "'Insist' takes 'on'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-268",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The scientist elaborated _____ the implications of the experiment during his lecture.",
+  "o": [
+   "over",
+   "on",
+   "with",
+   "for"
+  ],
+  "a": 1,
+  "e": "'Elaborate on' means to explain in more detail.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-269",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: He was accused _____ misappropriating company funds.",
+  "o": [
+   "for",
+   "of",
+   "with",
+   "about"
+  ],
+  "a": 1,
+  "e": "'Accused of' a wrongdoing.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-270",
+  "d": 3,
+  "q": "Fill in the blank with the most appropriate preposition: The delegates conferred _____ the issue for several hours before reaching consensus.",
+  "o": [
+   "and",
+   "for",
+   "on",
+   "above"
+  ],
+  "a": 2,
+  "e": "'Confer on/about' means to discuss a matter.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-271",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The manager was taken aback _____ the sudden resignation of three key employees.",
+  "o": [
+   "by",
+   "at",
+   "for",
+   "over"
+  ],
+  "a": 0,
+  "e": "'Taken aback by' means surprised by.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-272",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: His promotion was contingent _____ the outcome of the annual review.",
+  "o": [
+   "upto",
+   "to",
+   "on",
+   "into"
+  ],
+  "a": 2,
+  "e": "'Contingent on/upon' means depending on.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-273",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The defendant was charged _____ colluding with foreign agents to influence the outcome of the election.",
+  "o": [
+   "of",
+   "for",
+   "with",
+   "about"
+  ],
+  "a": 2,
+  "e": "'Charged with' a crime ('accused of' a crime).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-275",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The teacher divided the students _____ four groups for the activity.",
+  "o": [
+   "in",
+   "among",
+   "into",
+   "between"
+  ],
+  "a": 2,
+  "e": "'Divide into' groups.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-276",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The poet reflects _____ the impermanence of beauty and the inevitability of decay.",
+  "o": [
+   "on",
+   "over",
+   "under",
+   "until"
+  ],
+  "a": 0,
+  "e": "'Reflect on' means to think deeply about.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-277",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: She is proficient _____ several programming languages, including Python and Java.",
+  "o": [
+   "at",
+   "on",
+   "in",
+   "with"
+  ],
+  "a": 2,
+  "e": "'Proficient in' a skill or language.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-278",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The new regulation was aimed _____ reducing carbon emissions in urban areas.",
+  "o": [
+   "on",
+   "at",
+   "to",
+   "for"
+  ],
+  "a": 1,
+  "e": "'Aimed at' + -ing shows purpose.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-279",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: After the heavy rain, the floodwaters rose _____ the level of the streets.",
+  "o": [
+   "below",
+   "above",
+   "across",
+   "between"
+  ],
+  "a": 1,
+  "e": "Water that rises higher than the streets rises 'above' them.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-280",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The proposal was rejected _____ grounds of insufficient evidence.",
+  "o": [
+   "by",
+   "on",
+   "in",
+   "under"
+  ],
+  "a": 1,
+  "e": "The fixed phrase is 'on (the) grounds of'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-281",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The committee is not authorized to act _____ behalf of the organization in international matters.",
+  "o": [
+   "in",
+   "for",
+   "on",
+   "upon"
+  ],
+  "a": 2,
+  "e": "The fixed phrase is 'on behalf of'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-282",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The detective inquired _____ the suspect's whereabouts during the investigation.",
+  "o": [
+   "of",
+   "for",
+   "about",
+   "to"
+  ],
+  "a": 2,
+  "e": "'Inquire about' something (asking for information on it).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-283",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: He invested heavily _____ renewable energy startups last year.",
+  "o": [
+   "into",
+   "in",
+   "to",
+   "for"
+  ],
+  "a": 1,
+  "e": "'Invest in' something.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-285",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The judge ruled _____ favor of the plaintiff after reviewing all the evidence.",
+  "o": [
+   "in",
+   "at",
+   "for",
+   "into"
+  ],
+  "a": 0,
+  "e": "The fixed phrase is 'in favour of'.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-286",
+  "d": 1,
+  "q": "Choose the most suitable preposition from the given options to fill in the blank in the following sentence: This area is prone _____ flooding during the monsoon.",
+  "o": [
+   "with",
+   "for",
+   "to",
+   "of"
+  ],
+  "a": 2,
+  "e": "'Prone to' means likely to suffer from.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-287",
+  "d": 1,
+  "q": "Choose the most suitable preposition from the given options to fill in the blank in the following sentence: He was so absorbed _____ the book that he didn't notice the bell.",
+  "o": [
+   "with",
+   "in",
+   "at",
+   "for"
+  ],
+  "a": 1,
+  "e": "'Absorbed in' means fully engrossed in.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-288",
+  "d": 2,
+  "q": "Choose the most suitable preposition from the given options to fill in the blank in the following sentence: He has a reputation _____ being punctual and reliable.",
+  "o": [
+   "on",
+   "in",
+   "of",
+   "for"
+  ],
+  "a": 3,
+  "e": "'A reputation for' a quality.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-289",
+  "d": 1,
+  "q": "Choose the most suitable preposition from the given options to fill in the blank in the following sentence: She is fond _____ classical music.",
+  "o": [
+   "of",
+   "in",
+   "with",
+   "for"
+  ],
+  "a": 0,
+  "e": "'Fond of' something.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-293",
+  "d": 2,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: She was reprimanded _____ being late and warned _____ further delays.",
+  "o": [
+   "at, of",
+   "for, against",
+   "on, for",
+   "from, despite"
+  ],
+  "a": 1,
+  "e": "'Reprimanded for' a fault, and 'warned against' something.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-294",
+  "d": 2,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: His fascination _____ mythology grew _____ exposure to ancient texts.",
+  "o": [
+   "of, by",
+   "with, through",
+   "for, from",
+   "at, under"
+  ],
+  "a": 1,
+  "e": "'Fascination with' something, and it grew 'through' exposure.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-295",
+  "d": 2,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: My cousin lives _____ Carter Road _____ the bank.",
+  "o": [
+   "at, near",
+   "on, next to",
+   "at, besides",
+   "in, beside"
+  ],
+  "a": 1,
+  "e": "Roads take 'on' ('lives on Carter Road'), and 'next to' means beside.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-296",
+  "d": 1,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: She refrained _____ commenting publicly and instead focused _____ internal communication.",
+  "o": [
+   "from, on",
+   "of, in",
+   "for, by",
+   "with, to"
+  ],
+  "a": 0,
+  "e": "'Refrain from' doing something, and 'focus on' something.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-297",
+  "d": 2,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: The firm prides itself _____ quality service and adheres strictly _____ international standards.",
+  "o": [
+   "in, of",
+   "for, by",
+   "at, on",
+   "on, to"
+  ],
+  "a": 3,
+  "e": "'Pride oneself on' something, and 'adhere to' rules or standards.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-298",
+  "d": 2,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: The committee insisted _____ a thorough investigation before proceeding _____ any decision.",
+  "o": [
+   "in, by",
+   "on, with",
+   "of, to",
+   "to, under"
+  ],
+  "a": 1,
+  "e": "'Insist on' something, and 'proceed with' something.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-299",
+  "d": 2,
+  "q": "The following sentence has two blanks. Choose the most suitable set of prepositions from the given options to fill in the blanks and complete the sentence meaningfully: The politician distanced himself _____ the scandal and shifted blame _____ his aides.",
+  "o": [
+   "off, to",
+   "from, onto",
+   "with, over",
+   "by, upon"
+  ],
+  "a": 1,
+  "e": "'Distance oneself from' something, and 'shift the blame onto' someone.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-260",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate preposition: The report was submitted _____ the deadline, ensuring full compliance.",
+  "o": [
+   "beyond",
+   "under",
+   "before",
+   "between"
+  ],
+  "a": 2,
+  "e": "A report submitted on time is submitted 'before' the deadline.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-261",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate preposition: The researchers accounted _____ all variables before finalizing the data model.",
+  "o": [
+   "for",
+   "to",
+   "with",
+   "on"
+  ],
+  "a": 0,
+  "e": "'Account for' means to take into consideration.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-187",
+  "d": 2,
+  "q": "Fill in the blank with the most appropriate conjunction: The software update enhanced performance; _____, it introduced several compatibility issues.",
+  "o": [
+   "nevertheless",
+   "consequently",
+   "likewise",
+   "Whereas"
+  ],
+  "a": 0,
+  "e": "'Nevertheless' introduces a contrast after a semicolon.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-188",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate conjunction: She must complete the registration by Friday, _____ she won't be allowed to participate.",
+  "o": [
+   "or else",
+   "unless",
+   "and",
+   "since"
+  ],
+  "a": 0,
+  "e": "'Or else' warns of a consequence: register by Friday, or else you cannot participate.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-189",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate conjunction: _____ the forecast warned of heavy rain, the outdoor ceremony proceeded as planned.",
+  "o": [
+   "Even though",
+   "Because",
+   "Unless",
+   "Since"
+  ],
+  "a": 0,
+  "e": "'Even though' introduces a contrast: the rain warning did not stop the ceremony.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-190",
+  "d": 3,
+  "q": "Fill in the blank with the most appropriate conjunction: He has a lot of potential, _____ his lack of discipline may hinder his growth.",
+  "o": [
+   "whereas",
+   "unless",
+   "because",
+   "albeit"
+  ],
+  "a": 0,
+  "e": "'Whereas' contrasts two facts: potential on one side, lack of discipline on the other.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-191",
+  "d": 1,
+  "q": "Fill in the blank with the most appropriate conjunction: He was determined to win, _____ the odds were clearly stacked against him.",
+  "o": [
+   "although",
+   "because",
+   "whether",
+   "since"
+  ],
+  "a": 0,
+  "e": "'Although' introduces a contrast between determination and bad odds.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ }
+]

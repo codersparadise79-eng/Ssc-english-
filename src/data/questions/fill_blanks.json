@@ -258,5 +258,83 @@
   ],
   "a": 3,
   "e": "'For' is used with a period of time (two hours)."
+ },
+ {
+  "id": "fb-21",
+  "d": 3,
+  "q": "His _____ remarks, though meant as jokes, offended many guests.",
+  "o": [
+   "solemn",
+   "facetious",
+   "laconic",
+   "sincere"
+  ],
+  "a": 1,
+  "e": "'Facetious' means treating serious matters with inappropriate humour."
+ },
+ {
+  "id": "fb-22",
+  "d": 2,
+  "q": "The scientist's theory was first met with _____, but later evidence proved her right.",
+  "o": [
+   "applause",
+   "enthusiasm",
+   "scepticism",
+   "credulity"
+  ],
+  "a": 2,
+  "e": "'Scepticism' (doubt) fits the contrast with 'but later evidence proved her right'."
+ },
+ {
+  "id": "fb-23",
+  "d": 3,
+  "q": "The negotiations reached an _____ when neither side was willing to compromise.",
+  "o": [
+   "accord",
+   "epitome",
+   "agenda",
+   "impasse"
+  ],
+  "a": 3,
+  "e": "An 'impasse' is a deadlock where no progress is possible."
+ },
+ {
+  "id": "fb-24",
+  "d": 3,
+  "q": "He is so _____ that he refuses to spend money even on necessities.",
+  "o": [
+   "parsimonious",
+   "prodigal",
+   "philanthropic",
+   "munificent"
+  ],
+  "a": 0,
+  "e": "'Parsimonious' means extremely unwilling to spend money. The others mean generous or wasteful."
+ },
+ {
+  "id": "fb-25",
+  "d": 3,
+  "q": "The speech was full of _____; it used many words but said very little.",
+  "o": [
+   "brevity",
+   "verbiage",
+   "candour",
+   "precision"
+  ],
+  "a": 1,
+  "e": "'Verbiage' means too many words without much meaning."
+ },
+ {
+  "id": "fb-26",
+  "d": 3,
+  "q": "No sooner _____ the bell rung than the students rushed out.",
+  "o": [
+   "did",
+   "was",
+   "had",
+   "has"
+  ],
+  "a": 2,
+  "e": "'No sooner' + past perfect with inversion: 'No sooner had the bell rung than...'."
  }
 ]

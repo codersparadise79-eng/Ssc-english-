@@ -3,7 +3,7 @@ import { Alert, BackHandler, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { C, MOCK } from './src/theme';
-import { ALL_QUESTIONS, QUESTION_BY_ID, Topic } from './src/data/topics';
+import { ALL_QUESTIONS, Level, QUESTION_BY_ID, SourceFilter, Topic, applyFilters, questionsOf } from './src/data/topics';
 import { SessionItem, buildMixed, buildSession } from './src/lib/session';
 import { addTest, recordAnswers, useData } from './src/lib/store';
 import HomeScreen from './src/screens/HomeScreen';
@@ -50,8 +50,8 @@ export default function App() {
     return () => sub.remove();
   }, [stack, route.name]);
 
-  const startTopic = (topic: Topic, filter: PracticeFilter) => {
-    const pool = ALL_QUESTIONS.filter((q) => q.topic === topic.key).filter((q) => {
+  const startTopic = (topic: Topic, filter: PracticeFilter, level: Level, source: SourceFilter) => {
+    const pool = applyFilters(questionsOf(topic.key), level, source).filter((q) => {
       const st = data.stats[q.id];
       if (filter === 'new') return !st;
       if (filter === 'mistakes') return st && !st.last;
@@ -75,8 +75,10 @@ export default function App() {
     push({ name: 'practice', title: 'Bookmarks', items: buildSession(pool), mixed: true, key: Date.now() });
   };
 
-  const startMock = () => {
-    const items = buildMixed(ALL_QUESTIONS, MOCK.questions);
+  const [lastMockLevel, setLastMockLevel] = useState<Level>(0);
+  const startMock = (level: Level = lastMockLevel) => {
+    setLastMockLevel(level);
+    const items = buildMixed(applyFilters(ALL_QUESTIONS, level, 'all'), MOCK.questions);
     setStack([{ name: 'home' }, { name: 'test', items, key: Date.now() }]);
   };
 
@@ -103,7 +105,7 @@ export default function App() {
       );
       break;
     case 'topic':
-      screen = <TopicScreen topic={route.topic} onBack={pop} onStart={(f) => startTopic(route.topic, f)} />;
+      screen = <TopicScreen topic={route.topic} onBack={pop} onStart={(f, l, s) => startTopic(route.topic, f, l, s)} />;
       break;
     case 'practice':
       screen = <PracticeScreen key={route.key} title={route.title} items={route.items} showTopic={route.mixed} onExit={pop} />;
@@ -120,7 +122,7 @@ export default function App() {
       break;
     case 'result':
       screen = (
-        <ResultScreen items={route.items} answers={route.answers} seconds={route.seconds} onHome={home} onRetry={startMock} />
+        <ResultScreen items={route.items} answers={route.answers} seconds={route.seconds} onHome={home} onRetry={() => startMock()} />
       );
       break;
     case 'progress':

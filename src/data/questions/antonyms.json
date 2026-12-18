@@ -1,22 +1,392 @@
 [
-  {"id":"an-01","d":1,"q":"ANCIENT","o":["Old","Modern","Historic","Antique"],"a":1,"e":"Ancient = very old. Opposite: modern."},
-  {"id":"an-02","d":1,"q":"BRAVE","o":["Cowardly","Bold","Strong","Fearless"],"a":0,"e":"Brave = ready to face danger. Opposite: cowardly."},
-  {"id":"an-03","d":1,"q":"GENEROUS","o":["Kind","Liberal","Miserly","Rich"],"a":2,"e":"Generous = willing to give freely. Opposite: miserly (unwilling to spend)."},
-  {"id":"an-04","d":1,"q":"HUMBLE","o":["Modest","Simple","Polite","Arrogant"],"a":3,"e":"Humble = modest about one's importance. Opposite: arrogant."},
-  {"id":"an-05","d":1,"q":"EXPAND","o":["Contract","Extend","Spread","Enlarge"],"a":0,"e":"Expand = become larger. Opposite: contract."},
-  {"id":"an-06","d":1,"q":"OPTIMIST","o":["Realist","Pessimist","Idealist","Dreamer"],"a":1,"e":"Optimist = one who expects good outcomes. Opposite: pessimist."},
-  {"id":"an-07","d":2,"q":"TRANSPARENT","o":["Clear","Thin","Opaque","Bright"],"a":2,"e":"Transparent = allowing light through. Opposite: opaque (not letting light pass)."},
-  {"id":"an-08","d":1,"q":"ARTIFICIAL","o":["Fake","Synthetic","Imitation","Natural"],"a":3,"e":"Artificial = made by humans. Opposite: natural."},
-  {"id":"an-09","d":2,"q":"PROSPERITY","o":["Adversity","Wealth","Success","Growth"],"a":0,"e":"Prosperity = state of success and wealth. Opposite: adversity (hardship)."},
-  {"id":"an-10","d":2,"q":"SCARCITY","o":["Shortage","Abundance","Lack","Poverty"],"a":1,"e":"Scarcity = shortage. Opposite: abundance."},
-  {"id":"an-11","d":3,"q":"OBSTINATE","o":["Stubborn","Rigid","Yielding","Firm"],"a":2,"e":"Obstinate = stubbornly refusing to change. Opposite: yielding (giving way)."},
-  {"id":"an-12","d":2,"q":"LETHARGIC","o":["Sluggish","Sleepy","Dull","Energetic"],"a":3,"e":"Lethargic = lacking energy. Opposite: energetic."},
-  {"id":"an-13","d":3,"q":"VERBOSE","o":["Concise","Wordy","Talkative","Lengthy"],"a":0,"e":"Verbose = using more words than needed. Opposite: concise."},
-  {"id":"an-14","d":3,"q":"EXONERATE","o":["Acquit","Accuse","Release","Pardon"],"a":1,"e":"Exonerate = to free from blame. Opposite: accuse."},
-  {"id":"an-15","d":3,"q":"EPHEMERAL","o":["Brief","Fleeting","Permanent","Temporary"],"a":2,"e":"Ephemeral = lasting a very short time. Opposite: permanent."},
-  {"id":"an-16","d":2,"q":"FRIVOLOUS","o":["Silly","Playful","Trivial","Serious"],"a":3,"e":"Frivolous = not having any serious purpose. Opposite: serious."},
-  {"id":"an-17","d":2,"q":"CANDID","o":["Evasive","Frank","Honest","Open"],"a":0,"e":"Candid = frank and open. Opposite: evasive (avoiding direct answers)."},
-  {"id":"an-18","d":2,"q":"AUGMENT","o":["Increase","Diminish","Boost","Enlarge"],"a":1,"e":"Augment = to make greater. Opposite: diminish."},
-  {"id":"an-19","d":3,"q":"BENIGN","o":["Gentle","Harmless","Malignant","Kind"],"a":2,"e":"Benign = gentle, not harmful. Opposite: malignant (harmful, malevolent)."},
-  {"id":"an-20","d":1,"q":"CONCEAL","o":["Hide","Cover","Mask","Reveal"],"a":3,"e":"Conceal = to hide. Opposite: reveal."}
+ {
+  "id": "an-01",
+  "d": 1,
+  "q": "ANCIENT",
+  "o": [
+   "Old",
+   "Modern",
+   "Historic",
+   "Antique"
+  ],
+  "a": 1,
+  "e": "Ancient = very old. Opposite: modern."
+ },
+ {
+  "id": "an-02",
+  "d": 1,
+  "q": "BRAVE",
+  "o": [
+   "Cowardly",
+   "Bold",
+   "Strong",
+   "Fearless"
+  ],
+  "a": 0,
+  "e": "Brave = ready to face danger. Opposite: cowardly."
+ },
+ {
+  "id": "an-03",
+  "d": 1,
+  "q": "GENEROUS",
+  "o": [
+   "Kind",
+   "Liberal",
+   "Miserly",
+   "Rich"
+  ],
+  "a": 2,
+  "e": "Generous = willing to give freely. Opposite: miserly (unwilling to spend)."
+ },
+ {
+  "id": "an-04",
+  "d": 1,
+  "q": "HUMBLE",
+  "o": [
+   "Modest",
+   "Simple",
+   "Polite",
+   "Arrogant"
+  ],
+  "a": 3,
+  "e": "Humble = modest about one's importance. Opposite: arrogant."
+ },
+ {
+  "id": "an-05",
+  "d": 1,
+  "q": "EXPAND",
+  "o": [
+   "Contract",
+   "Extend",
+   "Spread",
+   "Enlarge"
+  ],
+  "a": 0,
+  "e": "Expand = become larger. Opposite: contract."
+ },
+ {
+  "id": "an-06",
+  "d": 1,
+  "q": "OPTIMIST",
+  "o": [
+   "Realist",
+   "Pessimist",
+   "Idealist",
+   "Dreamer"
+  ],
+  "a": 1,
+  "e": "Optimist = one who expects good outcomes. Opposite: pessimist."
+ },
+ {
+  "id": "an-07",
+  "d": 2,
+  "q": "TRANSPARENT",
+  "o": [
+   "Clear",
+   "Thin",
+   "Opaque",
+   "Bright"
+  ],
+  "a": 2,
+  "e": "Transparent = allowing light through. Opposite: opaque (not letting light pass)."
+ },
+ {
+  "id": "an-08",
+  "d": 1,
+  "q": "ARTIFICIAL",
+  "o": [
+   "Fake",
+   "Synthetic",
+   "Imitation",
+   "Natural"
+  ],
+  "a": 3,
+  "e": "Artificial = made by humans. Opposite: natural."
+ },
+ {
+  "id": "an-09",
+  "d": 2,
+  "q": "PROSPERITY",
+  "o": [
+   "Adversity",
+   "Wealth",
+   "Success",
+   "Growth"
+  ],
+  "a": 0,
+  "e": "Prosperity = state of success and wealth. Opposite: adversity (hardship)."
+ },
+ {
+  "id": "an-10",
+  "d": 2,
+  "q": "SCARCITY",
+  "o": [
+   "Shortage",
+   "Abundance",
+   "Lack",
+   "Poverty"
+  ],
+  "a": 1,
+  "e": "Scarcity = shortage. Opposite: abundance."
+ },
+ {
+  "id": "an-11",
+  "d": 3,
+  "q": "OBSTINATE",
+  "o": [
+   "Stubborn",
+   "Rigid",
+   "Yielding",
+   "Firm"
+  ],
+  "a": 2,
+  "e": "Obstinate = stubbornly refusing to change. Opposite: yielding (giving way)."
+ },
+ {
+  "id": "an-12",
+  "d": 2,
+  "q": "LETHARGIC",
+  "o": [
+   "Sluggish",
+   "Sleepy",
+   "Dull",
+   "Energetic"
+  ],
+  "a": 3,
+  "e": "Lethargic = lacking energy. Opposite: energetic."
+ },
+ {
+  "id": "an-13",
+  "d": 3,
+  "q": "VERBOSE",
+  "o": [
+   "Concise",
+   "Wordy",
+   "Talkative",
+   "Lengthy"
+  ],
+  "a": 0,
+  "e": "Verbose = using more words than needed. Opposite: concise."
+ },
+ {
+  "id": "an-14",
+  "d": 3,
+  "q": "EXONERATE",
+  "o": [
+   "Acquit",
+   "Accuse",
+   "Release",
+   "Pardon"
+  ],
+  "a": 1,
+  "e": "Exonerate = to free from blame. Opposite: accuse."
+ },
+ {
+  "id": "an-15",
+  "d": 3,
+  "q": "EPHEMERAL",
+  "o": [
+   "Brief",
+   "Fleeting",
+   "Permanent",
+   "Temporary"
+  ],
+  "a": 2,
+  "e": "Ephemeral = lasting a very short time. Opposite: permanent."
+ },
+ {
+  "id": "an-16",
+  "d": 2,
+  "q": "FRIVOLOUS",
+  "o": [
+   "Silly",
+   "Playful",
+   "Trivial",
+   "Serious"
+  ],
+  "a": 3,
+  "e": "Frivolous = not having any serious purpose. Opposite: serious."
+ },
+ {
+  "id": "an-17",
+  "d": 2,
+  "q": "CANDID",
+  "o": [
+   "Evasive",
+   "Frank",
+   "Honest",
+   "Open"
+  ],
+  "a": 0,
+  "e": "Candid = frank and open. Opposite: evasive (avoiding direct answers)."
+ },
+ {
+  "id": "an-18",
+  "d": 2,
+  "q": "AUGMENT",
+  "o": [
+   "Increase",
+   "Diminish",
+   "Boost",
+   "Enlarge"
+  ],
+  "a": 1,
+  "e": "Augment = to make greater. Opposite: diminish."
+ },
+ {
+  "id": "an-19",
+  "d": 3,
+  "q": "BENIGN",
+  "o": [
+   "Gentle",
+   "Harmless",
+   "Malignant",
+   "Kind"
+  ],
+  "a": 2,
+  "e": "Benign = gentle, not harmful. Opposite: malignant (harmful, malevolent)."
+ },
+ {
+  "id": "an-20",
+  "d": 1,
+  "q": "CONCEAL",
+  "o": [
+   "Hide",
+   "Cover",
+   "Mask",
+   "Reveal"
+  ],
+  "a": 3,
+  "e": "Conceal = to hide. Opposite: reveal."
+ },
+ {
+  "id": "an-21",
+  "d": 3,
+  "q": "AMELIORATE",
+  "o": [
+   "Improve",
+   "Ease",
+   "Worsen",
+   "Relieve"
+  ],
+  "a": 2,
+  "e": "Ameliorate = to make better. Opposite: worsen."
+ },
+ {
+  "id": "an-22",
+  "d": 3,
+  "q": "GARRULOUS",
+  "o": [
+   "Talkative",
+   "Chatty",
+   "Verbose",
+   "Taciturn"
+  ],
+  "a": 3,
+  "e": "Garrulous = excessively talkative. Opposite: taciturn (saying little)."
+ },
+ {
+  "id": "an-23",
+  "d": 3,
+  "q": "MAGNANIMOUS",
+  "o": [
+   "Mean",
+   "Generous",
+   "Noble",
+   "Liberal"
+  ],
+  "a": 0,
+  "e": "Magnanimous = generous and forgiving. Opposite: mean (petty, ungenerous)."
+ },
+ {
+  "id": "an-24",
+  "d": 2,
+  "q": "ZENITH",
+  "o": [
+   "Peak",
+   "Nadir",
+   "Summit",
+   "Apex"
+  ],
+  "a": 1,
+  "e": "Zenith = the highest point. Opposite: nadir (the lowest point)."
+ },
+ {
+  "id": "an-25",
+  "d": 2,
+  "q": "FRUGAL",
+  "o": [
+   "Thrifty",
+   "Economical",
+   "Extravagant",
+   "Prudent"
+  ],
+  "a": 2,
+  "e": "Frugal = careful with money. Opposite: extravagant."
+ },
+ {
+  "id": "an-26",
+  "d": 2,
+  "q": "EMPATHY",
+  "o": [
+   "Compassion",
+   "Sympathy",
+   "Concern",
+   "Indifference"
+  ],
+  "a": 3,
+  "e": "Empathy = understanding others' feelings. Opposite: indifference."
+ },
+ {
+  "id": "an-27",
+  "d": 3,
+  "q": "DEARTH",
+  "o": [
+   "Plenty",
+   "Scarcity",
+   "Lack",
+   "Want"
+  ],
+  "a": 0,
+  "e": "Dearth = scarcity or lack. Opposite: plenty."
+ },
+ {
+  "id": "an-28",
+  "d": 3,
+  "q": "INNOCUOUS",
+  "o": [
+   "Harmless",
+   "Harmful",
+   "Mild",
+   "Safe"
+  ],
+  "a": 1,
+  "e": "Innocuous = not harmful. Opposite: harmful."
+ },
+ {
+  "id": "an-29",
+  "d": 3,
+  "q": "ACQUIESCE",
+  "o": [
+   "Agree",
+   "Comply",
+   "Resist",
+   "Accept"
+  ],
+  "a": 2,
+  "e": "Acquiesce = to accept or agree without protest. Opposite: resist."
+ },
+ {
+  "id": "an-30",
+  "d": 2,
+  "q": "VIVACIOUS",
+  "o": [
+   "Lively",
+   "Cheerful",
+   "Spirited",
+   "Dull"
+  ],
+  "a": 3,
+  "e": "Vivacious = lively and animated. Opposite: dull."
+ }
 ]

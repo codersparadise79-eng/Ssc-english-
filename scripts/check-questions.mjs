@@ -2,16 +2,16 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = new URL('../src/data/questions/', import.meta.url).pathname;
+const dirs = ['questions', 'pyq'].map((d) => new URL(`../src/data/${d}/`, import.meta.url).pathname);
 const ids = new Set();
 const problems = [];
 let total = 0;
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+for (const dir of dirs) for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const list = JSON.parse(readFileSync(join(dir, file), 'utf8'));
   for (const q of list) {
     total++;
-    const where = `${file} ${q.id}`;
+    const where = `${dir.split('/').slice(-2)[0]}/${file} ${q.id}`;
     if (ids.has(q.id)) problems.push(`${where}: duplicate id`);
     ids.add(q.id);
     if (!Array.isArray(q.o) || q.o.length !== 4) problems.push(`${where}: needs exactly 4 options`);
@@ -20,8 +20,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     if (![1, 2, 3].includes(q.d)) problems.push(`${where}: difficulty must be 1-3`);
     if (!q.q?.trim()) problems.push(`${where}: missing question`);
     if (!q.e?.trim()) problems.push(`${where}: missing explanation`);
+    if (q.k && !['pyq', 'set'].includes(q.k)) problems.push(`${where}: k must be pyq or set`);
+    if (q.k && !q.src) problems.push(`${where}: missing src`);
   }
-  console.log(`${file}: ${list.length}`);
+  console.log(`${dir.split('/').slice(-2)[0]}/${file}: ${list.length}`);
 }
 
 console.log(`Total: ${total}`);

@@ -1,24 +1,39 @@
+// Own practice questions
 import errorSpotting from './questions/error_spotting.json';
 import fillBlanks from './questions/fill_blanks.json';
 import sentenceImprovement from './questions/sentence_improvement.json';
 import voice from './questions/voice.json';
 import narration from './questions/narration.json';
+import paraJumbles from './questions/para_jumbles.json';
 import synonyms from './questions/synonyms.json';
 import antonyms from './questions/antonyms.json';
 import idioms from './questions/idioms.json';
 import oneWord from './questions/one_word.json';
 import spelling from './questions/spelling.json';
+// Questions taken from the SSC PDFs (PYQs and topic-wise sets), reviewed and re-explained
+import pyqErrorSpotting from './pyq/error_spotting.json';
+import pyqFillBlanks from './pyq/fill_blanks.json';
+import pyqSentenceImprovement from './pyq/sentence_improvement.json';
+import pyqVoice from './pyq/voice.json';
+import pyqNarration from './pyq/narration.json';
+import pyqParaJumbles from './pyq/para_jumbles.json';
+import pyqSpelling from './pyq/spelling.json';
+
+/** pyq = tagged SSC exam question; set = from a CGL/CHSL 2025 topic-wise compilation; own = written for this app. */
+export type SourceKind = 'pyq' | 'set' | 'own';
 
 export type RawQuestion = {
   id: string;
-  d: number; // difficulty 1-3
+  d: number; // difficulty 1 easy, 2 medium, 3 hard
   q: string;
   o: string[];
   a: number;
   e: string;
+  src?: string;
+  k?: string;
 };
 
-export type Question = RawQuestion & { topic: TopicKey };
+export type Question = RawQuestion & { topic: TopicKey; kind: SourceKind };
 
 export type TopicKey =
   | 'error_spotting'
@@ -26,6 +41,7 @@ export type TopicKey =
   | 'sentence_improvement'
   | 'voice'
   | 'narration'
+  | 'para_jumbles'
   | 'synonyms'
   | 'antonyms'
   | 'idioms'
@@ -35,105 +51,103 @@ export type TopicKey =
 export type Topic = {
   key: TopicKey;
   name: string;
-  short: string;
+  group: 'Grammar' | 'Vocabulary';
   instruction: string;
   /** Options can be shown in random order (false where order matters, e.g. "No error" last). */
   shuffleOptions: boolean;
-  /** Show options as (a) (b) (c) (d) segments. */
-  lettered: boolean;
   questions: RawQuestion[];
 };
+
+const r = (...lists: unknown[]) => (lists as RawQuestion[][]).flat();
 
 export const TOPICS: Topic[] = [
   {
     key: 'error_spotting',
     name: 'Spotting Errors',
-    short: 'ERR',
-    instruction: 'Identify the segment that contains a grammatical error. If there is no error, select "No error".',
+    group: 'Grammar',
+    instruction: 'Identify the part of the sentence that contains an error. If there is no error, select "No error".',
     shuffleOptions: false,
-    lettered: true,
-    questions: errorSpotting,
+    questions: r(errorSpotting, pyqErrorSpotting),
   },
   {
     key: 'fill_blanks',
     name: 'Fill in the Blanks',
-    short: 'FIB',
-    instruction: 'Select the most appropriate option to fill in the blank.',
+    group: 'Grammar',
+    instruction: 'Select the most appropriate option to fill in the blank(s).',
     shuffleOptions: true,
-    lettered: false,
-    questions: fillBlanks,
+    questions: r(fillBlanks, pyqFillBlanks),
   },
   {
     key: 'sentence_improvement',
     name: 'Sentence Improvement',
-    short: 'IMP',
-    instruction: 'Select the option that best replaces the highlighted part. If no improvement is needed, select "No improvement".',
+    group: 'Grammar',
+    instruction: 'Select the option that best replaces the highlighted part. If no change is needed, select "No improvement".',
     shuffleOptions: false,
-    lettered: false,
-    questions: sentenceImprovement,
+    questions: r(sentenceImprovement, pyqSentenceImprovement),
   },
   {
     key: 'voice',
     name: 'Active & Passive Voice',
-    short: 'VOI',
+    group: 'Grammar',
     instruction: 'Select the option that correctly expresses the sentence in the other voice.',
     shuffleOptions: true,
-    lettered: false,
-    questions: voice,
+    questions: r(voice, pyqVoice),
   },
   {
     key: 'narration',
     name: 'Direct & Indirect Speech',
-    short: 'NAR',
+    group: 'Grammar',
     instruction: 'Select the option that correctly converts the sentence into the other form of speech.',
     shuffleOptions: true,
-    lettered: false,
-    questions: narration,
+    questions: r(narration, pyqNarration),
+  },
+  {
+    key: 'para_jumbles',
+    name: 'Para Jumbles',
+    group: 'Grammar',
+    instruction: 'Arrange the sentences in the correct order to form a meaningful paragraph.',
+    shuffleOptions: true,
+    questions: r(paraJumbles, pyqParaJumbles),
   },
   {
     key: 'synonyms',
     name: 'Synonyms',
-    short: 'SYN',
+    group: 'Vocabulary',
     instruction: 'Select the word most similar in meaning to the given word.',
     shuffleOptions: true,
-    lettered: false,
-    questions: synonyms,
+    questions: r(synonyms),
   },
   {
     key: 'antonyms',
     name: 'Antonyms',
-    short: 'ANT',
+    group: 'Vocabulary',
     instruction: 'Select the word most opposite in meaning to the given word.',
     shuffleOptions: true,
-    lettered: false,
-    questions: antonyms,
+    questions: r(antonyms),
   },
   {
     key: 'idioms',
     name: 'Idioms & Phrases',
-    short: 'IDI',
+    group: 'Vocabulary',
     instruction: 'Select the option that best expresses the meaning of the idiom or phrase.',
     shuffleOptions: true,
-    lettered: false,
-    questions: idioms,
+    questions: r(idioms),
   },
   {
     key: 'one_word',
     name: 'One Word Substitution',
-    short: 'OWS',
+    group: 'Vocabulary',
     instruction: 'Select the word that can be substituted for the given group of words.',
     shuffleOptions: true,
-    lettered: false,
-    questions: oneWord,
+    questions: r(oneWord),
   },
   {
     key: 'spelling',
     name: 'Spelling',
-    short: 'SPL',
+    group: 'Vocabulary',
     instruction: 'Select the correctly spelt word.',
     shuffleOptions: true,
-    lettered: false,
-    questions: spelling,
+    questions: r(spelling, pyqSpelling),
   },
 ];
 
@@ -141,10 +155,30 @@ export const TOPIC_BY_KEY: Record<TopicKey, Topic> = Object.fromEntries(
   TOPICS.map((t) => [t.key, t]),
 ) as Record<TopicKey, Topic>;
 
+const kindOf = (q: RawQuestion): SourceKind => (q.k === 'pyq' ? 'pyq' : q.k === 'set' ? 'set' : 'own');
+
 export const ALL_QUESTIONS: Question[] = TOPICS.flatMap((t) =>
-  t.questions.map((q) => ({ ...q, topic: t.key })),
+  t.questions.map((q) => ({ ...q, topic: t.key, kind: kindOf(q) })),
 );
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(
   ALL_QUESTIONS.map((q) => [q.id, q]),
 );
+
+export const questionsOf = (key: TopicKey) => ALL_QUESTIONS.filter((q) => q.topic === key);
+
+// ---- Filters shared by topic practice and mock tests
+export type Level = 0 | 1 | 2 | 3; // 0 = all
+export type SourceFilter = 'all' | 'pyq' | 'set' | 'own';
+
+export const LEVEL_LABEL: Record<Level, string> = { 0: 'All', 1: 'Easy', 2: 'Medium', 3: 'Hard' };
+export const SOURCE_LABEL: Record<SourceFilter, string> = {
+  all: 'All',
+  pyq: 'SSC PYQs',
+  set: '2025 sets',
+  own: 'Practice',
+};
+
+export function applyFilters(qs: Question[], level: Level, source: SourceFilter) {
+  return qs.filter((q) => (level === 0 || q.d === level) && (source === 'all' || q.kind === source));
+}

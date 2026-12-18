@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { C, MOCK } from '../theme';
-import { ALL_QUESTIONS, TOPICS, Topic } from '../data/topics';
+import { ALL_QUESTIONS, LEVEL_LABEL, Level, TOPICS, Topic } from '../data/topics';
 import { useData } from '../lib/store';
-import { Card, ProgressBar } from '../components/ui';
+import { Card, Chip, ProgressBar } from '../components/ui';
 
 export function topicStats(topic: Topic, stats: Record<string, { c: number; w: number; last: boolean }>) {
   let attempted = 0;
@@ -22,6 +22,9 @@ export function topicStats(topic: Topic, stats: Record<string, { c: number; w: n
   return { attempted, accuracy: total ? correct / total : null, mistakes, count: topic.questions.length };
 }
 
+const PYQ_COUNT: Record<string, number> = {};
+for (const q of ALL_QUESTIONS) if (q.kind === 'pyq') PYQ_COUNT[q.topic] = (PYQ_COUNT[q.topic] ?? 0) + 1;
+
 export default function HomeScreen({
   onTopic,
   onMock,
@@ -30,28 +33,64 @@ export default function HomeScreen({
   onProgress,
 }: {
   onTopic: (t: Topic) => void;
-  onMock: () => void;
+  onMock: (level: Level) => void;
   onMistakes: () => void;
   onBookmarks: () => void;
   onProgress: () => void;
 }) {
   const data = useData();
+  const [mockLevel, setMockLevel] = useState<Level>(0);
   const attempted = Object.keys(data.stats).length;
   const mistakes = Object.values(data.stats).filter((s) => !s.last).length;
+  const pyqTotal = ALL_QUESTIONS.filter((q) => q.kind === 'pyq').length;
+
+  const renderTopic = (t: Topic) => {
+    const ts = topicStats(t, data.stats);
+    const pyq = PYQ_COUNT[t.key];
+    return (
+      <Pressable key={t.key} onPress={() => onTopic(t)} style={({ pressed }) => [pressed && { opacity: 0.85 }]}>
+        <Card style={st.topic}>
+          <View style={st.topicHead}>
+            <View style={{ flex: 1 }}>
+              <Text style={st.topicName}>{t.name}</Text>
+              <Text style={st.topicSub}>
+                {ts.count} questions{pyq ? ` · ${pyq} PYQs` : ''}
+              </Text>
+            </View>
+            <Text style={st.topicMeta}>
+              {ts.attempted}/{ts.count}
+              {ts.accuracy !== null ? ` · ${Math.round(ts.accuracy * 100)}%` : ''}
+            </Text>
+          </View>
+          <ProgressBar
+            value={ts.attempted / ts.count}
+            color={ts.accuracy === null ? C.primary : ts.accuracy >= 0.75 ? C.good : ts.accuracy >= 0.5 ? C.warn : C.bad}
+          />
+        </Card>
+      </Pressable>
+    );
+  };
 
   return (
     <ScrollView contentContainerStyle={st.wrap}>
-      <Text style={st.title}>SSC CGL English</Text>
+      <Text style={st.title}>SSC English</Text>
       <Text style={st.sub}>
-        {ALL_QUESTIONS.length} questions · {attempted} attempted
+        {ALL_QUESTIONS.length} questions · {pyqTotal} SSC PYQs · {attempted} attempted
       </Text>
 
-      <Pressable onPress={onMock} style={({ pressed }) => [st.mock, pressed && { opacity: 0.9 }]}>
-        <Text style={st.mockTitle}>Start Mock Test</Text>
-        <Text style={st.mockSub}>
-          {MOCK.questions} questions · {MOCK.minutes} min · +{MOCK.plus} / −{MOCK.minus}
-        </Text>
-      </Pressable>
+      <View style={st.mock}>
+        <Pressable onPress={() => onMock(mockLevel)} style={({ pressed }) => [pressed && { opacity: 0.9 }]}>
+          <Text style={st.mockTitle}>Start Mock Test</Text>
+          <Text style={st.mockSub}>
+            {MOCK.questions} questions · {MOCK.minutes} min · +{MOCK.plus} / −{MOCK.minus}
+          </Text>
+        </Pressable>
+        <View style={st.mockChips}>
+          {([0, 1, 2, 3] as Level[]).map((l) => (
+            <Chip key={l} label={l === 0 ? 'Mixed' : LEVEL_LABEL[l]} on={mockLevel === l} onPress={() => setMockLevel(l)} inverse />
+          ))}
+        </View>
+      </View>
 
       <View style={st.row}>
         <Pressable onPress={onMistakes} style={({ pressed }) => [st.tile, pressed && { opacity: 0.85 }]}>
@@ -68,27 +107,10 @@ export default function HomeScreen({
         </Pressable>
       </View>
 
-      <Text style={st.section}>Practise by topic</Text>
-      {TOPICS.map((t) => {
-        const ts = topicStats(t, data.stats);
-        return (
-          <Pressable key={t.key} onPress={() => onTopic(t)} style={({ pressed }) => [pressed && { opacity: 0.85 }]}>
-            <Card style={st.topic}>
-              <View style={st.topicHead}>
-                <Text style={st.topicName}>{t.name}</Text>
-                <Text style={st.topicMeta}>
-                  {ts.attempted}/{ts.count}
-                  {ts.accuracy !== null ? ` · ${Math.round(ts.accuracy * 100)}%` : ''}
-                </Text>
-              </View>
-              <ProgressBar
-                value={ts.attempted / ts.count}
-                color={ts.accuracy === null ? C.primary : ts.accuracy >= 0.75 ? C.good : ts.accuracy >= 0.5 ? C.warn : C.bad}
-              />
-            </Card>
-          </Pressable>
-        );
-      })}
+      <Text style={st.section}>Grammar</Text>
+      {TOPICS.filter((t) => t.group === 'Grammar').map(renderTopic)}
+      <Text style={st.section}>Vocabulary</Text>
+      {TOPICS.filter((t) => t.group === 'Vocabulary').map(renderTopic)}
     </ScrollView>
   );
 }
@@ -100,6 +122,7 @@ const st = StyleSheet.create({
   mock: { backgroundColor: C.primary, borderRadius: 16, padding: 18 },
   mockTitle: { color: '#fff', fontSize: 20, fontWeight: '800' },
   mockSub: { color: '#DCE3FF', fontSize: 14, marginTop: 4 },
+  mockChips: { flexDirection: 'row', gap: 8, marginTop: 14, flexWrap: 'wrap' },
   row: { flexDirection: 'row', gap: 10, marginTop: 12 },
   tile: {
     flex: 1,
@@ -114,7 +137,8 @@ const st = StyleSheet.create({
   tileLabel: { fontSize: 13, color: C.muted, marginTop: 2 },
   section: { fontSize: 16, fontWeight: '800', color: C.text, marginTop: 22, marginBottom: 4 },
   topic: { marginTop: 10, paddingVertical: 14 },
-  topicHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
-  topicName: { fontSize: 16, fontWeight: '600', color: C.text, flex: 1 },
+  topicHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10, alignItems: 'flex-start' },
+  topicName: { fontSize: 16, fontWeight: '600', color: C.text },
+  topicSub: { fontSize: 12, color: C.muted, marginTop: 2 },
   topicMeta: { fontSize: 13, color: C.muted },
 });

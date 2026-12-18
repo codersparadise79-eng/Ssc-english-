@@ -89,14 +89,67 @@ export function RichQuestion({ text }: { text: string }) {
   );
 }
 
+const LEVEL = { 1: ['Easy', C.good, C.goodSoft], 2: ['Medium', C.warn, C.warnSoft], 3: ['Hard', C.bad, C.badSoft] } as const;
+
+export function Badges({ item }: { item: SessionItem }) {
+  const q = item.question;
+  const [label, fg, bg] = LEVEL[(q.d as 1 | 2 | 3) || 1];
+  const src = q.kind === 'pyq' ? `PYQ · ${q.src}` : q.kind === 'set' ? q.src ?? 'Topic-wise set' : 'Practice question';
+  return (
+    <View style={s.badges}>
+      <View style={[s.badge, { backgroundColor: bg }]}>
+        <Text style={[s.badgeText, { color: fg }]}>{label}</Text>
+      </View>
+      <View style={[s.badge, { backgroundColor: q.kind === 'pyq' ? C.primarySoft : C.bg, flexShrink: 1 }]}>
+        <Text style={[s.badgeText, { color: q.kind === 'pyq' ? C.primary : C.muted }]} numberOfLines={2}>
+          {src}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
 export function QuestionBlock({ item, showTopic }: { item: SessionItem; showTopic?: boolean }) {
   const topic = TOPIC_BY_KEY[item.question.topic];
   return (
     <View>
       {showTopic ? <Text style={s.topicTag}>{topic.name}</Text> : null}
+      <Badges item={item} />
       <Text style={s.instruction}>{topic.instruction}</Text>
       <RichQuestion text={item.question.q} />
     </View>
+  );
+}
+
+export function Chip({
+  label,
+  on,
+  onPress,
+  count,
+  inverse,
+}: {
+  label: string;
+  on: boolean;
+  onPress: () => void;
+  count?: number;
+  /** For use on a dark (primary) background. */
+  inverse?: boolean;
+}) {
+  const box = inverse
+    ? on
+      ? { backgroundColor: '#fff', borderColor: '#fff' }
+      : { backgroundColor: 'transparent', borderColor: 'rgba(255,255,255,0.6)' }
+    : on
+      ? s.chipOn
+      : null;
+  const color = inverse ? (on ? C.primary : '#fff') : on ? '#fff' : C.text;
+  return (
+    <Pressable onPress={onPress} style={[s.chip, box]} hitSlop={4} accessibilityState={{ selected: on }}>
+      <Text style={[s.chipText, { color }]}>
+        {label}
+        {count !== undefined ? ` ${count}` : ''}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -211,6 +264,12 @@ export const s = StyleSheet.create({
   },
   optionMarkText: { fontSize: 13, fontWeight: '700' },
   optionText: { flex: 1, fontSize: 16, lineHeight: 22 },
+  badges: { flexDirection: 'row', gap: 6, marginBottom: 10, flexWrap: 'wrap' },
+  badge: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
+  badgeText: { fontSize: 11, fontWeight: '700' },
+  chip: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: C.border, backgroundColor: C.card },
+  chipOn: { backgroundColor: C.primary, borderColor: C.primary },
+  chipText: { fontSize: 13, fontWeight: '700', color: C.text },
   explain: { marginTop: 16, borderRadius: 12, borderWidth: 1, padding: 14 },
   explainTitle: { fontWeight: '800', marginBottom: 4, fontSize: 15 },
   explainText: { fontSize: 15, lineHeight: 22, color: C.text },

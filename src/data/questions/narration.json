@@ -258,5 +258,44 @@
   ],
   "a": 3,
   "e": "'Must' (obligation) usually becomes 'had to'; 'now' becomes 'then'."
+ },
+ {
+  "id": "na-21",
+  "d": 3,
+  "q": "He said, \"Would that I were young again!\"",
+  "o": [
+   "He wished that he were young again.",
+   "He said that would he were young again.",
+   "He wished that he was being young again.",
+   "He exclaimed that he will be young again."
+  ],
+  "a": 0,
+  "e": "'Would that...!' expresses a wish, so report it with 'wished that'."
+ },
+ {
+  "id": "na-22",
+  "d": 3,
+  "q": "He said, \"Let me go home.\"",
+  "o": [
+   "He said that let him go home.",
+   "He requested that he might be allowed to go home.",
+   "He told to let him go home.",
+   "He proposed that they should go home."
+  ],
+  "a": 1,
+  "e": "'Let me...' as a request for permission becomes 'requested that he might be allowed to...'."
+ },
+ {
+  "id": "na-23",
+  "d": 2,
+  "q": "She said to me, \"Good morning! How are you?\"",
+  "o": [
+   "She said me good morning and how was I.",
+   "She wished me good morning and asked how are you.",
+   "She wished me good morning and asked how I was.",
+   "She told good morning and asked how I am."
+  ],
+  "a": 2,
+  "e": "Greetings are reported with 'wished', and the question becomes statement order with backshift: 'asked how I was'."
  }
 ]

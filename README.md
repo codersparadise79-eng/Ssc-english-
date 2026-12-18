@@ -4,9 +4,11 @@ A personal Android app for SSC CGL English grammar practice. Works fully offline
 
 ## Features
 
-- **10 topics:** spotting errors, fill in the blanks, sentence improvement, active/passive voice, direct/indirect speech, synonyms, antonyms, idioms & phrases, one word substitution, spelling.
-- **Practice mode:** instant feedback with an explanation of the rule; filter by all, quick 10, only new, or only your mistakes.
-- **Mock test:** 25 mixed questions, 15-minute timer, +2 / −0.5 marking, question palette, review of wrong and skipped answers.
+- **1,019 questions in 11 topics.** Grammar: spotting errors, fill in the blanks, sentence improvement, active/passive voice, direct/indirect speech, para jumbles. Vocabulary: synonyms, antonyms, idioms & phrases, one word substitution, spelling.
+- **Easy / Medium / Hard** filter in every topic, plus a source filter: SSC PYQs, 2025 topic-wise sets, or practice questions.
+- **Exam tags:** 179 SSC previous-year questions show the exam and date they appeared in (CGL, CHSL, CPO, MTS, Stenographer, Selection Post).
+- **Practice mode:** instant feedback with an explanation of the rule; all, quick 10, only new, or only your mistakes.
+- **Mock test:** 25 mixed questions (Mixed / Easy / Medium / Hard), 15-minute timer, +2 / −0.5 marking, question palette, review of wrong and skipped answers.
 - **Progress:** accuracy per topic (weakest first), mistakes to revise, bookmarks, test history.
 
 ## Getting the APK
@@ -19,9 +21,16 @@ Every push to `main` builds the app on GitHub Actions. When the build finishes:
 
 Newer builds install over the old one and keep your progress.
 
+## Where the questions come from
+
+- `src/data/questions/` — practice questions written for this app.
+- `src/data/pyq/` — questions taken from the SSC PYQ bank in *Pinnacle Zero to Hero in 60 Days* (tagged with exam and date) and from the CGL 2025 / CHSL 2025 topic-wise compilations. Each one was checked by hand: broken, duplicate or ambiguous questions were removed, wrong answer keys were corrected, and every explanation was rewritten.
+
+Fields `src` (where it appeared) and `k` (`pyq` or `set`) are optional; questions without them show as practice questions.
+
 ## Adding questions
 
-Questions live in `src/data/questions/<topic>.json`. Each entry:
+Add to `src/data/questions/<topic>.json`. Each entry:
 
 ```json
 {

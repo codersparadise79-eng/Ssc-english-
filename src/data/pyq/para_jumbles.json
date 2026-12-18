@@ -1,0 +1,797 @@
+[
+ {
+  "id": "cgl-134",
+  "d": 2,
+  "q": "1. Data preprocessing ensures that the input is clean and formatted correctly.\n2. Machine learning models require large datasets to train.\n3. The model is tested to evaluate its accuracy.\n4. Once trained, the model can be deployed for real-world applications.",
+  "o": [
+   "2-1-3-4",
+   "3-1-2-4",
+   "1-2-3-4",
+   "4-3-2-1"
+  ],
+  "a": 0,
+  "e": "Start with the need for large datasets (2), then preparing that data (1), testing the model (3), and finally deploying it (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-139",
+  "d": 2,
+  "q": "1. Electronics is the study of electric circuits involving active electrical components.\n2. It has wide applications in telecommunications, computing, and other technologies.\n3. The field encompasses the design of circuits and microprocessors.\n4. Modern electronics continues to evolve with advances in components and materials.",
+  "o": [
+   "1, 3, 2, 4",
+   "3, 2, 1, 4",
+   "4, 1, 2, 3",
+   "2, 3, 1, 4"
+  ],
+  "a": 0,
+  "e": "Define electronics (1), describe what the field covers (3), give its applications (2), and end with how it keeps evolving (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-140",
+  "d": 1,
+  "q": "1. Research begins with observing and identifying a problem or question.\n2. Next, a hypothesis is formulated as a tentative explanation.\n3. Experiments and data collection follow to test the hypothesis.\n4. After analysis, conclusions are drawn that support or refute the hypothesis.",
+  "o": [
+   "1, 2, 3, 4",
+   "2, 1, 3, 4",
+   "3, 4, 1, 2",
+   "1, 4, 2, 3"
+  ],
+  "a": 0,
+  "e": "The steps of research in order: observe a problem (1), form a hypothesis (2), test it (3), draw conclusions (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-141",
+  "d": 1,
+  "q": "1. Blockchain technology is a decentralized ledger system that ensures transparency and security.\n2. Transactions are recorded in blocks that are linked and secured using cryptography.\n3. This technology underpins cryptocurrencies and has potential applications across industries.\n4. The decentralized nature eliminates the need for intermediaries.",
+  "o": [
+   "1, 2, 3, 4",
+   "3, 4, 1, 2",
+   "2, 1, 3, 4",
+   "4, 3, 2, 1"
+  ],
+  "a": 0,
+  "e": "Define blockchain (1), explain how blocks work (2), give its uses (3), and add a key benefit (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-142",
+  "d": 1,
+  "q": "1. The water cycle describes the continuous movement of water on, above, and below the surface of the Earth.\n2. Water evaporates from oceans, lakes, and rivers and forms clouds through condensation.\n3. Precipitation returns water to the surface, replenishing water bodies and soil moisture.\n4. This cycle is vital for sustaining life and ecosystems.",
+  "o": [
+   "2, 4, 3, 1",
+   "1, 2, 3, 4",
+   "3, 1, 2, 4",
+   "4, 3, 2, 1"
+  ],
+  "a": 1,
+  "e": "Define the water cycle (1), then evaporation and clouds (2), precipitation (3), and its importance (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-143",
+  "d": 1,
+  "q": "1. Climate change is caused by natural factors and human activities, especially the burning of fossil fuels.\n2. The greenhouse effect traps heat in the atmosphere, leading to global warming.\n3. Rising temperatures affect weather patterns, sea levels, and biodiversity.\n4. Addressing climate change requires global cooperation and sustainable policies.",
+  "o": [
+   "2, 1, 3, 4",
+   "3, 4, 1, 2",
+   "1, 2, 3, 4",
+   "4, 3, 2, 1"
+  ],
+  "a": 2,
+  "e": "Causes (1), mechanism (2), effects (3), and the solution (4) give a logical flow.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-145",
+  "d": 1,
+  "q": "1. The human brain is a highly complex organ responsible for thought, memory, and emotion.\n2. It contains billions of neurons that communicate through electrical and chemical signals.\n3. Different regions of the brain specialize in various functions.\n4. Advances in neuroscience have enhanced understanding of brain processes and disorders.",
+  "o": [
+   "1, 2, 3, 4",
+   "2, 1, 4, 3",
+   "3, 4, 2, 1",
+   "4, 3, 1, 2"
+  ],
+  "a": 0,
+  "e": "Introduce the brain (1), describe neurons with 'It' (2), regional functions (3), and modern research (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-147",
+  "d": 1,
+  "q": "1. The internet has revolutionized the way people access information and communicate.\n2. It has created new opportunities in commerce, education, and social interaction.\n3. However, it also presents challenges such as privacy concerns and misinformation.\n4. Understanding and addressing these issues is critical for maximizing the benefits of the internet.",
+  "o": [
+   "2,1,3,4",
+   "1,2,3,4",
+   "3,4,1,2",
+   "4,3,2,1"
+  ],
+  "a": 1,
+  "e": "Introduce the internet (1), its opportunities (2), 'However' its challenges (3), and the need to address them (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-148",
+  "d": 2,
+  "q": "1. This allows them to navigate and perform tasks with a high degree of precision in various environments, from factory floors to surgical theaters.\n2. Robotics is an interdisciplinary field of engineering and computer science that deals with the design, construction, and operation of robots.\n3. The core of a modern robot is its programming, which utilizes sophisticated algorithms and sensors to process information.\n4. These machines are designed to assist humans by automating tasks that are either repetitive, hazardous, or require a level of accuracy beyond human capability.",
+  "o": [
+   "2, 4, 3, 1",
+   "4, 3, 1, 2",
+   "3, 1, 2, 4",
+   "2, 3, 4, 1"
+  ],
+  "a": 0,
+  "e": "Define robotics (2), state what the machines are designed for (4), explain their programming (3), and 'This allows them...' (1) completes the idea.",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-149",
+  "d": 2,
+  "q": "1. This requires a strong understanding of both hardware and software, as well as an appreciation for human-centered design.\n2. Robotics is an interdisciplinary field of engineering and computer science that deals with the design, construction, and operation of robots.\n3. The ultimate goal is to create machines that can assist humans by automating tasks that are either repetitive, hazardous, or require a level of accuracy beyond human capability.\n4. The field is continuously evolving, driven by advancements in artificial intelligence and sensor technology.",
+  "o": [
+   "2, 3, 1, 4",
+   "1, 3, 2, 4",
+   "4, 1, 2, 3",
+   "3, 1, 2, 4"
+  ],
+  "a": 0,
+  "e": "Define robotics (2), its ultimate goal (3), what 'this requires' (1), and how the field evolves (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-150",
+  "d": 2,
+  "q": "1. This process, a crucial part of the water cycle, ensures that freshwater resources are replenished and distributed globally.\n2. The sun's energy drives the evaporation of water from oceans, lakes, and rivers.\n3. When the moist air cools, it condenses to form clouds, which then release the water back as precipitation.\n4. The resulting water vapor then rises into the atmosphere, carried by air currents.",
+  "o": [
+   "2, 4, 3, 1",
+   "1, 2, 4, 3",
+   "4, 3, 2, 1",
+   "3, 2, 1, 4"
+  ],
+  "a": 0,
+  "e": "The sun drives evaporation (2), the vapour rises (4), it condenses and falls as rain (3), and 'This process' sums it up (1).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-155",
+  "d": 2,
+  "q": "1. The primary purpose of this process is to ensure that the food we eat is safe and does not contain harmful bacteria or other contaminants.\n2. Food processing is a series of methods used to transform raw ingredients into consumable products.\n3. These methods can range from simple actions like cutting and grinding to more complex procedures such as pasteurization and fermentation.\n4. Furthermore, it also helps to preserve food, extend its shelf life, and enhance its nutritional value.",
+  "o": [
+   "2, 3, 1, 4",
+   "1, 2, 3, 4",
+   "4, 3, 1, 2",
+   "4, 2, 1, 3"
+  ],
+  "a": 0,
+  "e": "Define food processing (2), give its methods (3), state its primary purpose (1), and add 'Furthermore' benefits (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-158",
+  "d": 1,
+  "q": "1. The scientific study of earthquakes is called seismology.\n2. Seismologists use instruments to measure the strength and location of earthquakes.\n3. Earthquakes can cause significant damage to communities and infrastructure.\n4. Improving earthquake prediction and preparedness helps mitigate risks.",
+  "o": [
+   "1, 2, 3, 4",
+   "3, 4, 1, 2",
+   "4, 3, 2, 1",
+   "2, 1, 4, 3"
+  ],
+  "a": 0,
+  "e": "Define seismology (1), how seismologists work (2), the damage earthquakes cause (3), and how to reduce risk (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-159",
+  "d": 1,
+  "q": "1. The human cardiovascular system circulates blood throughout the body.\n2. It consists of the heart, blood vessels, and blood.\n3. This system delivers oxygen and nutrients while removing waste products.\n4. Maintaining cardiovascular health is vital for overall wellness.",
+  "o": [
+   "1, 2, 3, 4",
+   "4, 3, 2, 1",
+   "2, 1, 4, 3",
+   "3, 4, 1, 2"
+  ],
+  "a": 0,
+  "e": "Introduce the system (1), its parts with 'It' (2), its function with 'This system' (3), and why health matters (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "cgl-166",
+  "d": 1,
+  "q": "1. The Earth's atmosphere protects life by filtering solar radiation and regulating temperature.\n2. Human activities have altered atmospheric composition, causing environmental issues.\n3. Climate change and air pollution are pressing global challenges.\n4. Addressing these requires scientific research and policy action.",
+  "o": [
+   "1, 2, 3, 4",
+   "3, 4, 1, 2",
+   "4, 3, 2, 1",
+   "2, 1, 4, 3"
+  ],
+  "a": 0,
+  "e": "The atmosphere's role (1), human changes to it (2), the resulting challenges (3), and the actions needed (4).",
+  "src": "CGL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-300",
+  "d": 2,
+  "q": "P. But the fleet was caught off guard as a sudden, strong storm blew in from the sea.\nQ. Confident in their strategy to blockade the enemy port, the admiral gave the order for the ships to proceed.\nR. The conflict became a desperate struggle for survival due to the unanticipated weather.\nS. Without firing a shot, they were to cut off supplies and compel a surrender.",
+  "o": [
+   "P, S, Q, R",
+   "S, R, P, Q",
+   "Q, S, P, R",
+   "R, S, P, Q"
+  ],
+  "a": 2,
+  "e": "Q gives the plan, S explains it ('Without firing a shot...'), P brings the twist ('But ... storm'), and R gives the outcome.",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-301",
+  "d": 2,
+  "q": "P. However, as the Empire grew, a series of internal and external pressures began to mount.\nQ. The Roman Empire was the most powerful civilisation in history at its height.\nR. Its gradual decline was caused by a confluence of political corruption, military overstretch, and economic instability.\nS. Its vast network of roads, laws, and military outposts brought a period of peace and prosperity.",
+  "o": [
+   "R, S, P, Q",
+   "P, S, Q, R",
+   "R, P, S, Q",
+   "Q, S, P, R"
+  ],
+  "a": 3,
+  "e": "Introduce the empire (Q), its achievements (S), 'However' the pressures (P), and the decline (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-302",
+  "d": 1,
+  "q": "P. She selected the ideal candidate for each character by casting the actors.\nQ. She helped them discover their voices and goals while guiding them through the rehearsal process.\nR. She collaborated with the set and lighting designers to achieve the ideal ambience.\nS. She witnessed her actors realise her vision in front of an audience on opening night.",
+  "o": [
+   "Q, S, R, P",
+   "R, Q, P, S",
+   "P, Q, R, S",
+   "S, Q, R, P"
+  ],
+  "a": 2,
+  "e": "The director's work in time order: casting (P), rehearsals (Q), set and lighting (R), opening night (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-303",
+  "d": 2,
+  "q": "P. It soon became a very important tool for long-distance information communication.\nQ. The invention of the telegraph was one of the most remarkable technological advances of the 19th century.\nR. In linking cities and even continents with its cable and signal networks, it transformed the rhythm of life.\nS. This rate of communication had a revolutionary effect on the conduct of politics, business, and warfare.",
+  "o": [
+   "Q, P, R, S",
+   "S, P, R, Q",
+   "P, Q, R, S",
+   "R, P, Q, S"
+  ],
+  "a": 0,
+  "e": "Introduce the telegraph (Q), 'It soon became' an important tool (P), how it transformed life (R), and 'This rate of communication' had wide effects (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-304",
+  "d": 3,
+  "q": "P. The restoration project was hailed as a triumph of community and expert cooperation.\nQ. The valuable texts and historic architecture of the old library were preserved throughout its restoration.\nR. The library quickly gained international recognition as a cultural icon.\nS. To guarantee the restoration's correctness, local historians and preservationists collaborated.",
+  "o": [
+   "R, Q, P, S",
+   "S Q, P, R",
+   "R, S, P, Q",
+   "Q, S, P, R"
+  ],
+  "a": 3,
+  "e": "The preservation (Q), how correctness was ensured (S), praise for the project (P), and international recognition (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-306",
+  "d": 3,
+  "q": "P. She examined the old manuscript closely, observing the fading ink.\nQ. After that, she turned the fragile pages carefully so as not to break them any more.\nR. With a long history filled with tales, the book has been handed down through the centuries.\nS. Before starting the restoration procedure, she got the equipment and supplies she would need ready.",
+  "o": [
+   "P, S, Q, R",
+   "S, R, P, Q",
+   "Q, S, P, R",
+   "R, S, P, Q"
+  ],
+  "a": 3,
+  "e": "Background of the book (R), preparing equipment (S), examining the manuscript (P), and 'After that' turning the pages (Q).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-307",
+  "d": 1,
+  "q": "P. He spent his days in the lab, carefully scanning samples under a microscope.\nQ. Dr. Alistair Finch was an accomplished biologist who specialized in the discovery of new species.\nR. His peers would tease him that he looked more upon the microbial world than on the actual one.\nS. His greatest find was from a small, ordinary pond deep in the Amazon rainforest.",
+  "o": [
+   "QPRS",
+   "PQRS",
+   "PRQS",
+   "RPSQ"
+  ],
+  "a": 0,
+  "e": "Introduce Dr Finch (Q), his routine (P), what his peers said (R), and his greatest find (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-308",
+  "d": 2,
+  "q": "P. She repeatedly listened to the song, taking in its passion and rhythm.\nQ. She made a sequence of motions and connected them to form a smooth flow.\nR. Her artistic vision was brought to the stage by the dancers, who executed the work brilliantly.\nS. She taught the dance to her troupe, refining each step and making sure every moment was synchronized.",
+  "o": [
+   "R, Q, S, P",
+   "S, Q, P, R",
+   "Q, P, S, R",
+   "P, Q, S, R"
+  ],
+  "a": 3,
+  "e": "Listening to the song (P), creating moves (Q), teaching the troupe (S), and the final performance (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-309",
+  "d": 2,
+  "q": "P. He fuelled his body for the rigorous workout by adhering to a particular diet and drinking plenty of water.\nQ. He pushed his body to its limits by going on lengthy runs on the weekends.\nR. Throughout the week, he increased his endurance by running shorter distances.\nS. He was tired but elated when he crossed the finish line on race day.",
+  "o": [
+   "Q, R, P, S",
+   "P, R, Q, S",
+   "S, R, Q, P",
+   "R, S, Q, P"
+  ],
+  "a": 1,
+  "e": "Preparation in order: diet (P), short weekday runs (R), long weekend runs (Q), and race day (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-310",
+  "d": 2,
+  "q": "P. The public park in the city was converted into a lively community centre with green areas and recreational facilities.\nQ. It was a much-awaited project that united the community and had a friendly environment.\nR. The park soon became a favourite destination for families, fitness buffs, and nature enthusiasts.\nS. Volunteers and local businesses joined hands to donate resources such as plants, benches, and tools.",
+  "o": [
+   "P, S, Q, R",
+   "Q, S, R, P",
+   "S, P, R, Q",
+   "R, Q, P, S"
+  ],
+  "a": 0,
+  "e": "The park was converted (P), volunteers helped (S), 'It was a much-awaited project' (Q), and it became popular (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-311",
+  "d": 1,
+  "q": "P. He started leaning big branches on a solid wood after discovering a natural hollow in the ground.\nQ. He made a frame for the walls by weaving smaller branches between the major supports.\nR. To provide insulation, he covered the structure with thick grass and leaf layers.\nS. He was shielded from the rain and wind within the completed shelter.",
+  "o": [
+   "R, Q, P, S",
+   "P, S, R, Q",
+   "P, Q, R, S",
+   "S, Q, R, P"
+  ],
+  "a": 2,
+  "e": "Building a shelter step by step: main branches (P), wall frame (Q), insulation (R), and shelter from the rain (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-312",
+  "d": 1,
+  "q": "P. A wonder of contemporary urban planning was the city's new public transport system.\nQ. It was intended to lessen traffic jams and enhance the city's air quality overall.\nR. The project needed a significant government investment and took more than ten years to finish.\nS. The system was a massive hit with commuters, even if it was expensive.",
+  "o": [
+   "R, Q, P, S",
+   "P, Q, R, S",
+   "S, Q, R, P",
+   "Q, P, R, S"
+  ],
+  "a": 1,
+  "e": "Introduce the system (P), 'It was intended' (Q), how it was built (R), and its success (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-313",
+  "d": 2,
+  "q": "P. She presented the findings to her team, revealing new patterns in the business.\nQ. She created a series of functions to clean and transform the data, making it usable.\nR. She developed a dashboard to visualise the insights and trends hidden in the data.\nS. She wrote a script to extract raw data from multiple sources.",
+  "o": [
+   "R, Q, P, S",
+   "S, Q, R, P",
+   "P, Q, R, S",
+   "R, Q, S, P"
+  ],
+  "a": 1,
+  "e": "Data work in order: extract the data (S), clean it (Q), build a dashboard (R), present the findings (P).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-314",
+  "d": 2,
+  "q": "P. The group of scientists was looking for a new planet outside of our solar system, known as an exoplanet.\nQ. They observed the far-off star using a powerful telescope in search of a telltale dimming of its brightness.\nR. They found a new planet, establishing its existence through a series of follow-up observations.\nS. This slight dimming would indicate a planet passing in front of the star.",
+  "o": [
+   "S, Q, P, R",
+   "Q, R, S, P",
+   "P, Q, S, R",
+   "R, Q, S, P"
+  ],
+  "a": 2,
+  "e": "The search (P), watching for dimming (Q), 'This slight dimming' explained (S), and the discovery (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-315",
+  "d": 2,
+  "q": "P. He removed all old paint and flaws from the whole automobile body by sanding it.\nQ. He watched the fresh paint dry to a smooth finish after applying multiple thin, even coats.\nR. He shielded the windows and trim from overspray by carefully masking them off.\nS. The vehicle had a perfect colour, appeared brand new, and was prepared for driving.",
+  "o": [
+   "Q, R, P, S",
+   "P, R, Q, S",
+   "S, R, Q, P",
+   "R, P, Q, S"
+  ],
+  "a": 1,
+  "e": "Car painting in order: sanding (P), masking (R), painting (Q), and the finished car (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-316",
+  "d": 1,
+  "q": "P. The perfect gift appeared on her screen, so she clicked to add it to her cart.\nQ. She typed in her address and credit card details, then checked out.\nR. With a final click, her order was placed and confirmed.\nS. Now she waits for the package to arrive at her doorstep.",
+  "o": [
+   "P, Q, R, S",
+   "S, Q, P, S",
+   "Q, R, P, S",
+   "S, P, R, Q"
+  ],
+  "a": 0,
+  "e": "Online shopping in order: add to cart (P), check out (Q), order confirmed (R), waiting for delivery (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-317",
+  "d": 2,
+  "q": "P. He developed his finger strength and dexterity by practicing his scales and chords daily.\nQ. He studied sheet music for hours, learning to play tunes that got harder and harder.\nR. He had mastered his new instrument and was now a musician.\nS. He played a challenging piece perfectly from memory while performing for his buddies.",
+  "o": [
+   "P, Q, S, R",
+   "R, Q, S, P",
+   "Q, P, S, R",
+   "S, Q, P, R"
+  ],
+  "a": 0,
+  "e": "Daily practice (P), harder pieces (Q), performing for friends (S), and having mastered the instrument (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-318",
+  "d": 1,
+  "q": "P. He disassembled the old engine with care, marking each component precisely.\nQ. He torqued the bolts to the precise specifications, put in new gaskets, and replaced old parts.\nR. After reassembling the engine, he put it back in the vehicle and reattached all of the hoses.\nS. On the first turn of the key, the engine flickered to life and resumed its flawless operation.",
+  "o": [
+   "R, Q, P, S",
+   "P, Q, R, S",
+   "S, Q, R, P",
+   "Q, P, R, S"
+  ],
+  "a": 1,
+  "e": "Engine repair in order: take it apart (P), replace parts (Q), reassemble (R), start it (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-319",
+  "d": 2,
+  "q": "P. As a result, the software significantly improved operational efficiency across departments.\nQ. The team worked tirelessly, refining the code and testing each feature for compatibility.\nR. It was designed to simplify daily tasks and provide real-time data analysis.\nS. A groundbreaking new software was developed to streamline workflow and increase productivity.",
+  "o": [
+   "S, R, Q, P",
+   "P, R, Q, S",
+   "R, S, Q, P",
+   "S, P, Q, R"
+  ],
+  "a": 0,
+  "e": "Introduce the software (S), 'It was designed' (R), the team's work (Q), and 'As a result' (P).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-320",
+  "d": 1,
+  "q": "P. He took a very thin slice of a tissue sample and placed it on a glass slide.\nQ. He added a single drop of a staining solution to make the cells visible.\nR. He carefully placed a thin cover slip over the sample to protect it.\nS. He placed the slide under the microscope to begin his examination.",
+  "o": [
+   "S, Q, P, R",
+   "P, Q, R, S",
+   "R, Q, P, S",
+   "Q, Q, R, P"
+  ],
+  "a": 1,
+  "e": "Slide preparation in order: slice and place (P), stain (Q), cover slip (R), microscope (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-321",
+  "d": 2,
+  "q": "P. A robot built to tackle a challenging challenge served as the students' final assignment.\nQ. The code that would enable the machine to traverse a maze was written over weeks.\nR. Their engineering, programming, and design abilities came together to create it.\nS. The robot's faultless performance demonstrated their commitment and cooperation.",
+  "o": [
+   "Q, R, P, S",
+   "R, Q, P, S",
+   "S, R, Q, P",
+   "P, R, Q, S"
+  ],
+  "a": 3,
+  "e": "The assignment (P), the skills combined to create it (R), writing the code (Q), and the final performance (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-322",
+  "d": 1,
+  "q": "P. In search of the queen bee, he cautiously opened the beehive and examined the frames.\nQ. He took out a honey frame and scraped off the wax covers with a knife.\nR. He put the frame in an extractor, which used centrifugal force to spin the honey out.\nS. As a delightful reward for his labour, he filled jars with the delicious, fresh honey.",
+  "o": [
+   "P, Q, R, S",
+   "Q, P, R, S",
+   "R, Q, P, S",
+   "S, Q, R, P"
+  ],
+  "a": 0,
+  "e": "Beekeeping in order: open the hive (P), remove a frame (Q), extract the honey (R), fill jars (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-323",
+  "d": 1,
+  "q": "P. He turned the board towards the coast when he noticed a nice swell coming.\nQ. In search of the ideal wave, he paddled his board out to the deep water.\nR. He pushed up onto his feet after paddling hard, cautiously balancing on the board.\nS. He rode the wave to the sand for a few beautiful seconds.",
+  "o": [
+   "S, P, Q, R",
+   "R, P, Q, S",
+   "Q, P, R, S",
+   "S, P, R, Q"
+  ],
+  "a": 2,
+  "e": "Surfing in order: paddle out (Q), spot a swell (P), stand up (R), ride the wave (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-324",
+  "d": 1,
+  "q": "P. He collected water from a stream into a pot and placed it over a fire.\nQ. He brought the water to a rolling boil for several minutes, killing all the pathogens.\nR. He took a drink of the clear, safe water, his thirst finally quenched.\nS. He allowed the water to cool, then poured it through a cloth to filter out any sediment.",
+  "o": [
+   "P, Q, S, R",
+   "R, Q, S, P",
+   "Q, P, S, R",
+   "R, S, Q, P"
+  ],
+  "a": 0,
+  "e": "Purifying water in order: collect and heat (P), boil (Q), cool and filter (S), drink (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-325",
+  "d": 2,
+  "q": "P. As a result, they were able to produce crops that would feed a population that was growing quickly.\nQ. The Incas were skilled builders who carved terraces onto the Andes mountains' precipitous slopes.\nR. Where there had previously been no level, fruitful soil, these terraces produced it.\nS. Their empire's stability and wealth were mainly due to their agricultural inventiveness.",
+  "o": [
+   "Q, R, P, S",
+   "S, R, P, Q",
+   "R, Q, P, S",
+   "P, R, Q, S"
+  ],
+  "a": 0,
+  "e": "Introduce the Inca terraces (Q), what they produced (R), 'As a result' more crops (P), and the overall effect on the empire (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-326",
+  "d": 1,
+  "q": "P. He created mockups of each screen the user would view in order to build the user interface.\nQ. He programmed the app's features and response, writing the fundamental logic.\nR. He fixed errors and made sure the app ran well by testing it on a variety of devices.\nS. He made the finished product available for download by uploading it to the app store.",
+  "o": [
+   "R, Q, P, S",
+   "Q, P, R, S",
+   "S, Q, R, P",
+   "P, Q, R, S"
+  ],
+  "a": 3,
+  "e": "App building in order: design mockups (P), program features (Q), test (R), publish (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-328",
+  "d": 1,
+  "q": "P. He connected the modem to the wall and the wireless router to the modem.\nQ. He followed the setup wizard on his computer, configuring the network's name and password.\nR. He connected all his devices to the new network, from his phone to his smart TV.\nS. He performed a speed test, confirming his home now had a strong and reliable connection.",
+  "o": [
+   "S, Q, P, R",
+   "P, Q, R, S",
+   "S, Q, R, P",
+   "Q, R, P, S"
+  ],
+  "a": 1,
+  "e": "Home internet setup in order: connect devices (P), configure the network (Q), connect gadgets (R), test speed (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-329",
+  "d": 2,
+  "q": "P. A large-scale migration was triggered in 1848 by the discovery of gold in California.\nQ. Prospectors from all over the world were drawn to the promise of immediate fortune.\nR. Few of the \"Forty-Niners\" did become wealthy.\nS. Towns and communities in the American West proliferated as a result of this migration.",
+  "o": [
+   "S, Q, R, P",
+   "P, Q, S, R",
+   "Q, P, R, S",
+   "R, Q, P, S"
+  ],
+  "a": 1,
+  "e": "The gold discovery triggered migration (P), prospectors came (Q), towns grew from 'this migration' (S), though few became rich (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-330",
+  "d": 1,
+  "q": "P. The kettle whistled, its steam a thin column in the quiet kitchen.\nQ. He placed a teabag in his favourite mug, pouring the hot water over it.\nR. A splash of milk clouded the dark liquid, turning it a comforting caramel colour.\nS. With the first warm sip, the morning felt a little more manageable.",
+  "o": [
+   "P, Q, R, S",
+   "S, Q, R, P",
+   "Q, S, P, R",
+   "R, Q, P, S"
+  ],
+  "a": 0,
+  "e": "Making tea in order: kettle whistles (P), pour water (Q), add milk (R), first sip (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-331",
+  "d": 2,
+  "q": "P. The research team recruited a large group of qualified participants for the study.\nQ. At the end of the trial, they analysed the results to determine the drug's effectiveness.\nR. The team monitored the health and progress of all the participants for several months.\nS. Half the participants received the new drug, while the other half received a placebo.",
+  "o": [
+   "R, S, Q, P",
+   "P, S, R, Q",
+   "Q, S R, P",
+   "R, S, P, Q"
+  ],
+  "a": 1,
+  "e": "A drug trial in order: recruit participants (P), split them drug/placebo (S), monitor them (R), analyse results (Q).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-332",
+  "d": 2,
+  "q": "P. The last sculpture, a woman carved from one block of marble, had an expression of deep sorrow.\nQ. For months, the sculptor had worked incessantly, hacking away at the rock.\nR. She was motivated by a black-and-white photo of her grandmother taken during times of severe hardship.\nS. The painting was a dedication, a gesture of honouring the memory and the resilience of the woman.",
+  "o": [
+   "P, R, Q, S",
+   "R, Q, P, S",
+   "S, R, P, Q",
+   "Q, R, P, S"
+  ],
+  "a": 3,
+  "e": "The sculptor's long work (Q), her inspiration (R), the finished sculpture (P), and what it meant (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-333",
+  "d": 2,
+  "q": "P. He presented his diagnosis and suggested a course of treatment with assurance.\nQ. In order to search for particular markers, he ordered a number of imaging scans and blood tests.\nR. He went over all the information, comparing it to what he knew about medicine.\nS. As the patient explained their symptoms, the doctor paid close attention.",
+  "o": [
+   "S, P, R, Q",
+   "Q, S, R, P",
+   "S, Q, R, P",
+   "P, Q, R, S"
+  ],
+  "a": 2,
+  "e": "The doctor listens (S), orders tests (Q), reviews the results (R), and gives a diagnosis (P).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-334",
+  "d": 1,
+  "q": "P. He started assembling the deck planks, fastening each one in a neat, even line.\nQ. He made sure that every angle was precisely square when he constructed the deck with beams and joists.\nR. He prepared the foundation by excavating holes and positioning the building's columns.\nS. He took a step back and admired the new outdoor area, a sturdy deck that was made to stay.",
+  "o": [
+   "S, Q, P, R",
+   "R, Q, P, S",
+   "Q, R, P, S",
+   "P, Q, R, S"
+  ],
+  "a": 1,
+  "e": "Building a deck: foundation (R), frame (Q), planks (P), the finished deck (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-336",
+  "d": 2,
+  "q": "P. She poured the hot liquid into her favourite mug.\nQ. A downpour had started raining hard, beating against the windowpanes in steady rhythm.\nR. The kitchen was filled with the scent of cinnamon and cloves, a comforting and warm smell.\nS. It was a fantastic night to have a mug of hot cider.",
+  "o": [
+   "RQPS",
+   "QSRP",
+   "SPQR",
+   "RPQS"
+  ],
+  "a": 1,
+  "e": "The rain sets the scene (Q), 'It was a fantastic night for hot cider' (S), the smell of spices (R), pouring the cider (P).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-337",
+  "d": 2,
+  "q": "P. The air was heavy with the reek of seaweed and salt.\nQ. He walked down the deserted beach, the sand cool against his bare feet.\nR. The sun went below the horizon, coloring the sky with orange, pink, and purple colors.\nS. The waves gently lapped at the shore, a constant, soothing sound.",
+  "o": [
+   "Q, P, S, R",
+   "R, Q, S, P",
+   "P, Q, R, S",
+   "S, Q, R, P"
+  ],
+  "a": 0,
+  "e": "He walks on the beach (Q), the smell of the sea (P), the sound of waves (S), and the sunset as a closing image (R).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-338",
+  "d": 2,
+  "q": "P. They believed that individuals were free to make their own choices, but were also condemned to bear the responsibility for them.\nQ. Existentialist philosophers emerged in the 20th century, seeking to understand the human condition in a world without inherent meaning.\nR. The movement was a response to the moral vacuum left by the devastation of two world wars.\nS. This radical sense of freedom, therefore, came with a profound sense of anxiety and dread.",
+  "o": [
+   "P, R, Q, S",
+   "Q, R, P, S",
+   "S, R, P, Q",
+   "R, Q, P, S"
+  ],
+  "a": 1,
+  "e": "Introduce existentialists (Q), why the movement arose (R), their belief about freedom (P), and 'therefore' its consequence (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-339",
+  "d": 1,
+  "q": "P. He took his keys and scrawled a few last things on his shopping list.\nQ. He loaded his cart with bread, milk, and some goodies while navigating the crowded aisles.\nR. He paid for his meal at the register while the cashier's scanner beeped steadily.\nS. At last, he made it home, eager to pack and begin the week.",
+  "o": [
+   "P, Q, R, S",
+   "R, Q, S, R",
+   "R, Q, P, S",
+   "S, Q, R, P"
+  ],
+  "a": 0,
+  "e": "Going shopping in order: list and keys (P), shopping (Q), paying (R), going home (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ },
+ {
+  "id": "chsl-340",
+  "d": 1,
+  "q": "P. After laying out a grid across the site, the team started to dig out the topsoil layers gently.\nQ. They meticulously documented the location of artefacts as they were gradually unearthed using trowels and brushes.\nR. Every item they discovered, including old tools and shattered ceramics, was cleaned and catalogued.\nS. The artefacts brought the past of a long-lost culture to life by telling a story.",
+  "o": [
+   "P, S, Q, S",
+   "Q, P, R, S",
+   "S, Q, R, P",
+   "P, Q, R, S"
+  ],
+  "a": 3,
+  "e": "An excavation in order: dig (P), document (Q), clean and catalogue (R), and the story the artefacts tell (S).",
+  "src": "CHSL 2025 topic-wise set",
+  "k": "set"
+ }
+]
