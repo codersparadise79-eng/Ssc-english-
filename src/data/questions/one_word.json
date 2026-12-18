@@ -1,0 +1,262 @@
+[
+ {
+  "id": "ow-01",
+  "d": 2,
+  "q": "One who cannot be corrected",
+  "o": [
+   "Incurable",
+   "Incorrigible",
+   "Invincible",
+   "Indelible"
+  ],
+  "a": 1,
+  "e": "Incorrigible = not able to be corrected or reformed. (Incurable = cannot be cured.)"
+ },
+ {
+  "id": "ow-02",
+  "d": 1,
+  "q": "A person who does not believe in God",
+  "o": [
+   "Atheist",
+   "Theist",
+   "Agnostic",
+   "Heretic"
+  ],
+  "a": 0,
+  "e": "Atheist. (Agnostic = believes it cannot be known whether God exists.)"
+ },
+ {
+  "id": "ow-03",
+  "d": 1,
+  "q": "The study of birds",
+  "o": [
+   "Entomology",
+   "Zoology",
+   "Ornithology",
+   "Anthropology"
+  ],
+  "a": 2,
+  "e": "Ornithology. (Entomology = study of insects.)"
+ },
+ {
+  "id": "ow-04",
+  "d": 1,
+  "q": "One who knows everything",
+  "o": [
+   "Omnipotent",
+   "Omnipresent",
+   "Omnivorous",
+   "Omniscient"
+  ],
+  "a": 3,
+  "e": "Omniscient = all-knowing. (Omnipotent = all-powerful.)"
+ },
+ {
+  "id": "ow-05",
+  "d": 1,
+  "q": "A life history written by oneself",
+  "o": [
+   "Autobiography",
+   "Biography",
+   "Memoir",
+   "Diary"
+  ],
+  "a": 0,
+  "e": "Autobiography. (Biography = written by someone else.)"
+ },
+ {
+  "id": "ow-06",
+  "d": 1,
+  "q": "Handwriting that cannot be read",
+  "o": [
+   "Eligible",
+   "Illegible",
+   "Ineligible",
+   "Illiterate"
+  ],
+  "a": 1,
+  "e": "Illegible = not clear enough to be read."
+ },
+ {
+  "id": "ow-07",
+  "d": 1,
+  "q": "A place where orphans live",
+  "o": [
+   "Asylum",
+   "Hostel",
+   "Orphanage",
+   "Hermitage"
+  ],
+  "a": 2,
+  "e": "Orphanage = a home for children whose parents have died. (Asylum = a shelter, especially for the mentally ill; hermitage = a hermit's dwelling.)"
+ },
+ {
+  "id": "ow-08",
+  "d": 2,
+  "q": "An abnormal fear of water",
+  "o": [
+   "Acrophobia",
+   "Claustrophobia",
+   "Xenophobia",
+   "Hydrophobia"
+  ],
+  "a": 3,
+  "e": "Hydrophobia. (Acrophobia = heights; claustrophobia = closed spaces; xenophobia = foreigners.)"
+ },
+ {
+  "id": "ow-09",
+  "d": 1,
+  "q": "One who speaks two languages",
+  "o": [
+   "Bilingual",
+   "Multilingual",
+   "Linguist",
+   "Interpreter"
+  ],
+  "a": 0,
+  "e": "Bilingual."
+ },
+ {
+  "id": "ow-10",
+  "d": 2,
+  "q": "The killing of one's own brother",
+  "o": [
+   "Homicide",
+   "Fratricide",
+   "Regicide",
+   "Patricide"
+  ],
+  "a": 1,
+  "e": "Fratricide. (Regicide = king; patricide = father; homicide = any person.)"
+ },
+ {
+  "id": "ow-11",
+  "d": 1,
+  "q": "A person who eats too much",
+  "o": [
+   "Gourmet",
+   "Cannibal",
+   "Glutton",
+   "Vegetarian"
+  ],
+  "a": 2,
+  "e": "Glutton. (Gourmet = a connoisseur of good food.)"
+ },
+ {
+  "id": "ow-12",
+  "d": 1,
+  "q": "Government by the people",
+  "o": [
+   "Autocracy",
+   "Monarchy",
+   "Bureaucracy",
+   "Democracy"
+  ],
+  "a": 3,
+  "e": "Democracy = rule by the people (demos = people, kratos = rule). Autocracy = rule by one person; monarchy = rule by a king or queen; bureaucracy = rule by officials."
+ },
+ {
+  "id": "ow-13",
+  "d": 2,
+  "q": "A substance applied to prevent the growth of germs on the skin",
+  "o": [
+   "Antiseptic",
+   "Antidote",
+   "Anaesthetic",
+   "Sedative"
+  ],
+  "a": 0,
+  "e": "Antiseptic. (Antidote = counteracts a poison; anaesthetic = causes loss of sensation.)"
+ },
+ {
+  "id": "ow-14",
+  "d": 1,
+  "q": "One who looks on the bright side of things",
+  "o": [
+   "Pessimist",
+   "Optimist",
+   "Fatalist",
+   "Cynic"
+  ],
+  "a": 1,
+  "e": "Optimist."
+ },
+ {
+  "id": "ow-15",
+  "d": 1,
+  "q": "That which cannot be avoided",
+  "o": [
+   "Invincible",
+   "Inaudible",
+   "Inevitable",
+   "Inedible"
+  ],
+  "a": 2,
+  "e": "Inevitable."
+ },
+ {
+  "id": "ow-16",
+  "d": 2,
+  "q": "A speech made without preparation",
+  "o": [
+   "Monologue",
+   "Soliloquy",
+   "Dialogue",
+   "Extempore"
+  ],
+  "a": 3,
+  "e": "Extempore. (Soliloquy = speaking one's thoughts aloud alone.)"
+ },
+ {
+  "id": "ow-17",
+  "d": 1,
+  "q": "One who is present everywhere",
+  "o": [
+   "Omnipresent",
+   "Omniscient",
+   "Omnipotent",
+   "Ubiquity"
+  ],
+  "a": 0,
+  "e": "Omnipresent. ('Ubiquity' is the noun for being everywhere; the adjective would be 'ubiquitous'.)"
+ },
+ {
+  "id": "ow-18",
+  "d": 2,
+  "q": "A person who walks in sleep",
+  "o": [
+   "Insomniac",
+   "Somnambulist",
+   "Hypnotist",
+   "Pedestrian"
+  ],
+  "a": 1,
+  "e": "Somnambulist. (Insomniac = one who cannot sleep.)"
+ },
+ {
+  "id": "ow-19",
+  "d": 2,
+  "q": "The study of ancient remains and monuments",
+  "o": [
+   "Anthropology",
+   "Geology",
+   "Archaeology",
+   "Paleography"
+  ],
+  "a": 2,
+  "e": "Archaeology = study of ancient remains and monuments. (Anthropology = study of human societies; geology = study of rocks; paleography = study of ancient handwriting.)"
+ },
+ {
+  "id": "ow-20",
+  "d": 2,
+  "q": "One who hates mankind",
+  "o": [
+   "Misogynist",
+   "Philanthropist",
+   "Misogamist",
+   "Misanthrope"
+  ],
+  "a": 3,
+  "e": "Misanthrope. (Misogynist = hates women; misogamist = hates marriage; philanthropist = loves mankind.)"
+ }
+]

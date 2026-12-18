@@ -1,0 +1,262 @@
+[
+ {
+  "id": "na-01",
+  "d": 1,
+  "q": "He said, \"I am busy.\"",
+  "o": [
+   "He said that he is busy.",
+   "He said that he was busy.",
+   "He said that I was busy.",
+   "He told that he was busy."
+  ],
+  "a": 1,
+  "e": "Past reporting verb changes simple present to simple past; 'I' becomes 'he'."
+ },
+ {
+  "id": "na-02",
+  "d": 1,
+  "q": "She said to me, \"Where do you live?\"",
+  "o": [
+   "She asked me where I lived.",
+   "She asked me where did I live.",
+   "She said to me where I lived.",
+   "She asked me where do I live."
+  ],
+  "a": 0,
+  "e": "In indirect questions, the question becomes a statement (no inversion, no 'do'); 'said to' becomes 'asked'; tense moves back."
+ },
+ {
+  "id": "na-03",
+  "d": 2,
+  "q": "The teacher said, \"The earth revolves around the sun.\"",
+  "o": [
+   "The teacher said that the earth revolved around the sun.",
+   "The teacher said that the earth had revolved around the sun.",
+   "The teacher said that the earth revolves around the sun.",
+   "The teacher told that the earth revolves around the sun."
+  ],
+  "a": 2,
+  "e": "Universal truths do not change tense in indirect speech."
+ },
+ {
+  "id": "na-04",
+  "d": 2,
+  "q": "He said to me, \"Please lend me your pen.\"",
+  "o": [
+   "He requested me to lend him my pen.",
+   "He requested me to lend me your pen.",
+   "He said me to lend him my pen.",
+   "He requested me that lend him my pen."
+  ],
+  "a": 0,
+  "e": "Requests with 'please' use 'requested + object + to-infinitive'; pronouns change to fit the reporter."
+ },
+ {
+  "id": "na-05",
+  "d": 1,
+  "q": "She said, \"I have finished my work.\"",
+  "o": [
+   "She said that she has finished her work.",
+   "She said that she finished her work.",
+   "She said that she had finished my work.",
+   "She said that she had finished her work."
+  ],
+  "a": 3,
+  "e": "Present perfect becomes past perfect; 'I/my' become 'she/her'."
+ },
+ {
+  "id": "na-06",
+  "d": 2,
+  "q": "He said to them, \"Do not make a noise.\"",
+  "o": [
+   "He told them do not make a noise.",
+   "He told them not to make a noise.",
+   "He told them to not making a noise.",
+   "He asked them that not make a noise."
+  ],
+  "a": 1,
+  "e": "Negative commands use 'told/ordered/forbade + object + not + to-infinitive'."
+ },
+ {
+  "id": "na-07",
+  "d": 2,
+  "q": "Ram said, \"I will go to Delhi tomorrow.\"",
+  "o": [
+   "Ram said that he will go to Delhi tomorrow.",
+   "Ram said that he would go to Delhi tomorrow.",
+   "Ram said that he would go to Delhi the next day.",
+   "Ram said that I would go to Delhi the next day."
+  ],
+  "a": 2,
+  "e": "'Will' becomes 'would'; 'tomorrow' becomes 'the next day' / 'the following day'."
+ },
+ {
+  "id": "na-08",
+  "d": 2,
+  "q": "She said, \"What a beautiful flower it is!\"",
+  "o": [
+   "She exclaimed that it was a very beautiful flower.",
+   "She said that what a beautiful flower it was.",
+   "She exclaimed what a beautiful flower it is.",
+   "She exclaimed that it is a very beautiful flower."
+  ],
+  "a": 0,
+  "e": "Exclamations use 'exclaimed (with joy/sorrow)'; 'What a' becomes 'very', and the sentence becomes a statement in the past tense."
+ },
+ {
+  "id": "na-09",
+  "d": 1,
+  "q": "He said to me, \"Are you coming?\"",
+  "o": [
+   "He asked me that was I coming.",
+   "He asked me if was I coming.",
+   "He asked me if I was coming.",
+   "He asked me if you were coming."
+  ],
+  "a": 2,
+  "e": "Yes/no questions use 'if' or 'whether'; the word order becomes a statement and the tense moves back."
+ },
+ {
+  "id": "na-10",
+  "d": 2,
+  "q": "The boy said, \"I saw a snake yesterday.\"",
+  "o": [
+   "The boy said that he saw a snake yesterday.",
+   "The boy said that he had seen a snake the previous day.",
+   "The boy said that he has seen a snake the previous day.",
+   "The boy said that I had seen a snake the previous day."
+  ],
+  "a": 1,
+  "e": "Simple past becomes past perfect; 'yesterday' becomes 'the previous day' / 'the day before'."
+ },
+ {
+  "id": "na-11",
+  "d": 3,
+  "q": "He said, \"Let us go for a walk.\"",
+  "o": [
+   "He said that let us go for a walk.",
+   "He proposed that let them go for a walk.",
+   "He proposed that they should go for a walk.",
+   "He told to go for a walk."
+  ],
+  "a": 2,
+  "e": "'Let us' (suggestion) becomes 'proposed/suggested that + they/we should'. Here the reporter is not part of the group, so 'they'."
+ },
+ {
+  "id": "na-12",
+  "d": 3,
+  "q": "Mother said to me, \"May you live long!\"",
+  "o": [
+   "Mother said that may I live long.",
+   "Mother wished that I may live long.",
+   "Mother prayed that you might live long.",
+   "Mother prayed that I might live long."
+  ],
+  "a": 3,
+  "e": "Wishes/blessings use 'prayed/wished that + subject + might'; 'you' becomes 'I' (the person spoken to is the reporter)."
+ },
+ {
+  "id": "na-13",
+  "d": 2,
+  "q": "(Indirect to direct) He told me that he was going to the market.",
+  "o": [
+   "He said to me, \"I am going to the market.\"",
+   "He said to me, \"He is going to the market.\"",
+   "He said to me, \"I was going to the market.\"",
+   "He told me, \"You are going to the market.\""
+  ],
+  "a": 0,
+  "e": "Reverse the changes: 'told me' → 'said to me'; 'he was going' → 'I am going'."
+ },
+ {
+  "id": "na-14",
+  "d": 1,
+  "q": "She said, \"I can swim.\"",
+  "o": [
+   "She said that she can swim.",
+   "She said that she could swim.",
+   "She said that I could swim.",
+   "She said that she could swam."
+  ],
+  "a": 1,
+  "e": "'Can' becomes 'could' in indirect speech after a past reporting verb."
+ },
+ {
+  "id": "na-15",
+  "d": 1,
+  "q": "He said to me, \"Why are you late?\"",
+  "o": [
+   "He asked me why was I late.",
+   "He asked me why I am late.",
+   "He said me why I was late.",
+   "He asked me why I was late."
+  ],
+  "a": 3,
+  "e": "Wh-questions keep the question word, change to statement order, and move the tense back."
+ },
+ {
+  "id": "na-16",
+  "d": 1,
+  "q": "The teacher said to the students, \"Be quiet.\"",
+  "o": [
+   "The teacher ordered the students to be quiet.",
+   "The teacher ordered the students that be quiet.",
+   "The teacher said the students be quiet.",
+   "The teacher ordered the students to are quiet."
+  ],
+  "a": 0,
+  "e": "Commands use 'ordered/told + object + to-infinitive'."
+ },
+ {
+  "id": "na-17",
+  "d": 3,
+  "q": "She said, \"I am reading this book now.\"",
+  "o": [
+   "She said that she was reading this book now.",
+   "She said that she is reading that book then.",
+   "She said that she was reading that book then.",
+   "She said that she had read that book then."
+  ],
+  "a": 2,
+  "e": "Present continuous becomes past continuous; 'this' becomes 'that' and 'now' becomes 'then'."
+ },
+ {
+  "id": "na-18",
+  "d": 2,
+  "q": "He said, \"Alas! I have lost my purse.\"",
+  "o": [
+   "He exclaimed with joy that he had lost his purse.",
+   "He exclaimed sorrowfully that he had lost his purse.",
+   "He said alas that he had lost his purse.",
+   "He exclaimed sorrowfully that he has lost his purse."
+  ],
+  "a": 1,
+  "e": "'Alas' expresses sorrow, so 'exclaimed sorrowfully/with sorrow'; present perfect becomes past perfect."
+ },
+ {
+  "id": "na-19",
+  "d": 1,
+  "q": "She said to him, \"Thank you.\"",
+  "o": [
+   "She said him thank you.",
+   "She told him to thank.",
+   "She thanked him.",
+   "She thanked to him."
+  ],
+  "a": 2,
+  "e": "Phrases like 'Thank you' and 'Good morning' are reported with a matching verb: 'thanked', 'wished good morning'."
+ },
+ {
+  "id": "na-20",
+  "d": 3,
+  "q": "He said, \"I must leave now.\"",
+  "o": [
+   "He said that he has to leave now.",
+   "He said that he had to leave now.",
+   "He said that I must leave then.",
+   "He said that he had to leave then."
+  ],
+  "a": 3,
+  "e": "'Must' (obligation) usually becomes 'had to'; 'now' becomes 'then'."
+ }
+]

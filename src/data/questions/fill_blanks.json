@@ -1,0 +1,262 @@
+[
+ {
+  "id": "fb-01",
+  "d": 1,
+  "q": "He has been ill ___ last Monday.",
+  "o": [
+   "for",
+   "from",
+   "since",
+   "by"
+  ],
+  "a": 2,
+  "e": "'Since' is used with a point of time (last Monday) in perfect tenses."
+ },
+ {
+  "id": "fb-02",
+  "d": 1,
+  "q": "She is good ___ mathematics.",
+  "o": [
+   "at",
+   "in",
+   "on",
+   "with"
+  ],
+  "a": 0,
+  "e": "The correct phrase is 'good at' a subject or skill."
+ },
+ {
+  "id": "fb-03",
+  "d": 2,
+  "q": "The train had left ___ we reached the station.",
+  "o": [
+   "after",
+   "since",
+   "unless",
+   "before"
+  ],
+  "a": 3,
+  "e": "The earlier action (train leaving) is in past perfect; 'before' links it to the later action (we reached)."
+ },
+ {
+  "id": "fb-04",
+  "d": 1,
+  "q": "He is ___ honest man.",
+  "o": [
+   "a",
+   "an",
+   "the",
+   "no article"
+  ],
+  "a": 1,
+  "e": "The 'h' in 'honest' is silent, so the word begins with a vowel sound and takes 'an'."
+ },
+ {
+  "id": "fb-05",
+  "d": 1,
+  "q": "I prefer tea ___ coffee.",
+  "o": [
+   "than",
+   "then",
+   "to",
+   "for"
+  ],
+  "a": 2,
+  "e": "'Prefer' is followed by 'to', not 'than': 'prefer tea to coffee'."
+ },
+ {
+  "id": "fb-06",
+  "d": 2,
+  "q": "The meeting was called ___ due to heavy rain.",
+  "o": [
+   "out",
+   "off",
+   "up",
+   "on"
+  ],
+  "a": 1,
+  "e": "'Call off' means to cancel."
+ },
+ {
+  "id": "fb-07",
+  "d": 2,
+  "q": "If he ___ harder, he would have passed.",
+  "o": [
+   "worked",
+   "has worked",
+   "works",
+   "had worked"
+  ],
+  "a": 3,
+  "e": "Third conditional (past unreal): If + past perfect, would have + past participle."
+ },
+ {
+  "id": "fb-08",
+  "d": 1,
+  "q": "She insisted ___ paying the bill.",
+  "o": [
+   "for",
+   "at",
+   "on",
+   "to"
+  ],
+  "a": 2,
+  "e": "The correct phrase is 'insist on' + gerund."
+ },
+ {
+  "id": "fb-09",
+  "d": 2,
+  "q": "Neither Ram nor his brothers ___ invited.",
+  "o": [
+   "were",
+   "was",
+   "is",
+   "has been"
+  ],
+  "a": 0,
+  "e": "With 'neither...nor', the verb agrees with the nearer subject; 'brothers' is plural, so 'were'."
+ },
+ {
+  "id": "fb-10",
+  "d": 1,
+  "q": "He is accused ___ theft.",
+  "o": [
+   "for",
+   "with",
+   "about",
+   "of"
+  ],
+  "a": 3,
+  "e": "The correct phrase is 'accused of' a crime. (Compare: 'charged with' theft.)"
+ },
+ {
+  "id": "fb-11",
+  "d": 3,
+  "q": "By next year, she ___ her degree.",
+  "o": [
+   "will have completed",
+   "completes",
+   "will complete",
+   "completed"
+  ],
+  "a": 0,
+  "e": "'By + future time' signals the future perfect: 'will have completed'."
+ },
+ {
+  "id": "fb-12",
+  "d": 2,
+  "q": "He died ___ cholera.",
+  "o": [
+   "from",
+   "of",
+   "by",
+   "with"
+  ],
+  "a": 1,
+  "e": "For a disease, exam grammar uses 'die of' (died of cholera); 'die from' is used for a wound or an outside cause (died from overwork)."
+ },
+ {
+  "id": "fb-13",
+  "d": 2,
+  "q": "I wish I ___ a bird.",
+  "o": [
+   "am",
+   "was",
+   "be",
+   "were"
+  ],
+  "a": 3,
+  "e": "'Wish' about an unreal present situation takes the subjunctive 'were'."
+ },
+ {
+  "id": "fb-14",
+  "d": 2,
+  "q": "She has a good command ___ English.",
+  "o": [
+   "on",
+   "over",
+   "of",
+   "in"
+  ],
+  "a": 2,
+  "e": "The correct collocation for a language is 'command of English'."
+ },
+ {
+  "id": "fb-15",
+  "d": 2,
+  "q": "He is ___ university professor.",
+  "o": [
+   "an",
+   "a",
+   "the",
+   "no article"
+  ],
+  "a": 1,
+  "e": "'University' begins with a 'yoo' (consonant) sound, so it takes 'a'."
+ },
+ {
+  "id": "fb-16",
+  "d": 1,
+  "q": "We should abide ___ the rules.",
+  "o": [
+   "with",
+   "to",
+   "by",
+   "for"
+  ],
+  "a": 2,
+  "e": "'Abide by' means to follow or obey (rules, a decision)."
+ },
+ {
+  "id": "fb-17",
+  "d": 1,
+  "q": "The child was afraid ___ the dark.",
+  "o": [
+   "of",
+   "from",
+   "with",
+   "by"
+  ],
+  "a": 0,
+  "e": "The correct phrase is 'afraid of'."
+ },
+ {
+  "id": "fb-18",
+  "d": 3,
+  "q": "It is high time we ___ home.",
+  "o": [
+   "go",
+   "gone",
+   "went",
+   "going"
+  ],
+  "a": 2,
+  "e": "'It is high time' + subject is followed by the simple past to show the action is already late: 'we went home'."
+ },
+ {
+  "id": "fb-19",
+  "d": 2,
+  "q": "He is junior ___ me by two years.",
+  "o": [
+   "than",
+   "to",
+   "from",
+   "with"
+  ],
+  "a": 1,
+  "e": "Latin comparatives like 'junior' and 'senior' take 'to', not 'than'."
+ },
+ {
+  "id": "fb-20",
+  "d": 1,
+  "q": "She has been waiting for you ___ two hours.",
+  "o": [
+   "since",
+   "from",
+   "by",
+   "for"
+  ],
+  "a": 3,
+  "e": "'For' is used with a period of time (two hours)."
+ }
+]
