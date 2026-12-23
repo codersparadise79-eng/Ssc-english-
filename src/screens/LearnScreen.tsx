@@ -1,19 +1,61 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, useC, useStyles } from '../theme';
-import { WORD_LISTS, Word, WordList } from '../data/words';
+import { ALL_WORDS, WORD_LISTS, Word, WordList, findWord } from '../data/words';
 import { NOTES, Note } from '../data/notes';
-import { STEPS, dayNumber, markWord, useData } from '../lib/store';
+import { STEPS, dayNumber, deleteWord, markWord, saveWord, useData } from '../lib/store';
 import { shuffle } from '../lib/session';
+import { canQuiz, quizSize } from '../lib/quiz';
+import { StarButton } from '../components/tools';
 import { Button, Card, Header, Muted, ProgressBar, Section, SpeakButton, Stat, Tap } from '../components/ui';
 
-export default function LearnScreen({ onList, onNote }: { onList: (l: WordList) => void; onNote: (n: Note) => void }) {
+/** Lists made from the user's own data. */
+export const MY_WORDS: WordList = { key: 'mine', name: 'My words', desc: 'Words you add yourself, for example from a newspaper', items: [] };
+export const SAVED_WORDS: WordList = { key: 'stars', name: 'Saved words', desc: 'Words you marked with a star', items: [] };
+
+/** Fills in the two lists above from the saved data; other lists are returned unchanged. */
+export function useList(list: WordList): WordList {
+  const { stars, mine } = useData();
+  return useMemo(() => {
+    if (list.key === 'mine') return { ...list, items: mine };
+    if (list.key === 'stars') return { ...list, items: stars.map((id) => findWord(id, mine)).filter((w): w is Word => !!w).reverse() };
+    return list;
+  }, [list, stars, mine]);
+}
+
+export default function LearnScreen({
+  onList,
+  onNote,
+  onQuiz,
+}: {
+  onList: (l: WordList) => void;
+  onNote: (n: Note) => void;
+  onQuiz: () => void;
+}) {
   const st = useStyles(make);
   const c = useC();
   const { words } = useData();
+  const saved = useList(SAVED_WORDS);
+  const mine = useList(MY_WORDS);
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
       <Text style={st.title}>Learn</Text>
+      <Tap onPress={onQuiz} style={{ marginTop: 14 }}>
+        <Text style={st.name}>Word quiz</Text>
+        <Muted style={{ marginTop: 2 }}>Test yourself on the meanings, idioms, prepositions and more.</Muted>
+      </Tap>
+
+      <Section title="Your words" />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        {[saved, mine].map((l) => (
+          <Tap key={l.key} onPress={() => onList(l)} style={{ flex: 1 }}>
+            <Text style={st.name}>{l.name}</Text>
+            <Muted style={{ marginTop: 2 }}>{l.items.length === 1 ? '1 word' : `${l.items.length} words`}</Muted>
+          </Tap>
+        ))}
+      </View>
+
       <Section title="Word lists and flashcards" />
       {WORD_LISTS.map((l) => {
         const known = l.items.filter((w) => (words[w.id]?.b ?? 0) > 0).length;
@@ -43,33 +85,70 @@ export default function LearnScreen({ onList, onNote }: { onList: (l: WordList) 
 
 const DECK = 20;
 
-export function WordListScreen({ list, onBack }: { list: WordList; onBack: () => void }) {
+/** Cards due today first, then new words in list order; when everything has been seen, repeats at random. */
+export function buildDeck(items: Word[], words: Record<string, { b: number; n: number }>): Word[] {
+  const today = dayNumber();
+  const due = items.filter((w) => words[w.id] && words[w.id].n <= today && words[w.id].b < STEPS.length);
+  const d = shuffle(due).slice(0, DECK);
+  d.push(...items.filter((w) => !words[w.id]).slice(0, DECK - d.length));
+  return d.length ? shuffle(d) : shuffle(items).slice(0, DECK);
+}
+
+/** Cards and quiz buttons above a list of words. */
+export function WordActions({ list, onCards, onQuiz }: { list: WordList; onCards: (title: string, deck: Word[]) => void; onQuiz: (l: WordList) => void }) {
+  const { words } = useData();
+  const quiz = useMemo(() => canQuiz(list.key) && quizSize(list.items) >= 4, [list]);
+  const deck = Math.min(DECK, list.items.length);
+  if (!deck) return null;
+  return (
+    <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+      <Button label={`Flashcards (${deck})`} onPress={() => onCards(list.name, buildDeck(list.items, words))} style={{ flex: 1 }} />
+      {quiz ? <Button label="Quiz" kind="secondary" onPress={() => onQuiz(list)} style={{ flex: 1 }} /> : null}
+    </View>
+  );
+}
+
+export function WordListScreen({
+  list: given,
+  onBack,
+  onCards,
+  onQuiz,
+  onEdit,
+}: {
+  list: WordList;
+  onBack: () => void;
+  onCards: (title: string, deck: Word[]) => void;
+  onQuiz: (l: WordList) => void;
+  /** Opens the form to add a word, or to change one of the user's own words. */
+  onEdit: (w?: Word) => void;
+}) {
   const st = useStyles(make);
   const c = useC();
+  const list = useList(given);
   const { words } = useData();
   const [q, setQ] = useState('');
-  const [deck, setDeck] = useState<Word[] | null>(null);
   const today = dayNumber();
-  const due = list.items.filter((w) => words[w.id] && words[w.id].n <= today && words[w.id].b < STEPS.length);
-  const fresh = list.items.filter((w) => !words[w.id]);
+  const due = list.items.filter((w) => words[w.id] && words[w.id].n <= today && words[w.id].b < STEPS.length).length;
   const known = list.items.filter((w) => (words[w.id]?.b ?? 0) > 0).length;
+  const own = list.key === 'mine';
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase();
     return t ? list.items.filter((w) => w.w.toLowerCase().includes(t) || w.m.toLowerCase().includes(t)) : list.items;
   }, [q, list]);
 
-  if (deck) return <Cards title={list.name} deck={deck} onExit={() => setDeck(null)} />;
-
-  const start = () => {
-    const d = shuffle(due).slice(0, DECK);
-    // New words come in list order; when everything has been seen, repeat at random
-    d.push(...fresh.slice(0, DECK - d.length));
-    setDeck(d.length ? shuffle(d) : shuffle(list.items).slice(0, DECK));
-  };
-
   return (
     <View style={{ flex: 1 }}>
-      <Header title={list.name} onBack={onBack} />
+      <Header
+        title={list.name}
+        onBack={onBack}
+        right={
+          own ? (
+            <Pressable onPress={() => onEdit()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Add a word">
+              <Ionicons name="add" size={28} color={c.primary} />
+            </Pressable>
+          ) : null
+        }
+      />
       <FlatList
         data={shown}
         keyExtractor={(w) => w.id}
@@ -77,54 +156,119 @@ export function WordListScreen({ list, onBack }: { list: WordList; onBack: () =>
         initialNumToRender={15}
         contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
         ListHeaderComponent={
-          <View>
-            <Card>
-              <View style={{ flexDirection: 'row' }}>
-                <Stat n={list.items.length} label="Words" />
-                <Stat n={known} label="Known" color={c.good} />
-                <Stat n={due.length} label="Due today" color={c.primary} />
-              </View>
-              <Button label={`Start flashcards (${DECK})`} onPress={start} style={{ marginTop: 14 }} />
-            </Card>
-            <TextInput
-              value={q}
-              onChangeText={setQ}
-              placeholder="Search this list"
-              placeholderTextColor={c.muted}
-              style={st.input}
-              autoCorrect={false}
-            />
-          </View>
+          list.items.length ? (
+            <View>
+              <Card>
+                <View style={{ flexDirection: 'row' }}>
+                  <Stat n={list.items.length} label="Words" />
+                  <Stat n={known} label="Known" color={c.good} />
+                  <Stat n={due} label="Due today" color={c.primary} />
+                </View>
+                <WordActions list={list} onCards={onCards} onQuiz={onQuiz} />
+              </Card>
+              <TextInput
+                value={q}
+                onChangeText={setQ}
+                placeholder="Search this list"
+                placeholderTextColor={c.muted}
+                style={st.input}
+                autoCorrect={false}
+              />
+            </View>
+          ) : undefined
         }
-        ListEmptyComponent={<Muted style={{ textAlign: 'center', marginTop: 16 }}>No match.</Muted>}
-        renderItem={({ item }) => <WordRow word={item} known={(words[item.id]?.b ?? 0) > 0} />}
+        ListEmptyComponent={
+          list.items.length ? (
+            <Muted style={{ textAlign: 'center', marginTop: 16 }}>No match.</Muted>
+          ) : (
+            <View style={{ marginTop: 40, alignItems: 'center' }}>
+              <Muted style={{ textAlign: 'center' }}>
+                {own ? 'Add words you meet while reading. They get flashcards like the other lists.' : 'Tap the star next to any word to save it here.'}
+              </Muted>
+              {own ? <Button label="Add a word" onPress={() => onEdit()} style={{ marginTop: 16, alignSelf: 'stretch' }} /> : null}
+            </View>
+          )
+        }
+        renderItem={({ item }) => <WordRow word={item} known={(words[item.id]?.b ?? 0) > 0} onPress={own ? () => onEdit(item) : undefined} />}
       />
     </View>
   );
 }
 
-export function WordRow({ word, known }: { word: Word; known?: boolean }) {
+export function WordRow({ word, known, onPress }: { word: Word; known?: boolean; onPress?: () => void }) {
   const st = useStyles(make);
   const c = useC();
   return (
     <View style={st.row}>
-      <View style={{ flex: 1 }}>
-        <Text style={st.word} selectable>
+      <Pressable style={{ flex: 1 }} onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} accessibilityHint={onPress ? 'Change this word' : undefined}>
+        <Text style={st.word} selectable={!onPress}>
           {word.w}
           {known ? <Text style={{ color: c.good }}> ✓</Text> : null}
         </Text>
-        <Text style={st.meaning} selectable>
+        <Text style={st.meaning} selectable={!onPress}>
           {word.h ? `${word.h}: ` : ''}
           {word.m}
         </Text>
         {word.x ? <Muted style={{ marginTop: 2, fontStyle: 'italic' }}>{word.x}</Muted> : null}
-      </View>
+      </Pressable>
       <SpeakButton text={word.w} />
+      <StarButton id={word.id} />
     </View>
   );
 }
 
-function Cards({ title, deck, onExit }: { title: string; deck: Word[]; onExit: () => void }) {
+/** Add or change one of the user's own words. */
+export function WordFormScreen({ word, onBack }: { word?: Word; onBack: () => void }) {
+  const st = useStyles(make);
+  const c = useC();
+  const [w, setW] = useState(word?.w ?? '');
+  const [m, setM] = useState(word?.m ?? '');
+  const [x, setX] = useState(word?.x ?? '');
+  const ready = w.trim() && m.trim();
+  const known = useMemo(() => {
+    const t = w.trim().toLowerCase();
+    return !word && t.length > 2 ? ALL_WORDS.find((a) => a.word.w.toLowerCase() === t) : undefined;
+  }, [w, word]);
+
+  const save = () => {
+    saveWord({ id: word?.id, w, m, x });
+    onBack();
+  };
+  const remove = () =>
+    Alert.alert('Delete this word?', word?.w, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          deleteWord(word!.id);
+          onBack();
+        },
+      },
+    ]);
+
+  return (
+    <View style={{ flex: 1 }}>
+      <Header title={word ? 'Change word' : 'Add a word'} onBack={onBack} />
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingTop: 2, paddingBottom: 32 }}>
+        <TextInput value={w} onChangeText={setW} autoFocus={!word} autoCapitalize="none" placeholder="Word or phrase" placeholderTextColor={c.muted} style={st.input} />
+        {known ? (
+          <Card style={{ marginTop: 8 }}>
+            <Muted>Already in {known.list.name}:</Muted>
+            <Text style={st.meaning}>{known.word.m}</Text>
+            <Button label="Use this meaning" kind="secondary" onPress={() => setM(known.word.m)} style={{ marginTop: 10 }} />
+          </Card>
+        ) : null}
+        <TextInput value={m} onChangeText={setM} multiline placeholder="Meaning, in English or Hindi" placeholderTextColor={c.muted} style={[st.input, { minHeight: 74 }]} textAlignVertical="top" />
+        <TextInput value={x} onChangeText={setX} multiline placeholder="Example sentence (optional)" placeholderTextColor={c.muted} style={[st.input, { minHeight: 74 }]} textAlignVertical="top" />
+        <Button label="Save word" onPress={save} disabled={!ready} style={{ marginTop: 14 }} />
+        {word ? <Button label="Delete word" kind="secondary" onPress={remove} style={{ marginTop: 12 }} /> : null}
+      </ScrollView>
+    </View>
+  );
+}
+
+export function CardsScreen({ title, deck, onExit }: { title: string; deck: Word[]; onExit: () => void }) {
   const st = useStyles(make);
   const c = useC();
   const [i, setI] = useState(0);
@@ -158,7 +302,12 @@ function Cards({ title, deck, onExit }: { title: string; deck: Word[]; onExit: (
 
   return (
     <View style={{ flex: 1 }}>
-      <Header title={title} onBack={onExit} right={<SpeakButton text={w.w} />} />
+      <Header title={title} onBack={onExit} right={
+          <>
+            <SpeakButton text={w.w} />
+            <StarButton id={w.id} />
+          </>
+        } />
       <View style={{ padding: 16, paddingBottom: 0 }}>
         <Muted style={{ marginBottom: 8 }}>
           Card {i + 1} of {deck.length}

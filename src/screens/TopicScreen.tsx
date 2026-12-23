@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Level, LEVEL_LABEL, SOURCE_LABEL, SourceFilter, Topic, applyFilters, questionsOf } from '../data/topics';
+import { Level, LEVEL_LABEL, Question, SOURCE_LABEL, SourceFilter, Topic, applyFilters, questionsOf } from '../data/topics';
 import { useData } from '../lib/store';
+import { paceMinutes } from '../lib/session';
 import { Button, Card, Chip, Header, Muted, Section, Stat } from '../components/ui';
 
 export type PracticeFilter = 'all' | 'new' | 'mistakes' | 'quick';
@@ -10,10 +11,12 @@ export default function TopicScreen({
   topic,
   onBack,
   onStart,
+  onTest,
 }: {
   topic: Topic;
   onBack: () => void;
   onStart: (filter: PracticeFilter, level: Level, source: SourceFilter) => void;
+  onTest: (qs: Question[], count: number) => void;
 }) {
   const data = useData();
   const [level, setLevel] = useState<Level>(0);
@@ -89,6 +92,13 @@ export default function TopicScreen({
           kind="secondary"
           disabled={pool.length === 0}
           onPress={() => onStart('all', level, source)}
+          style={{ marginTop: 12 }}
+        />
+        <Button
+          label={`Timed test: ${Math.min(25, pool.length)} questions, ${paceMinutes(Math.min(25, pool.length))} min`}
+          kind="secondary"
+          disabled={pool.length === 0}
+          onPress={() => onTest(pool, 25)}
           style={{ marginTop: 12 }}
         />
         {reading ? (

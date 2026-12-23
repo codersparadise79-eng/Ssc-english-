@@ -1,6 +1,7 @@
 import Storage from 'expo-sqlite/kv-store';
 import { useSyncExternalStore } from 'react';
 import type { ThemeMode } from '../theme';
+import type { Word } from '../data/words';
 
 /**
  * Per-question record: total correct, total wrong, whether the latest attempt was correct.
@@ -18,7 +19,21 @@ export type TestRecord = {
   seconds: number;
   title?: string;
   paper?: string;
+  /** The answers are stored too, so the result can be opened again. */
+  rev?: boolean;
 };
+
+/** Everything needed to show a finished test again. Kept under its own key, only on this phone. */
+export type TestReview = {
+  items: { id: string; order: number[] }[];
+  answers: (number | null)[];
+  times: number[];
+  seconds: number;
+  minutes: number;
+  minus: number;
+};
+
+export type Label = 'imp' | 'doubt' | 'learn';
 
 export type DayRecord = { q: number; c: number };
 
@@ -36,11 +51,31 @@ export type LiveTest = {
   elapsed: number;
 };
 
-export type Settings = { goal: number; theme: ThemeMode; font: number };
+export type Settings = {
+  goal: number;
+  theme: ThemeMode;
+  font: number;
+  /** Exam day as YYYY-MM-DD. */
+  exam: string | null;
+  /** Hour of the daily reminder, 0-23. */
+  remind: number | null;
+  /** Go to the next question by itself after a correct answer. */
+  autoNext: boolean;
+};
 
 export type AppData = {
   stats: Record<string, QStat>;
   bookmarks: string[];
+  /** Label of a bookmarked question. */
+  labels: Record<string, Label>;
+  /** The user's own notes on questions. */
+  notes: Record<string, string>;
+  /** Saved words from the word lists. */
+  stars: string[];
+  /** Words the user added. */
+  mine: Word[];
+  /** Best speed round score for each length in seconds. */
+  speed: Record<string, number>;
   tests: TestRecord[];
   days: Record<string, DayRecord>;
   /** Flashcards: b = step reached (0 = still learning), n = day number when next due. */
@@ -55,11 +90,16 @@ const KEY = 'ssc-english-data-v1'; // same key as version 1, so existing progres
 const DEFAULTS: AppData = {
   stats: {},
   bookmarks: [],
+  labels: {},
+  notes: {},
+  stars: [],
+  mine: [],
+  speed: {},
   tests: [],
   days: {},
   words: {},
   flags: [],
-  settings: { goal: 50, theme: 'system', font: 1 },
+  settings: { goal: 50, theme: 'system', font: 1, exam: null, remind: null, autoNext: false },
   live: null,
 };
 
@@ -157,8 +197,47 @@ export const isDue = (s: QStat | undefined, today = dayNumber()) =>
   !!s && (s.n !== undefined ? s.n <= today : !s.last);
 
 export function toggleBookmark(id: string) {
-  const has = data.bookmarks.includes(id);
-  commit({ bookmarks: has ? data.bookmarks.filter((b) => b !== id) : [...data.bookmarks, id] });
+  if (data.bookmarks.includes(id)) removeBookmarks([id]);
+  else commit({ bookmarks: [...data.bookmarks, id] });
+}
+
+export function removeBookmarks(ids: string[]) {
+  const labels = { ...data.labels };
+  for (const id of ids) delete labels[id];
+  commit({ bookmarks: data.bookmarks.filter((b) => !ids.includes(b)), labels });
+}
+
+/** Sets a label, or clears it when the same label is chosen again. */
+export function setLabel(id: string, label: Label) {
+  const labels = { ...data.labels };
+  if (labels[id] === label) delete labels[id];
+  else labels[id] = label;
+  commit({ labels, bookmarks: data.bookmarks.includes(id) ? data.bookmarks : [...data.bookmarks, id] });
+}
+
+export function setNote(id: string, text: string) {
+  const notes = { ...data.notes };
+  if (text.trim()) notes[id] = text.trim();
+  else delete notes[id];
+  commit({ notes });
+}
+
+export const toggleStar = (id: string) =>
+  commit({ stars: data.stars.includes(id) ? data.stars.filter((x) => x !== id) : [...data.stars, id] });
+
+export function saveWord(w: { id?: string; w: string; m: string; x?: string }) {
+  const word: Word = { id: w.id ?? `mine-${Date.now()}`, w: w.w.trim(), m: w.m.trim(), ...(w.x?.trim() ? { x: w.x.trim() } : {}) };
+  commit({ mine: w.id ? data.mine.map((o) => (o.id === w.id ? word : o)) : [word, ...data.mine] });
+}
+
+export const deleteWord = (id: string) =>
+  commit({ mine: data.mine.filter((w) => w.id !== id), stars: data.stars.filter((x) => x !== id) });
+
+/** Returns true when this is a new best score. */
+export function saveSpeed(seconds: number, score: number): boolean {
+  if (score <= (data.speed[seconds] ?? 0)) return false;
+  commit({ speed: { ...data.speed, [seconds]: score } });
+  return true;
 }
 
 export function toggleFlag(id: string) {
@@ -166,7 +245,37 @@ export function toggleFlag(id: string) {
   commit({ flags: has ? data.flags.filter((b) => b !== id) : [...data.flags, id] });
 }
 
-export const addTest = (t: TestRecord) => commit({ tests: [t, ...data.tests].slice(0, 200) });
+const reviewKey = (date: number) => `ssc-english-test-${date}`;
+/** Answers are kept for the latest tests only, so the app stays small. */
+const REVIEWS = 60;
+
+export function addTest(t: TestRecord, review: TestReview) {
+  let rev = true;
+  try {
+    Storage.setItemSync(reviewKey(t.date), JSON.stringify(review));
+  } catch {
+    rev = false;
+  }
+  const tests = [{ ...t, rev }, ...data.tests].slice(0, 200);
+  let kept = 0;
+  commit({
+    tests: tests.map((x) => {
+      if (!x.rev || ++kept <= REVIEWS) return x;
+      Storage.removeItem(reviewKey(x.date)).catch(() => {});
+      return { ...x, rev: false };
+    }),
+  });
+}
+
+export function loadReview(date: number): TestReview | null {
+  try {
+    const raw = Storage.getItemSync(reviewKey(date));
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export const saveLive = (live: LiveTest | null) => commit({ live });
 export const setSettings = (s: Partial<Settings>) => commit({ settings: { ...data.settings, ...s } });
 
@@ -178,9 +287,12 @@ export function markWord(id: string, known: boolean) {
   commit({ words: { ...data.words, [id]: { b, n: known ? today + STEPS[b - 1] : today } } });
 }
 
-export const resetAll = () => commit({ ...DEFAULTS, settings: data.settings });
+export function resetAll() {
+  for (const t of data.tests) if (t.rev) Storage.removeItem(reviewKey(t.date)).catch(() => {});
+  commit({ ...DEFAULTS, settings: data.settings });
+}
 
-export const exportText = () => JSON.stringify({ app: 'ssc-english', version: 2, data: { ...data, live: null } });
+export const exportText = () => JSON.stringify({ app: 'ssc-english', version: 3, data: { ...data, live: null } });
 
 export function importText(text: string): boolean {
   try {

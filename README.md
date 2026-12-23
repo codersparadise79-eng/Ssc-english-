@@ -7,12 +7,15 @@ A personal Android app for SSC CGL English practice. Works fully offline.
 ## What is in it
 
 - **5,364 questions in 16 topics**, each with an explanation and an Easy / Medium / Hard level.
-- **Daily practice:** 20 questions chosen from what is due for revision, your weakest topics and new questions. Daily goal and streak.
+- **Daily practice:** 20 questions chosen from what is due for revision, your weakest topics and new questions. Daily goal, streak, reminder and exam countdown.
 - **Spaced revision:** a question comes back after 1, 3, 7, 16 and 35 days. A wrong answer starts it again.
-- **Tests:** all 53 CGL 2026 Tier 1 papers (25 questions each), mixed mock tests and a custom test. +2 / -0.5 marking, timer, resume, time per topic.
-- **Learn:** 2,974 words and phrases in 9 lists with flashcards, plus short grammar notes.
-- **Search** across questions and words, bookmarks, mistakes list, report a wrong question.
-- **Settings:** dark mode, text size, daily goal, backup and restore. Words can be read aloud.
+- **Bookmarks:** bookmark any question in practice, tests, results or search. Label it (Important, Doubt, Learn), filter by topic and level, then practise or take a timed test on the bookmarks. Add your own notes to questions.
+- **Tests:** all 53 CGL 2026 Tier 1 papers (25 questions each), mixed mock tests, topic tests and a custom test from all questions, new ones, your mistakes or your bookmarks. +2 / -0.5 marking, timer, resume, crossing out options, time per topic. Finished tests can be opened again.
+- **Learn:** 2,972 words and phrases in 9 lists with flashcards and a quiz, saved words, your own words, and short grammar notes.
+- **Speed round:** as many correct answers as possible in 1, 3 or 5 minutes.
+- **Progress:** practice calendar, score trend, accuracy by difficulty and topic, milestones.
+- **Search** across questions and words, share a question, report a wrong question.
+- **Settings:** dark mode, text size, daily goal, reminder, exam date, automatic next question, backup and restore. Words can be read aloud.
 
 ## Getting the APK
 

@@ -5,19 +5,23 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, MOCK, ThemeProvider, useC, useStyles } from './src/theme';
 import { ALL_QUESTIONS, Level, Paper, QUESTION_BY_ID, Question, SourceFilter, TOPIC_BY_KEY, Topic, applyFilters, questionsOf } from './src/data/topics';
-import { WordList } from './src/data/words';
+import { Word, WordList } from './src/data/words';
 import { Note } from './src/data/notes';
-import { SessionItem, buildMixed, buildSession, itemsFromIds, prepare, withOrder } from './src/lib/session';
+import { SessionItem, buildMixed, buildSession, itemsFromIds, paceMinutes, prepare, withOrder } from './src/lib/session';
 import { buildDaily, dueQuestions } from './src/lib/daily';
-import { addTest, getData, recordAnswers, saveLive, useData } from './src/lib/store';
+import { TestRecord, addTest, getData, loadReview, recordAnswers, saveLive, useData } from './src/lib/store';
+import { syncReminder } from './src/lib/reminder';
 import HomeScreen from './src/screens/HomeScreen';
 import TopicsScreen from './src/screens/TopicsScreen';
 import TopicScreen, { PracticeFilter } from './src/screens/TopicScreen';
 import PracticeScreen from './src/screens/PracticeScreen';
-import TestsScreen, { CustomTest, CustomTestScreen, paperName } from './src/screens/TestsScreen';
+import TestsScreen, { CustomTest, CustomTestScreen, customPool, paperName } from './src/screens/TestsScreen';
 import TestScreen, { TestConfig, TestOutcome } from './src/screens/TestScreen';
 import ResultScreen, { scoreTest } from './src/screens/ResultScreen';
-import LearnScreen, { NoteScreen, WordListScreen } from './src/screens/LearnScreen';
+import LearnScreen, { CardsScreen, NoteScreen, WordFormScreen, WordListScreen } from './src/screens/LearnScreen';
+import QuizScreen from './src/screens/QuizScreen';
+import SpeedScreen from './src/screens/SpeedScreen';
+import SavedScreen from './src/screens/SavedScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import SearchScreen from './src/screens/SearchScreen';
@@ -29,6 +33,11 @@ type Route =
   | { name: 'test'; config: TestConfig; again: () => void; key: number }
   | { name: 'result'; config: TestConfig; outcome: TestOutcome; again: () => void }
   | { name: 'words'; list: WordList }
+  | { name: 'word'; word?: Word }
+  | { name: 'cards'; title: string; deck: Word[] }
+  | { name: 'quiz'; list?: WordList }
+  | { name: 'speed' }
+  | { name: 'saved' }
   | { name: 'note'; note: Note }
   | { name: 'settings' }
   | { name: 'search' };
@@ -57,6 +66,10 @@ function Main() {
 
   const push = (r: Route) => setStack((s) => [...s, r]);
   const pop = useCallback(() => setStack((s) => s.slice(0, -1)), []);
+
+  useEffect(() => {
+    syncReminder(getData().settings.remind).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -98,8 +111,11 @@ function Main() {
     practise('My mistakes', buildSession(visible(ALL_QUESTIONS.filter((q) => stats[q.id] && !stats[q.id].last))));
   };
 
-  const startBookmarks = () =>
-    practise('Bookmarks', buildSession(visible(getData().bookmarks.map((id) => QUESTION_BY_ID[id]).filter(Boolean))));
+  /** A timed test on a given set of questions, at the pace of the exam. */
+  const startPoolTest = (title: string, qs: Question[], count: number) => {
+    const items = buildSession(visible(qs), count);
+    openTest({ title, minutes: paceMinutes(items.length), minus: MOCK.minus, items }, () => startPoolTest(title, qs, count));
+  };
 
   const openTest = (config: TestConfig, again: () => void) => {
     if (!config.items.length) {
@@ -132,16 +148,19 @@ function Main() {
       () => startMock(level),
     );
 
-  const startCustom = (t: CustomTest) =>
+  const startCustom = (t: CustomTest) => {
+    const pool = customPool(t, getData());
     openTest(
       {
         title: 'Custom test',
         minutes: t.minutes,
         minus: t.minus,
-        items: buildMixed(applyFilters(visible(ALL_QUESTIONS), t.level, t.source).filter((q) => t.topics.includes(q.topic)), t.count),
+        // A small personal set is used as it is; from the whole bank the topics are balanced
+        items: t.from === 'all' || t.from === 'new' ? buildMixed(pool, t.count) : buildSession(pool, t.count),
       },
       () => startCustom(t),
     );
+  };
 
   const resume = () => {
     const live = getData().live;
@@ -151,24 +170,49 @@ function Main() {
       Alert.alert('This test cannot be resumed', 'Some of its questions changed in an app update.');
       return;
     }
-    const paper = live.paper;
+    const ids = live.items.map((i) => i.id);
+    const { title, paper, minutes, minus } = live;
     openTest(
       {
-        title: live.title,
+        title,
         paper,
-        minutes: live.minutes,
-        minus: live.minus,
+        minutes,
+        minus,
         items: live.items.map((it) => withOrder(QUESTION_BY_ID[it.id], it.order)),
         resume: live,
+        same: true,
       },
-      () => (paper ? openTest({ title: live.title, paper, minutes: live.minutes, minus: live.minus, items: itemsFromIds(live.items.map((i) => i.id)) }, () => setStack([])) : startMock(0)),
+      () => retake({ title, paper, minutes, minus }, ids),
     );
   };
 
+  /** Starts a test again with the same questions. */
+  const retake = (t: { title: string; paper?: string; minutes: number; minus: number }, ids: string[]) =>
+    openTest({ ...t, items: itemsFromIds(ids), same: true }, () => retake(t, ids));
+
+  /** Opens the result of an earlier test. */
+  const openResult = (t: TestRecord) => {
+    const r = loadReview(t.date);
+    if (!r || r.items.some((it) => !QUESTION_BY_ID[it.id])) {
+      Alert.alert('Answers not available', 'The answers of this test are not on this phone any more. Only the score was kept.');
+      return;
+    }
+    const base = { title: t.title ?? 'Mock test', paper: t.paper, minutes: r.minutes, minus: r.minus };
+    push({
+      name: 'result',
+      config: { ...base, items: r.items.map((it) => withOrder(QUESTION_BY_ID[it.id], it.order)), same: true },
+      outcome: { answers: r.answers, seconds: r.seconds, times: r.times },
+      again: () => retake(base, r.items.map((i) => i.id)),
+    });
+  };
+
   const finish = (config: TestConfig, again: () => void, outcome: TestOutcome) => {
-    const { items, minus } = config;
-    const { answers, seconds } = outcome;
-    addTest({ date: Date.now(), ...scoreTest(items, answers, minus), seconds, title: config.title, paper: config.paper });
+    const { items, minus, minutes } = config;
+    const { answers, seconds, times } = outcome;
+    addTest(
+      { date: Date.now(), ...scoreTest(items, answers, minus), seconds, title: config.title, paper: config.paper },
+      { items: items.map((it) => ({ id: it.question.id, order: it.order })), answers, times, seconds, minutes, minus },
+    );
     recordAnswers(
       items.flatMap((it, i) => (answers[i] === null ? [] : [{ id: it.question.id, correct: answers[i] === it.correct }])),
     );
@@ -176,13 +220,25 @@ function Main() {
   };
 
   const openTopic = (topic: Topic) => push({ name: 'topic', topic });
+  const openQuestion = (q: Question) => practise(TOPIC_BY_KEY[q.topic].name, [prepare(q)], false);
+  const openCards = (title: string, deck: Word[]) => push({ name: 'cards', title, deck });
+  const openQuiz = (list?: WordList) => push({ name: 'quiz', list });
 
   const renderRoute = (r: Route) => {
     switch (r.name) {
       case 'topic':
-        return <TopicScreen topic={r.topic} onBack={pop} onStart={(f, l, s) => startTopic(r.topic, f, l, s)} />;
+        return <TopicScreen topic={r.topic} onBack={pop} onStart={(f, l, s) => startTopic(r.topic, f, l, s)} onTest={(qs, n) => startPoolTest(`${r.topic.name} test`, qs, n)} />;
       case 'practice':
-        return <PracticeScreen key={r.key} title={r.title} items={r.items} showTopic={r.mixed} onExit={pop} />;
+        return (
+          <PracticeScreen
+            key={r.key}
+            title={r.title}
+            items={r.items}
+            showTopic={r.mixed}
+            onExit={pop}
+            onRetry={(wrong) => setStack((s) => [...s.slice(0, -1), { ...r, items: wrong.map((it) => prepare(it.question)), key: Date.now() }])}
+          />
+        );
       case 'custom':
         return <CustomTestScreen onBack={pop} onStart={startCustom} />;
       case 'test':
@@ -196,11 +252,31 @@ function Main() {
             {...r.outcome}
             onHome={pop}
             onRetry={r.again}
-            retryLabel={r.config.paper ? 'Retake' : 'New test'}
+            retryLabel={r.config.paper || r.config.same ? 'Retake' : 'New test'}
+            fromBookmarks={r.config.title.startsWith('Bookmarks')}
           />
         );
       case 'words':
-        return <WordListScreen list={r.list} onBack={pop} />;
+        return <WordListScreen list={r.list} onBack={pop} onCards={openCards} onQuiz={openQuiz} onEdit={(word) => push({ name: 'word', word })} />;
+      case 'word':
+        return <WordFormScreen word={r.word} onBack={pop} />;
+      case 'cards':
+        return <CardsScreen title={r.title} deck={r.deck} onExit={pop} />;
+      case 'quiz':
+        return <QuizScreen list={r.list} onBack={pop} />;
+      case 'speed':
+        return <SpeedScreen onBack={pop} onReview={(wrong) => practise('Speed round', wrong.map((it) => prepare(it.question)))} />;
+      case 'saved':
+        return (
+          <SavedScreen
+            onBack={pop}
+            onPractise={(title, qs) => practise(title, buildSession(qs))}
+            onTest={startPoolTest}
+            onQuestion={openQuestion}
+            onCards={openCards}
+            onQuiz={openQuiz}
+          />
+        );
       case 'note': {
         const topic = r.note.topic ? TOPIC_BY_KEY[r.note.topic] : undefined;
         return <NoteScreen note={r.note} onBack={pop} onPractice={topic ? () => openTopic(topic) : undefined} />;
@@ -208,12 +284,7 @@ function Main() {
       case 'settings':
         return <SettingsScreen onBack={pop} />;
       case 'search':
-        return (
-          <SearchScreen
-            onBack={pop}
-            onQuestion={(q) => practise(TOPIC_BY_KEY[q.topic].name, [prepare(q)], false)}
-          />
-        );
+        return <SearchScreen onBack={pop} onQuestion={openQuestion} />;
     }
   };
 
@@ -225,7 +296,9 @@ function Main() {
             onDaily={() => practise('Daily practice', buildDaily(getData()))}
             onRevision={() => practise('Revision', buildSession(dueQuestions(getData())))}
             onMistakes={startMistakes}
-            onBookmarks={startBookmarks}
+            onSaved={() => push({ name: 'saved' })}
+            onSpeed={() => push({ name: 'speed' })}
+            onQuiz={() => openQuiz()}
             onSearch={() => push({ name: 'search' })}
             onSettings={() => push({ name: 'settings' })}
             onTopic={openTopic}
@@ -250,16 +323,24 @@ function Main() {
           />
         );
       case 'Learn':
-        return <LearnScreen onList={(list) => push({ name: 'words', list })} onNote={(note) => push({ name: 'note', note })} />;
+        return <LearnScreen onList={(list) => push({ name: 'words', list })} onNote={(note) => push({ name: 'note', note })} onQuiz={() => openQuiz()} />;
       case 'Progress':
-        return <ProgressScreen onTopic={openTopic} />;
+        return <ProgressScreen onTopic={openTopic} onTest={openResult} />;
     }
   };
 
   return (
     <SafeAreaView style={st.root} edges={['top', 'bottom', 'left', 'right']}>
       <StatusBar style={c.dark ? 'light' : 'dark'} />
-      <View style={{ flex: 1 }}>{route ? renderRoute(route) : renderTab()}</View>
+      <View style={{ flex: 1 }}>
+        {/* Pages below the top one stay in place, so they keep their scroll position and filters */}
+        <Layer top={!route}>{renderTab()}</Layer>
+        {stack.map((r, i) => (
+          <Layer key={`${i}-${r.name}`} top={i === stack.length - 1}>
+            {renderRoute(r)}
+          </Layer>
+        ))}
+      </View>
       {route ? null : (
         <View style={st.tabs}>
           {TABS.map((t) => (
@@ -271,6 +352,19 @@ function Main() {
         </View>
       )}
     </SafeAreaView>
+  );
+}
+
+function Layer({ top, children }: { top: boolean; children: React.ReactNode }) {
+  return (
+    <View
+      style={[StyleSheet.absoluteFill, !top && { opacity: 0 }]}
+      pointerEvents={top ? 'auto' : 'none'}
+      accessibilityElementsHidden={!top}
+      importantForAccessibility={top ? 'auto' : 'no-hide-descendants'}
+    >
+      {children}
+    </View>
   );
 }
 

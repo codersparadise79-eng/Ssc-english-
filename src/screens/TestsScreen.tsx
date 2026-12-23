@@ -2,13 +2,28 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, MOCK, useStyles } from '../theme';
 import { ALL_QUESTIONS, LEVEL_LABEL, Level, PAPERS, Paper, SOURCE_LABEL, SourceFilter, TOPICS, TopicKey, GROUPS } from '../data/topics';
-import { useData } from '../lib/store';
+import { AppData, useData } from '../lib/store';
 import { Button, Card, Chip, Header, Muted, Section, Tap } from '../components/ui';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const paperName = (p: Paper) => `CGL 2026 · ${Number(p.date.slice(8))} ${MONTHS[Number(p.date.slice(5, 7)) - 1]} · Shift ${p.shift}`;
 
-export type CustomTest = { topics: TopicKey[]; level: Level; source: SourceFilter; count: number; minutes: number; minus: number };
+type From = 'all' | 'new' | 'mistakes' | 'bookmarks';
+const FROM: Record<From, string> = { all: 'All questions', new: 'Not attempted', mistakes: 'My mistakes', bookmarks: 'Bookmarks' };
+
+type CustomFilter = { topics: TopicKey[]; level: Level; source: SourceFilter; from: From };
+export type CustomTest = CustomFilter & { count: number; minutes: number; minus: number };
+
+export function customPool(f: CustomFilter, data: AppData) {
+  const topics = new Set(f.topics);
+  const flags = new Set(data.flags);
+  const marks = new Set(data.bookmarks);
+  return ALL_QUESTIONS.filter((q) => {
+    if (!topics.has(q.topic) || flags.has(q.id) || (f.level && q.d !== f.level) || (f.source !== 'all' && q.kind !== f.source)) return false;
+    const s = data.stats[q.id];
+    return f.from === 'all' || (f.from === 'new' ? !s : f.from === 'mistakes' ? !!s && !s.last : marks.has(q.id));
+  });
+}
 
 export default function TestsScreen({
   onPaper,
@@ -76,7 +91,7 @@ export default function TestsScreen({
       <Section title="Build your own test" />
       <Tap onPress={onCustom}>
         <Text style={st.cardTitle}>Custom test</Text>
-        <Muted style={{ marginTop: 2 }}>Choose the topics, difficulty, number of questions, time and negative marking.</Muted>
+        <Muted style={{ marginTop: 2 }}>From all questions, your mistakes or your bookmarks. You choose the topics, level, time and negative marking.</Muted>
       </Tap>
 
       <Section title="SSC CGL 2026 papers" right={<Muted>{Object.keys(best).length}/{PAPERS.length} done</Muted>} />
@@ -114,6 +129,7 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
   const st = useStyles(make);
   const data = useData();
   const [topics, setTopics] = useState<TopicKey[]>(TOPICS.map((t) => t.key));
+  const [from, setFrom] = useState<From>('all');
   const [level, setLevel] = useState<Level>(0);
   const [source, setSource] = useState<SourceFilter>('all');
   const [count, setCount] = useState(25);
@@ -121,15 +137,8 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
   const [minus, setMinus] = useState(0.5);
 
   const available = useMemo(
-    () =>
-      ALL_QUESTIONS.filter(
-        (q) =>
-          topics.includes(q.topic) &&
-          (level === 0 || q.d === level) &&
-          (source === 'all' || q.kind === source) &&
-          !data.flags.includes(q.id),
-      ).length,
-    [topics, level, source, data.flags],
+    () => customPool({ topics, level, source, from }, data).length,
+    [topics, level, source, from, data],
   );
   const toggle = (k: TopicKey) => setTopics((t) => (t.includes(k) ? t.filter((x) => x !== k) : [...t, k]));
 
@@ -137,6 +146,12 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
     <View style={{ flex: 1 }}>
       <Header title="Custom test" onBack={onBack} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 0, paddingBottom: 24 }}>
+        <Section title="Questions from" />
+        <View style={st.wrap}>
+          {(Object.keys(FROM) as From[]).map((f) => (
+            <Chip key={f} label={FROM[f]} on={from === f} onPress={() => setFrom(f)} />
+          ))}
+        </View>
         {GROUPS.map((g) => {
           const keys = TOPICS.filter((t) => t.group === g).map((t) => t.key);
           const allOn = keys.every((k) => topics.includes(k));
@@ -174,7 +189,7 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
             <Chip key={s} label={SOURCE_LABEL[s]} on={source === s} onPress={() => setSource(s)} />
           ))}
         </View>
-        <Section title="Questions" />
+        <Section title="Number of questions" />
         <View style={st.wrap}>
           {[10, 25, 45, 50, 100].map((n) => (
             <Chip key={n} label={String(n)} on={count === n} onPress={() => setCount(n)} />
@@ -197,7 +212,7 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
         <Button
           label={available === 0 ? 'No questions match' : `Start: ${Math.min(count, available)} questions`}
           disabled={available === 0}
-          onPress={() => onStart({ topics, level, source, count, minutes, minus })}
+          onPress={() => onStart({ topics, level, source, from, count, minutes, minus })}
         />
       </View>
     </View>

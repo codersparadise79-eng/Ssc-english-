@@ -5,8 +5,10 @@ import { Colors, useC, useStyles } from '../theme';
 import { ALL_WORDS } from '../data/words';
 import { DAILY_SIZE, dueQuestions, weakTopics } from '../lib/daily';
 import { dayKey, dayNumber, streak, useData } from '../lib/store';
-import { Topic } from '../data/topics';
+import { ALL_QUESTIONS, Topic } from '../data/topics';
+import { daysToExam } from '../lib/progress';
 import { Button, Card, Muted, ProgressBar, Section, SpeakButton, Tap } from '../components/ui';
+import { StarButton } from '../components/tools';
 
 /** Lists that make a good word of the day (prepositions and roots do not). */
 const DAILY_WORDS = ALL_WORDS.filter((x) => ['idioms', 'ows', 'hindu', 'foreign'].includes(x.list.key));
@@ -15,7 +17,9 @@ export default function HomeScreen({
   onDaily,
   onRevision,
   onMistakes,
-  onBookmarks,
+  onSaved,
+  onSpeed,
+  onQuiz,
   onSearch,
   onSettings,
   onTopic,
@@ -24,7 +28,9 @@ export default function HomeScreen({
   onDaily: () => void;
   onRevision: () => void;
   onMistakes: () => void;
-  onBookmarks: () => void;
+  onSaved: () => void;
+  onSpeed: () => void;
+  onQuiz: () => void;
   onSearch: () => void;
   onSettings: () => void;
   onTopic: (t: Topic) => void;
@@ -39,6 +45,8 @@ export default function HomeScreen({
   const due = useMemo(() => dueQuestions(data).length, [data]);
   const weak = useMemo(() => weakTopics(data).slice(0, 3), [data]);
   const mistakes = Object.values(data.stats).filter((s) => !s.last).length;
+  const exam = daysToExam(data.settings.exam);
+  const unseen = ALL_QUESTIONS.length - Object.keys(data.stats).length;
   const word = DAILY_WORDS.length ? DAILY_WORDS[(dayNumber() * 7919) % DAILY_WORDS.length] : null;
 
   return (
@@ -72,6 +80,16 @@ export default function HomeScreen({
         <Button label={`Daily practice: ${DAILY_SIZE} questions`} onPress={onDaily} style={{ marginTop: 14 }} />
       </Card>
 
+      {exam !== null && exam >= 0 ? (
+        <Tap onPress={onSettings} style={st.exam} label={`${exam} days to your exam`}>
+          <Text style={st.examNum}>{exam}</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={st.cardTitle}>{exam === 0 ? 'Your exam is today. All the best!' : exam === 1 ? 'day to your exam' : 'days to your exam'}</Text>
+            {exam > 0 && unseen > 0 ? <Muted>{Math.ceil(unseen / exam)} new questions a day would finish them all.</Muted> : null}
+          </View>
+        </Tap>
+      ) : null}
+
       {data.live ? (
         <Tap onPress={onResume} style={{ marginTop: 12 }}>
           <Text style={st.cardTitle}>Resume your test</Text>
@@ -90,9 +108,19 @@ export default function HomeScreen({
           <Text style={[st.tileNum, { color: c.bad }]}>{mistakes}</Text>
           <Text style={st.tileLabel}>Mistakes</Text>
         </Tap>
-        <Tap onPress={onBookmarks} style={st.tile} label={`Bookmarks, ${data.bookmarks.length}`}>
+        <Tap onPress={onSaved} style={st.tile} label={`Saved, ${data.bookmarks.length} questions`}>
           <Text style={[st.tileNum, { color: c.warn }]}>{data.bookmarks.length}</Text>
           <Text style={st.tileLabel}>Bookmarks</Text>
+        </Tap>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
+        <Tap onPress={onSpeed} style={st.quick}>
+          <Ionicons name="flash-outline" size={20} color={c.primary} />
+          <Text style={st.cardTitle}>Speed round</Text>
+        </Tap>
+        <Tap onPress={onQuiz} style={st.quick}>
+          <Ionicons name="help-circle-outline" size={21} color={c.primary} />
+          <Text style={st.cardTitle}>Word quiz</Text>
         </Tap>
       </View>
 
@@ -103,6 +131,7 @@ export default function HomeScreen({
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={[st.word, { flexShrink: 1 }]}>{word.word.w}</Text>
               <SpeakButton text={word.word.w} />
+              <StarButton id={word.word.id} />
             </View>
             <Text style={st.meaning}>{word.word.m}</Text>
             {word.word.x ? <Muted style={{ marginTop: 6 }}>{word.word.x}</Muted> : null}
@@ -137,6 +166,9 @@ const make = (c: Colors) =>
     goalOf: { fontSize: 15, fontWeight: '500', color: c.muted },
     streak: { fontSize: 14, fontWeight: '700', color: c.muted, marginBottom: 4 },
     tile: { flex: 1, paddingVertical: 14, paddingHorizontal: 6, alignItems: 'center' },
+    quick: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, paddingHorizontal: 8 },
+    exam: { marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12 },
+    examNum: { fontSize: 28, fontWeight: '800', color: c.primary },
     tileNum: { fontSize: 22, fontWeight: '800' },
     tileLabel: { fontSize: 13, color: c.muted, marginTop: 2 },
     cardTitle: { fontSize: 15.5, fontWeight: '700', color: c.text },

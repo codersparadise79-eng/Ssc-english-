@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, AppState, BackHandler, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
 import { Colors, useC, useStyles } from '../theme';
 import { SessionItem } from '../lib/session';
-import { LiveTest, saveLive } from '../lib/store';
+import { LiveTest, saveLive, toggleBookmark, useData } from '../lib/store';
 import { Button, Card, Header, Muted, OptionButton, PassageCard, QuestionBlock } from '../components/ui';
 
-export type TestConfig = { title: string; paper?: string; minutes: number; minus: number; items: SessionItem[]; resume?: LiveTest };
+export type TestConfig = { title: string; paper?: string; minutes: number; minus: number; items: SessionItem[]; resume?: LiveTest; /** Retake uses the same questions. */ same?: boolean };
 export type TestOutcome = { answers: (number | null)[]; seconds: number; times: number[] };
 
 export default function TestScreen({
@@ -32,6 +32,8 @@ export default function TestScreen({
   const [answers, setAnswers] = useState<(number | null)[]>(() => resume?.answers ?? items.map(() => null));
   const [marked, setMarked] = useState<boolean[]>(() => resume?.marked ?? items.map(() => false));
   const [showPalette, setShowPalette] = useState(false);
+  const [crossed, setCrossed] = useState<Record<string, boolean>>({});
+  const { bookmarks } = useData();
 
   const elapsed = Math.floor((now - startedAt.current) / 1000);
   const left = Math.max(0, total - elapsed);
@@ -130,7 +132,15 @@ export default function TestScreen({
   const ss = String(left % 60).padStart(2, '0');
   const low = left < 60;
 
-  const pick = (i: number) => setAnswers((a) => a.map((v, k) => (k === index ? (v === i ? null : i) : v)));
+  const saved = bookmarks.includes(item.question.id);
+  const cross = (i: number) => {
+    const k = `${index}-${i}`;
+    if (choice !== i) setCrossed((x) => ({ ...x, [k]: !x[k] }));
+  };
+  const pick = (i: number) => {
+    if (crossed[`${index}-${i}`]) cross(i); // choosing a crossed-out option brings it back
+    setAnswers((a) => a.map((v, k) => (k === index ? (v === i ? null : i) : v)));
+  };
 
   const goto = (i: number) => {
     clock();
@@ -192,7 +202,7 @@ export default function TestScreen({
           <QuestionBlock item={item} showTopic />
         </Card>
         {item.options.map((o, i) => (
-          <OptionButton key={i} label={o} index={i} state={choice === i ? 'selected' : 'idle'} onPress={() => pick(i)} />
+          <OptionButton key={i} label={o} index={i} state={choice === i ? 'selected' : 'idle'} crossed={crossed[`${index}-${i}`]} onPress={() => pick(i)} onLongPress={() => cross(i)} />
         ))}
         <View style={st.actions}>
           <Pressable
@@ -203,11 +213,14 @@ export default function TestScreen({
           >
             <Text style={st.link}>{marked[index] ? 'Unmark' : 'Mark for review'}</Text>
           </Pressable>
+          <Pressable onPress={() => toggleBookmark(item.question.id)} hitSlop={8} accessibilityRole="button" accessibilityState={{ selected: saved }}>
+            <Text style={[st.link, saved && { color: c.warn }]}>{saved ? 'Bookmarked' : 'Bookmark'}</Text>
+          </Pressable>
           <Pressable onPress={confirmSubmit} hitSlop={8} accessibilityRole="button">
             <Text style={[st.link, { color: c.bad }]}>Submit test</Text>
           </Pressable>
         </View>
-        <Muted style={{ fontSize: 12.5, textAlign: 'center', marginTop: 14 }}>Tap a selected option again to clear it.</Muted>
+        <Muted style={{ fontSize: 12.5, textAlign: 'center', marginTop: 14 }}>Tap a selected option again to clear it. Hold an option to cross it out.</Muted>
       </ScrollView>
 
       <View style={st.footer}>

@@ -7,3 +7,8 @@ export const WORD_LISTS: WordList[] = require('./v2/words.json');
 export const ALL_WORDS: { word: Word; list: WordList }[] = WORD_LISTS.flatMap((list) =>
   list.items.map((word) => ({ word, list })),
 );
+
+export const WORD_BY_ID: Record<string, { word: Word; list: WordList }> = Object.fromEntries(ALL_WORDS.map((x) => [x.word.id, x]));
+
+/** Any word by id, including the ones the user added. */
+export const findWord = (id: string, mine: Word[]): Word | undefined => WORD_BY_ID[id]?.word ?? mine.find((w) => w.id === id);

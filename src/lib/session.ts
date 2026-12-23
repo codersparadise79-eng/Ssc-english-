@@ -82,3 +82,6 @@ export function buildMixed(pool: Question[], count: number): SessionItem[] {
 export function itemsFromIds(ids: string[]): SessionItem[] {
   return ids.map((id) => QUESTION_BY_ID[id]).filter(Boolean).map((q) => withOrder(q, q.o.map((_, i) => i)));
 }
+
+/** Time for a test of any length at the exam's pace: 25 questions in 15 minutes. */
+export const paceMinutes = (count: number) => Math.max(1, Math.ceil(count * 0.6));

@@ -259,11 +259,16 @@ export function OptionButton({
   index,
   state,
   onPress,
+  onLongPress,
+  crossed,
 }: {
   label: string;
   index: number;
   state: OptionState;
   onPress?: () => void;
+  onLongPress?: () => void;
+  /** Ruled out by the user during a test. */
+  crossed?: boolean;
 }) {
   const c = useC();
   const s = useStyles(make);
@@ -280,16 +285,17 @@ export function OptionButton({
   return (
     <Pressable
       onPress={onPress}
+      onLongPress={onLongPress}
       disabled={!onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Option ${letter}: ${label}${state === 'correct' ? ', correct answer' : state === 'wrong' ? ', your answer, wrong' : ''}`}
+      accessibilityLabel={`Option ${letter}: ${label}${crossed ? ', crossed out' : ''}${state === 'correct' ? ', correct answer' : state === 'wrong' ? ', your answer, wrong' : ''}`}
       accessibilityState={{ selected: state === 'selected' }}
       style={({ pressed }) => [s.option, { backgroundColor: p.bg, borderColor: p.border, opacity: pressed ? 0.85 : 1 }]}
     >
       <View style={[s.optionMark, { borderColor: p.border, backgroundColor: p.mark }]}>
         <Text style={[s.optionMarkText, { color: filled ? c.onPrimary : c.muted }]}>{letter}</Text>
       </View>
-      <Text style={{ flex: 1, fontSize: 16 * f, lineHeight: 22 * f, color: p.fg }}>{label}</Text>
+      <Text style={{ flex: 1, fontSize: 16 * f, lineHeight: 22 * f, color: crossed ? c.muted : p.fg, textDecorationLine: crossed ? 'line-through' : 'none' }}>{label}</Text>
       {state === 'correct' || state === 'wrong' ? (
         <Ionicons name={state === 'correct' ? 'checkmark-circle' : 'close-circle'} size={22} color={p.border} style={{ marginLeft: 8 }} />
       ) : null}

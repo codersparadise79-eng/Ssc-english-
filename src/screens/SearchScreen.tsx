@@ -4,6 +4,7 @@ import { Colors, useC, useStyles } from '../theme';
 import { ALL_QUESTIONS, Question, TOPIC_BY_KEY } from '../data/topics';
 import { ALL_WORDS, Word } from '../data/words';
 import { Chip, Header, Muted, Tap } from '../components/ui';
+import { BookmarkButton } from '../components/tools';
 import { WordRow } from './LearnScreen';
 
 const LIMIT = 100;
@@ -63,7 +64,10 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
             <WordRow word={item.w} />
           ) : (
             <Tap onPress={() => onQuestion(item.q)} style={{ marginBottom: 8 }}>
-              <Muted style={{ fontSize: 13 }}>{TOPIC_BY_KEY[item.q.topic].name}</Muted>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <Muted style={{ fontSize: 13 }}>{TOPIC_BY_KEY[item.q.topic].name}</Muted>
+                <BookmarkButton id={item.q.id} />
+              </View>
               <Text style={st.q} numberOfLines={3}>
                 {item.q.q}
               </Text>

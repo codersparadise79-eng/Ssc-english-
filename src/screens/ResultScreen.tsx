@@ -3,6 +3,8 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, MOCK, useC, useStyles } from '../theme';
 import { SessionItem } from '../lib/session';
 import { TOPIC_BY_KEY, TopicKey } from '../data/topics';
+import { removeBookmarks, useData } from '../lib/store';
+import { LabelRow, QuestionTools } from '../components/tools';
 import { Button, Card, Chip, Explanation, Header, Muted, OptionButton, PassageCard, QuestionBlock, Section, Stat } from '../components/ui';
 
 export function scoreTest(items: SessionItem[], answers: (number | null)[], minus: number) {
@@ -36,6 +38,7 @@ export default function ResultScreen({
   onHome,
   onRetry,
   retryLabel,
+  fromBookmarks,
 }: {
   title: string;
   items: SessionItem[];
@@ -46,10 +49,14 @@ export default function ResultScreen({
   onHome: () => void;
   onRetry: () => void;
   retryLabel: string;
+  /** A test made from bookmarks: offers to remove the ones answered correctly. */
+  fromBookmarks?: boolean;
 }) {
   const c = useC();
   const st = useStyles(make);
+  const { bookmarks } = useData();
   const r = scoreTest(items, answers, minus);
+  const learnt = !fromBookmarks ? [] : items.filter((it, i) => answers[i] === it.correct && bookmarks.includes(it.question.id)).map((it) => it.question.id);
   const [filter, setFilter] = useState<Filter>(r.wrong ? 'wrong' : r.skipped ? 'skipped' : 'all');
 
   const byTopic = useMemo(() => {
@@ -98,6 +105,15 @@ export default function ResultScreen({
           <Button label="Done" kind="secondary" onPress={onHome} style={{ flex: 1 }} />
         </View>
 
+        {learnt.length ? (
+          <Card style={{ marginTop: 14 }}>
+            <Muted>
+              You answered {learnt.length} bookmarked {learnt.length === 1 ? 'question' : 'questions'} correctly.
+            </Muted>
+            <Button label={learnt.length === 1 ? 'Remove its bookmark' : 'Remove those bookmarks'} kind="secondary" onPress={() => removeBookmarks(learnt)} style={{ marginTop: 10 }} />
+          </Card>
+        ) : null}
+
         <Section title="By topic, weakest first" />
         <Card>
           {byTopic.map(([k, v]) => (
@@ -130,6 +146,8 @@ export default function ResultScreen({
               <OptionButton key={oi} label={o} index={oi} state={oi === it.correct ? 'correct' : oi === a ? 'wrong' : 'dim'} />
             ))}
             <Explanation item={it} result={a === null ? 'skipped' : a === it.correct ? 'correct' : 'wrong'} />
+            <LabelRow id={it.question.id} />
+            <QuestionTools item={it} />
           </Card>
         ))}
       </ScrollView>
