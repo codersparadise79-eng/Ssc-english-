@@ -3,7 +3,7 @@ import { Alert, AppState, BackHandler, Pressable, ScrollView, ScrollViewInstance
 import { Colors, useC, useStyles } from '../theme';
 import { SessionItem } from '../lib/session';
 import { LiveTest, saveLive, toggleBookmark, useData } from '../lib/store';
-import { Button, Card, Header, Muted, OptionButton, PassageCard, QuestionBlock } from '../components/ui';
+import { Button, Card, Header, Muted, Options, QuestionBlock } from '../components/ui';
 
 export type TestConfig = { title: string; paper?: string; minutes: number; minus: number; plus?: number; items: SessionItem[]; resume?: LiveTest; /** Retake uses the same questions. */ same?: boolean };
 export type TestOutcome = { answers: (number | null)[]; seconds: number; times: number[] };
@@ -198,13 +198,10 @@ export default function TestScreen({
       ) : null}
 
       <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 24 }}>
-        {item.question.g ? <PassageCard id={item.question.g} /> : null}
         <Card>
           <QuestionBlock item={item} showTopic />
         </Card>
-        {item.options.map((o, i) => (
-          <OptionButton key={i} label={o} index={i} state={choice === i ? 'selected' : 'idle'} crossed={crossed[`${index}-${i}`]} onPress={() => pick(i)} onLongPress={() => cross(i)} />
-        ))}
+        <Options item={item} state={(i) => (choice === i ? 'selected' : 'idle')} crossed={(i) => !!crossed[`${index}-${i}`]} onPress={pick} onLongPress={cross} />
         <View style={st.actions}>
           <Pressable
             onPress={() => setMarked((m) => m.map((v, k) => (k === index ? !v : v)))}

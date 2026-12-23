@@ -6,7 +6,7 @@ const CHANNEL = 'daily';
 async function schedule(hour: number) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   await Notifications.scheduleNotificationAsync({
-    content: { title: 'Time for English practice', body: 'Your 20 daily questions are ready.' },
+    content: { title: 'Time for reasoning practice', body: 'Your 20 daily questions are ready.' },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute: 0, channelId: CHANNEL },
   });
 }

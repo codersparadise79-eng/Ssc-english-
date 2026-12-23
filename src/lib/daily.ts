@@ -33,9 +33,9 @@ export function weakTopics(data: AppData) {
 
 /** 20 questions: up to 8 due for revision, about half of the rest from the weakest topics, the rest mixed. */
 export function buildDaily(data: AppData): SessionItem[] {
-  const due = shuffle(dueQuestions(data).filter((q) => !q.g)).slice(0, 8);
+  const due = shuffle(dueQuestions(data)).slice(0, 8);
   const used = new Set(due.map((q) => q.id));
-  const fresh = shuffle(ALL_QUESTIONS.filter((q) => !q.g && !data.stats[q.id] && !data.flags.includes(q.id) && !used.has(q.id)));
+  const fresh = shuffle(ALL_QUESTIONS.filter((q) => !data.stats[q.id] && !data.flags.includes(q.id) && !used.has(q.id)));
   const weak = new Set(weakTopics(data).slice(0, 3).map((w) => w.topic.key));
   const out = [...due];
   const wantWeak = weak.size ? Math.ceil((DAILY_SIZE - out.length) / 2) : 0;
@@ -53,7 +53,7 @@ export function buildDaily(data: AppData): SessionItem[] {
   }
   if (out.length < DAILY_SIZE) {
     const have = new Set(out.map((q) => q.id));
-    out.push(...shuffle(ALL_QUESTIONS.filter((q) => !q.g && !have.has(q.id) && !data.flags.includes(q.id))).slice(0, DAILY_SIZE - out.length));
+    out.push(...shuffle(ALL_QUESTIONS.filter((q) => !have.has(q.id) && !data.flags.includes(q.id))).slice(0, DAILY_SIZE - out.length));
   }
   return shuffle(out).map(prepare);
 }

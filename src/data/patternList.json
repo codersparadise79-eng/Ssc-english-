@@ -1,0 +1,338 @@
+[
+ {
+  "key": "s_diff",
+  "group": "Series",
+  "note": "ser_num",
+  "name": "Fixed or growing difference",
+  "desc": "+4, +6, +8 … between the terms"
+ },
+ {
+  "key": "s_mult",
+  "group": "Series",
+  "note": "ser_num",
+  "name": "Multiply and add",
+  "desc": "× 2 + 1, × 3, ÷ 2"
+ },
+ {
+  "key": "s_sq",
+  "group": "Series",
+  "note": "ser_num",
+  "name": "Squares and cubes",
+  "desc": "n², n³, n² + 1"
+ },
+ {
+  "key": "s_alt",
+  "group": "Series",
+  "note": "ser_num",
+  "name": "Two series in one",
+  "desc": "every second term belongs together"
+ },
+ {
+  "key": "s_wrong",
+  "group": "Series",
+  "note": "ser_num",
+  "name": "Wrong term in a series",
+  "desc": "find the term that breaks the rule"
+ },
+ {
+  "key": "s_shift",
+  "group": "Series",
+  "note": "ser_let",
+  "name": "Letter shift series",
+  "desc": "+2, +3, −1 at each place"
+ },
+ {
+  "key": "s_mix",
+  "group": "Series",
+  "note": "ser_let",
+  "name": "Letters with numbers",
+  "desc": "B2, D4, F6"
+ },
+ {
+  "key": "s_block",
+  "group": "Series",
+  "note": "ser_blank",
+  "name": "Repeated block",
+  "desc": "ab_ba_ab: find the block"
+ },
+ {
+  "key": "c_opp",
+  "group": "Coding and decoding",
+  "note": "cod_let",
+  "name": "Opposite letters",
+  "desc": "A ↔ Z, B ↔ Y"
+ },
+ {
+  "key": "c_same",
+  "group": "Coding and decoding",
+  "note": "cod_let",
+  "name": "Same shift for every letter",
+  "desc": "each letter +1, +2, −3"
+ },
+ {
+  "key": "c_vary",
+  "group": "Coding and decoding",
+  "note": "cod_let",
+  "name": "Changing shift",
+  "desc": "+1, +2, +3 … or by turns"
+ },
+ {
+  "key": "c_rev",
+  "group": "Coding and decoding",
+  "note": "cod_let",
+  "name": "Word written backwards",
+  "desc": "reverse first, then shift"
+ },
+ {
+  "key": "c_swap",
+  "group": "Coding and decoding",
+  "note": "cod_let",
+  "name": "Letters change places",
+  "desc": "pairs or halves are exchanged"
+ },
+ {
+  "key": "c_vowel",
+  "group": "Coding and decoding",
+  "note": "cod_let",
+  "name": "Vowels and consonants",
+  "desc": "different rule for vowels"
+ },
+ {
+  "key": "c_sum",
+  "group": "Coding and decoding",
+  "note": "cod_num",
+  "name": "Sum of letter positions",
+  "desc": "CAT = 3 + 1 + 20"
+ },
+ {
+  "key": "c_pos",
+  "group": "Coding and decoding",
+  "note": "cod_num",
+  "name": "Letters as position numbers",
+  "desc": "A = 1 … Z = 26"
+ },
+ {
+  "key": "c_dir",
+  "group": "Coding and decoding",
+  "note": "cod_num",
+  "name": "Direct letter code",
+  "desc": "the same letter always has the same code"
+ },
+ {
+  "key": "c_word",
+  "group": "Coding and decoding",
+  "note": "cod_word",
+  "name": "Sentence coding",
+  "desc": "compare two sentences for the common word"
+ },
+ {
+  "key": "a_prod",
+  "group": "Analogy and odd one out",
+  "note": "ana_num",
+  "name": "Product and sum relations",
+  "desc": "12 : 144, 3rd = 1st × 2nd"
+ },
+ {
+  "key": "a_sq",
+  "group": "Analogy and odd one out",
+  "note": "ana_num",
+  "name": "Squares and cubes",
+  "desc": "n : n², n² + 1 : n³"
+ },
+ {
+  "key": "a_add",
+  "group": "Analogy and odd one out",
+  "note": "ana_num",
+  "name": "Fixed difference",
+  "desc": "+17, −8"
+ },
+ {
+  "key": "a_dig",
+  "group": "Analogy and odd one out",
+  "note": "odd_num",
+  "name": "Work on the digits",
+  "desc": "sum or product of the digits"
+ },
+ {
+  "key": "a_prime",
+  "group": "Analogy and odd one out",
+  "note": "odd_num",
+  "name": "Primes and multiples",
+  "desc": "prime, divisible by"
+ },
+ {
+  "key": "m_sign",
+  "group": "Calculation",
+  "note": "mat",
+  "name": "Change the signs",
+  "desc": "+ means ×, − means ÷"
+ },
+ {
+  "key": "m_swap",
+  "group": "Calculation",
+  "note": "mat",
+  "name": "Interchange two signs or numbers",
+  "desc": "make the equation correct"
+ },
+ {
+  "key": "m_which",
+  "group": "Calculation",
+  "note": "mat",
+  "name": "Which signs fit",
+  "desc": "fill in the signs in order"
+ },
+ {
+  "key": "m_def",
+  "group": "Calculation",
+  "note": "mat",
+  "name": "Newly defined sign",
+  "desc": "a @ b = 58"
+ },
+ {
+  "key": "m_row",
+  "group": "Calculation",
+  "note": "mis",
+  "name": "Number table, by row",
+  "desc": "third = first + second"
+ },
+ {
+  "key": "m_col",
+  "group": "Calculation",
+  "note": "mis",
+  "name": "Number table, by column",
+  "desc": "read downwards"
+ },
+ {
+  "key": "l_two",
+  "group": "Logic",
+  "note": "syl",
+  "name": "Two conclusions",
+  "desc": "only I, only II, both, neither"
+ },
+ {
+  "key": "l_many",
+  "group": "Logic",
+  "note": "syl",
+  "name": "Three or four conclusions",
+  "desc": "I to IV"
+ },
+ {
+  "key": "b_sign",
+  "group": "Logic",
+  "note": "blo",
+  "name": "Coded relations",
+  "desc": "A + B means A is the father of B"
+ },
+ {
+  "key": "b_point",
+  "group": "Logic",
+  "note": "blo",
+  "name": "Pointing to a photograph",
+  "desc": "said, introduced, pointing"
+ },
+ {
+  "key": "b_chain",
+  "group": "Logic",
+  "note": "blo",
+  "name": "Family chain",
+  "desc": "A is the son of B …"
+ },
+ {
+  "key": "t_circle",
+  "group": "Logic",
+  "note": "sit",
+  "name": "Sitting in a circle",
+  "desc": "facing the centre or outside"
+ },
+ {
+  "key": "t_row",
+  "group": "Logic",
+  "note": "sit",
+  "name": "Sitting in a row",
+  "desc": "facing north or south, two rows"
+ },
+ {
+  "key": "t_order",
+  "group": "Logic",
+  "note": "ran",
+  "name": "Order, rank and position",
+  "desc": "taller, heavier, 5th from the left"
+ },
+ {
+  "key": "t_floor",
+  "group": "Logic",
+  "note": "sit",
+  "name": "Floors, boxes and other puzzles",
+  "desc": "who is on which floor"
+ },
+ {
+  "key": "s_concl",
+  "group": "Logic",
+  "note": "sta",
+  "name": "Conclusions from a statement",
+  "desc": "what surely follows"
+ },
+ {
+  "key": "s_assum",
+  "group": "Logic",
+  "note": "sta",
+  "name": "Assumptions",
+  "desc": "what is taken for granted"
+ },
+ {
+  "key": "s_action",
+  "group": "Logic",
+  "note": "sta",
+  "name": "Courses of action and arguments",
+  "desc": "what should be done, and why"
+ },
+ {
+  "key": "s_infer",
+  "group": "Logic",
+  "note": "sta",
+  "name": "Inference, cause and effect",
+  "desc": "strengthen, weaken, cause, best explanation"
+ },
+ {
+  "key": "v_num",
+  "group": "Figures and dice",
+  "note": "ven",
+  "name": "Numbers in a Venn diagram",
+  "desc": "how many are in this part"
+ },
+ {
+  "key": "v_rel",
+  "group": "Figures and dice",
+  "note": "ven",
+  "name": "Which diagram fits",
+  "desc": "fathers, men, doctors"
+ },
+ {
+  "key": "d_two",
+  "group": "Figures and dice",
+  "note": "dcu",
+  "name": "Two or more views of a dice",
+  "desc": "find the opposite face"
+ },
+ {
+  "key": "d_net",
+  "group": "Figures and dice",
+  "note": "dcu",
+  "name": "Folded sheet (net)",
+  "desc": "which cube can be made"
+ },
+ {
+  "key": "f_tri",
+  "group": "Figures and dice",
+  "note": "cou",
+  "name": "Counting triangles",
+  "desc": "count by size"
+ },
+ {
+  "key": "f_sq",
+  "group": "Figures and dice",
+  "note": "cou",
+  "name": "Counting squares, rectangles and others",
+  "desc": "count by size"
+ }
+]

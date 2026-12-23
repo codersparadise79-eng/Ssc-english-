@@ -12,7 +12,7 @@ import ExamDate from '../components/ExamDate';
 const ICON: Record<PlanTask['kind'], React.ComponentProps<typeof Ionicons>['name']> = {
   revise: 'refresh',
   topic: 'create-outline',
-  rule: 'school-outline',
+  pattern: 'school-outline',
   words: 'albums-outline',
   paper: 'timer-outline',
   tier2: 'timer-outline',
@@ -38,7 +38,7 @@ export default function PlanScreen({ onBack, onTask }: { onBack: () => void; onT
         <Header title="Study plan" onBack={editing && plan ? show : onBack} />
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
           <Muted>
-            Enter your exam date. Each day you get a short list of topics, words, papers and revision that covers the whole app by the exam. If you miss a day, the work is spread over the days left.
+            Enter your exam date. Each day you get a short list of topics, facts, papers and revision that covers the whole app by the exam. If you miss a day, the work is spread over the days left.
           </Muted>
           <Section title="Exam date" />
           <ExamDate shortcuts />
@@ -47,7 +47,7 @@ export default function PlanScreen({ onBack, onTask }: { onBack: () => void; onT
             <Chip label="Tier 1 only" on={!data.settings.tier2} onPress={() => setSettings({ tier2: false })} />
             <Chip label="Add Tier 2" on={data.settings.tier2} onPress={() => setSettings({ tier2: true })} />
           </View>
-          <Muted style={{ marginTop: 6 }}>Adds one Tier 2 English test every Sunday.</Muted>
+          <Muted style={{ marginTop: 6 }}>Adds one Tier 2 reasoning test every Sunday.</Muted>
           {w && plan ? <Button label="Show my plan" onPress={show} style={{ marginTop: 24 }} /> : null}
         </ScrollView>
       </View>
@@ -57,8 +57,8 @@ export default function PlanScreen({ onBack, onTask }: { onBack: () => void; onT
   const done = plansDone(data, plan);
   const rows: [string, number, number][] = [
     ['Questions', ALL_QUESTIONS.length - w.unseen, ALL_QUESTIONS.length],
-    ['CGL 2026 papers', PAPERS.length - w.papers, PAPERS.length],
-    ['Words and phrases', ALL_WORDS.length - w.words, ALL_WORDS.length],
+    ['Real papers', PAPERS.length - w.papers, PAPERS.length],
+    ['Facts', ALL_WORDS.length - w.words, ALL_WORDS.length],
   ];
 
   return (

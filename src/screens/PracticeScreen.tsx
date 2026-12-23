@@ -4,7 +4,7 @@ import { Colors, useStyles } from '../theme';
 import { SessionItem } from '../lib/session';
 import { recordAnswers, useData } from '../lib/store';
 import { BookmarkButton, LabelRow, QuestionTools } from '../components/tools';
-import { Button, Card, Explanation, Header, Muted, OptionButton, OptionState, PassageCard, ProgressBar, QuestionBlock } from '../components/ui';
+import { Button, Card, Explanation, Header, Muted, OptionState, Options, ProgressBar, QuestionBlock } from '../components/ui';
 
 export default function PracticeScreen({
   title,
@@ -112,18 +112,15 @@ export default function PracticeScreen({
           ✓ {correct} · ✗ {answeredCount - correct}
         </Muted>
       </View>
-      <View style={{ paddingHorizontal: 16 }}>
+      <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
         <ProgressBar value={(index + 1) / items.length} />
       </View>
       <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 24 }}>
-        {q.g ? <PassageCard id={q.g} /> : null}
         <Card>
           <QuestionBlock item={item} showTopic={showTopic} />
           <LabelRow id={q.id} />
         </Card>
-        {item.options.map((o, i) => (
-          <OptionButton key={i} label={o} index={i} state={stateFor(i)} onPress={answered ? undefined : () => choose(i)} />
-        ))}
+        <Options item={item} state={stateFor} onPress={answered ? undefined : choose} />
         {answered ? (
           <>
             <Explanation item={item} result={choice === item.correct ? 'correct' : 'wrong'} />

@@ -35,12 +35,12 @@ export type TestReview = {
 };
 
 /** One task of the study plan. `from` is the count when the plan was made, so progress = count now - from. */
-export type PlanTask = { kind: 'revise' | 'topic' | 'rule' | 'words' | 'paper' | 'tier2'; key?: string; target: number; from: number };
+export type PlanTask = { kind: 'revise' | 'topic' | 'pattern' | 'words' | 'paper' | 'tier2'; key?: string; target: number; from: number };
 export type DayPlan = { day: number; exam: string; tasks: PlanTask[] };
 
 export type Label = 'imp' | 'doubt' | 'learn';
 
-/** q = questions answered, c = correct, w = flashcards and quiz words. */
+/** q = questions answered, c = correct, w = flashcards and quiz facts. */
 export type DayRecord = { q: number; c: number; w?: number };
 
 /** A test in progress, saved after every change so it can be resumed. */
@@ -80,14 +80,12 @@ export type AppData = {
   labels: Record<string, Label>;
   /** The user's own notes on questions. */
   notes: Record<string, string>;
-  /** Saved words from the word lists. */
+  /** Saved cards from the fact lists. */
   stars: string[];
-  /** Words the user added. */
+  /** Cards the user added. */
   mine: Word[];
-  /** Best speed round score for each length in seconds. */
+  /** Best scores: speed round by its length in seconds, drills by "drill-" and the length. */
   speed: Record<string, number>;
-  /** Listen mode: position reached in each list. */
-  heard: Record<string, number>;
   /** Today's part of the study plan. */
   plan: DayPlan | null;
   tests: TestRecord[];
@@ -100,7 +98,7 @@ export type AppData = {
   live: LiveTest | null;
 };
 
-const KEY = 'ssc-english-data-v1'; // same key as version 1, so existing progress carries over
+const KEY = 'ssc-reasoning-data-v1';
 const DEFAULTS: AppData = {
   stats: {},
   bookmarks: [],
@@ -109,7 +107,6 @@ const DEFAULTS: AppData = {
   stars: [],
   mine: [],
   speed: {},
-  heard: {},
   plan: null,
   tests: [],
   days: {},
@@ -250,9 +247,9 @@ export const deleteWord = (id: string) =>
   commit({ mine: data.mine.filter((w) => w.id !== id), stars: data.stars.filter((x) => x !== id) });
 
 /** Returns true when this is a new best score. */
-export function saveSpeed(seconds: number, score: number): boolean {
-  if (score <= (data.speed[seconds] ?? 0)) return false;
-  commit({ speed: { ...data.speed, [seconds]: score } });
+export function saveSpeed(key: string, score: number): boolean {
+  if (score <= (data.speed[key] ?? 0)) return false;
+  commit({ speed: { ...data.speed, [key]: score } });
   return true;
 }
 
@@ -261,7 +258,7 @@ export function toggleFlag(id: string) {
   commit({ flags: has ? data.flags.filter((b) => b !== id) : [...data.flags, id] });
 }
 
-const reviewKey = (date: number) => `ssc-english-test-${date}`;
+const reviewKey = (date: number) => `ssc-reasoning-test-${date}`;
 /** Answers are kept for the latest tests only, so the app stays small. */
 const REVIEWS = 60;
 
@@ -293,7 +290,6 @@ export function loadReview(date: number): TestReview | null {
 }
 
 export const saveLive = (live: LiveTest | null) => commit({ live });
-export const saveHeard = (list: string, index: number) => commit({ heard: { ...data.heard, [list]: index } });
 export const savePlan = (plan: DayPlan | null) => commit({ plan });
 export const setSettings = (s: Partial<Settings>) => commit({ settings: { ...data.settings, ...s } });
 
@@ -315,12 +311,12 @@ export function resetAll() {
   commit({ ...DEFAULTS, settings: data.settings });
 }
 
-export const exportText = () => JSON.stringify({ app: 'ssc-english', version: 3, data: { ...data, live: null } });
+export const exportText = () => JSON.stringify({ app: 'ssc-reasoning', version: 1, data: { ...data, live: null } });
 
 export function importText(text: string): boolean {
   try {
     const p = JSON.parse(text);
-    if (p?.app !== 'ssc-english' || typeof p.data?.stats !== 'object') return false;
+    if (p?.app !== 'ssc-reasoning' || typeof p.data?.stats !== 'object') return false;
     commit(clean(p.data));
     return true;
   } catch {

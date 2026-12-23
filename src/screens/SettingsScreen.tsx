@@ -5,8 +5,8 @@ import * as Sharing from 'expo-sharing';
 import { ThemeMode, useC } from '../theme';
 import { dayKey, exportText, getData, importText, resetAll, setSettings, toggleFlag, useData } from '../lib/store';
 import { setReminder, syncReminder } from '../lib/reminder';
-import { QUESTION_BY_ID, TOPIC_BY_KEY } from '../data/topics';
-import { Button, Card, Chip, Header, Muted, RichText, Section } from '../components/ui';
+import { QUESTION_BY_ID, TOPIC_BY_KEY, plainText } from '../data/topics';
+import { Button, Card, Chip, Header, Muted, QText, Section } from '../components/ui';
 import ExamDate from '../components/ExamDate';
 
 export default function SettingsScreen({ onBack }: { onBack: () => void }) {
@@ -19,7 +19,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
         setSettings({ remind: hour });
         return;
       }
-      Alert.alert('Notifications are off', 'Allow notifications for SSC English in your phone settings, then choose the time again.', [
+      Alert.alert('Notifications are off', 'Allow notifications for SSC Reasoning in your phone settings, then choose the time again.', [
         { text: 'Not now', style: 'cancel' },
         { text: 'Open settings', onPress: () => Linking.openSettings() },
       ]);
@@ -30,7 +30,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
 
   const backup = async () => {
     try {
-      const f = new File(Paths.cache, `ssc-english-backup-${dayKey()}.json`);
+      const f = new File(Paths.cache, `ssc-reasoning-backup-${dayKey()}.json`);
       if (f.exists) f.delete();
       f.create();
       f.write(exportText());
@@ -52,7 +52,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
           onPress: () => {
             const ok = importText(text);
             if (ok) syncReminder(getData().settings.remind).catch(() => {});
-            Alert.alert(ok ? 'Backup restored' : 'Not a backup file', ok ? undefined : 'Choose a file named ssc-english-backup-….json.');
+            Alert.alert(ok ? 'Backup restored' : 'Not a backup file', ok ? undefined : 'Choose a file named ssc-reasoning-backup-….json.');
           },
         },
       ]);
@@ -62,7 +62,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
   };
 
   const reset = () =>
-    Alert.alert('Reset all progress?', 'This deletes your answers, bookmarks, notes, saved words, your own words, flashcards, streak and test history. It cannot be undone.', [
+    Alert.alert('Reset all progress?', 'This deletes your answers, bookmarks, notes, saved cards, your own cards, flashcards, streak and test history. It cannot be undone.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Reset', style: 'destructive', onPress: resetAll },
     ]);
@@ -109,7 +109,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
           ))}
         </View>
         <Card style={{ marginTop: 10 }}>
-          <RichText text="She has been [working] here for ten years." />
+          <QText text="If CAT is coded as DBU, how will DOG be coded?" />
         </Card>
 
         <Section title="Backup" />
@@ -132,7 +132,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
                 {TOPIC_BY_KEY[q.topic].name} · {id}
               </Muted>
               <Text style={{ color: c.text, fontSize: 15, marginTop: 4, lineHeight: 21 }} numberOfLines={3}>
-                {q.q}
+                {plainText(q)}
               </Text>
               <Text style={{ color: c.primary, fontWeight: '700', marginTop: 8 }} onPress={() => toggleFlag(id)} accessibilityRole="button">
                 Bring back

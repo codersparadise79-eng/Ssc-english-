@@ -1,0 +1,3343 @@
+[
+{
+"key": "pos",
+"name": "Letter positions",
+"desc": "A = 1 to Z = 26, and the position from the end",
+"quiz": false,
+"items": [
+{
+"id": "pos-1",
+"w": "A",
+"m": "1",
+"x": "From the end: 26. "
+},
+{
+"id": "pos-2",
+"w": "B",
+"m": "2",
+"x": "From the end: 25. "
+},
+{
+"id": "pos-3",
+"w": "C",
+"m": "3",
+"x": "From the end: 24. "
+},
+{
+"id": "pos-4",
+"w": "D",
+"m": "4",
+"x": "From the end: 23. "
+},
+{
+"id": "pos-5",
+"w": "E",
+"m": "5",
+"x": "From the end: 22. Remember EJOTY: E 5, J 10, O 15, T 20, Y 25."
+},
+{
+"id": "pos-6",
+"w": "F",
+"m": "6",
+"x": "From the end: 21. "
+},
+{
+"id": "pos-7",
+"w": "G",
+"m": "7",
+"x": "From the end: 20. "
+},
+{
+"id": "pos-8",
+"w": "H",
+"m": "8",
+"x": "From the end: 19. "
+},
+{
+"id": "pos-9",
+"w": "I",
+"m": "9",
+"x": "From the end: 18. "
+},
+{
+"id": "pos-10",
+"w": "J",
+"m": "10",
+"x": "From the end: 17. Remember EJOTY: E 5, J 10, O 15, T 20, Y 25."
+},
+{
+"id": "pos-11",
+"w": "K",
+"m": "11",
+"x": "From the end: 16. "
+},
+{
+"id": "pos-12",
+"w": "L",
+"m": "12",
+"x": "From the end: 15. "
+},
+{
+"id": "pos-13",
+"w": "M",
+"m": "13",
+"x": "From the end: 14. The middle of the alphabet: M 13, N 14."
+},
+{
+"id": "pos-14",
+"w": "N",
+"m": "14",
+"x": "From the end: 13. The middle of the alphabet: M 13, N 14."
+},
+{
+"id": "pos-15",
+"w": "O",
+"m": "15",
+"x": "From the end: 12. Remember EJOTY: E 5, J 10, O 15, T 20, Y 25."
+},
+{
+"id": "pos-16",
+"w": "P",
+"m": "16",
+"x": "From the end: 11. "
+},
+{
+"id": "pos-17",
+"w": "Q",
+"m": "17",
+"x": "From the end: 10. "
+},
+{
+"id": "pos-18",
+"w": "R",
+"m": "18",
+"x": "From the end: 9. "
+},
+{
+"id": "pos-19",
+"w": "S",
+"m": "19",
+"x": "From the end: 8. "
+},
+{
+"id": "pos-20",
+"w": "T",
+"m": "20",
+"x": "From the end: 7. Remember EJOTY: E 5, J 10, O 15, T 20, Y 25."
+},
+{
+"id": "pos-21",
+"w": "U",
+"m": "21",
+"x": "From the end: 6. "
+},
+{
+"id": "pos-22",
+"w": "V",
+"m": "22",
+"x": "From the end: 5. "
+},
+{
+"id": "pos-23",
+"w": "W",
+"m": "23",
+"x": "From the end: 4. "
+},
+{
+"id": "pos-24",
+"w": "X",
+"m": "24",
+"x": "From the end: 3. "
+},
+{
+"id": "pos-25",
+"w": "Y",
+"m": "25",
+"x": "From the end: 2. Remember EJOTY: E 5, J 10, O 15, T 20, Y 25."
+},
+{
+"id": "pos-26",
+"w": "Z",
+"m": "26",
+"x": "From the end: 1. "
+}
+]
+},
+{
+"key": "opp",
+"name": "Opposite letters",
+"desc": "A and Z, B and Y: each pair adds up to 27",
+"quiz": false,
+"items": [
+{
+"id": "opp-1",
+"w": "A",
+"m": "Z",
+"x": "Remember: Azad. 1 + 26 = 27"
+},
+{
+"id": "opp-2",
+"w": "B",
+"m": "Y",
+"x": "Remember: Boy. 2 + 25 = 27"
+},
+{
+"id": "opp-3",
+"w": "C",
+"m": "X",
+"x": "Remember: Crux. 3 + 24 = 27"
+},
+{
+"id": "opp-4",
+"w": "D",
+"m": "W",
+"x": "Remember: Dew. 4 + 23 = 27"
+},
+{
+"id": "opp-5",
+"w": "E",
+"m": "V",
+"x": "Remember: Evening. 5 + 22 = 27"
+},
+{
+"id": "opp-6",
+"w": "F",
+"m": "U",
+"x": "Remember: Full. 6 + 21 = 27"
+},
+{
+"id": "opp-7",
+"w": "G",
+"m": "T",
+"x": "Remember: GT Road. 7 + 20 = 27"
+},
+{
+"id": "opp-8",
+"w": "H",
+"m": "S",
+"x": "Remember: High School. 8 + 19 = 27"
+},
+{
+"id": "opp-9",
+"w": "I",
+"m": "R",
+"x": "Remember: Indian Railway. 9 + 18 = 27"
+},
+{
+"id": "opp-10",
+"w": "J",
+"m": "Q",
+"x": "Remember: Jack and Queen. 10 + 17 = 27"
+},
+{
+"id": "opp-11",
+"w": "K",
+"m": "P",
+"x": "Remember: Kanpur. 11 + 16 = 27"
+},
+{
+"id": "opp-12",
+"w": "L",
+"m": "O",
+"x": "Remember: Love. 12 + 15 = 27"
+},
+{
+"id": "opp-13",
+"w": "M",
+"m": "N",
+"x": "Remember: Man. 13 + 14 = 27"
+},
+{
+"id": "opp-14",
+"w": "N",
+"m": "M",
+"x": "Remember: Man. 14 + 13 = 27"
+},
+{
+"id": "opp-15",
+"w": "O",
+"m": "L",
+"x": "Remember: Love. 15 + 12 = 27"
+},
+{
+"id": "opp-16",
+"w": "P",
+"m": "K",
+"x": "Remember: Kanpur. 16 + 11 = 27"
+},
+{
+"id": "opp-17",
+"w": "Q",
+"m": "J",
+"x": "Remember: Jack and Queen. 17 + 10 = 27"
+},
+{
+"id": "opp-18",
+"w": "R",
+"m": "I",
+"x": "Remember: Indian Railway. 18 + 9 = 27"
+},
+{
+"id": "opp-19",
+"w": "S",
+"m": "H",
+"x": "Remember: High School. 19 + 8 = 27"
+},
+{
+"id": "opp-20",
+"w": "T",
+"m": "G",
+"x": "Remember: GT Road. 20 + 7 = 27"
+},
+{
+"id": "opp-21",
+"w": "U",
+"m": "F",
+"x": "Remember: Full. 21 + 6 = 27"
+},
+{
+"id": "opp-22",
+"w": "V",
+"m": "E",
+"x": "Remember: Evening. 22 + 5 = 27"
+},
+{
+"id": "opp-23",
+"w": "W",
+"m": "D",
+"x": "Remember: Dew. 23 + 4 = 27"
+},
+{
+"id": "opp-24",
+"w": "X",
+"m": "C",
+"x": "Remember: Crux. 24 + 3 = 27"
+},
+{
+"id": "opp-25",
+"w": "Y",
+"m": "B",
+"x": "Remember: Boy. 25 + 2 = 27"
+},
+{
+"id": "opp-26",
+"w": "Z",
+"m": "A",
+"x": "Remember: Azad. 26 + 1 = 27"
+}
+]
+},
+{
+"key": "sq",
+"name": "Squares",
+"desc": "1² to 30²",
+"quiz": false,
+"items": [
+{
+"id": "sq-1",
+"w": "1²",
+"m": "1"
+},
+{
+"id": "sq-2",
+"w": "2²",
+"m": "4"
+},
+{
+"id": "sq-3",
+"w": "3²",
+"m": "9"
+},
+{
+"id": "sq-4",
+"w": "4²",
+"m": "16"
+},
+{
+"id": "sq-5",
+"w": "5²",
+"m": "25"
+},
+{
+"id": "sq-6",
+"w": "6²",
+"m": "36"
+},
+{
+"id": "sq-7",
+"w": "7²",
+"m": "49"
+},
+{
+"id": "sq-8",
+"w": "8²",
+"m": "64"
+},
+{
+"id": "sq-9",
+"w": "9²",
+"m": "81"
+},
+{
+"id": "sq-10",
+"w": "10²",
+"m": "100"
+},
+{
+"id": "sq-11",
+"w": "11²",
+"m": "121"
+},
+{
+"id": "sq-12",
+"w": "12²",
+"m": "144"
+},
+{
+"id": "sq-13",
+"w": "13²",
+"m": "169"
+},
+{
+"id": "sq-14",
+"w": "14²",
+"m": "196"
+},
+{
+"id": "sq-15",
+"w": "15²",
+"m": "225"
+},
+{
+"id": "sq-16",
+"w": "16²",
+"m": "256"
+},
+{
+"id": "sq-17",
+"w": "17²",
+"m": "289"
+},
+{
+"id": "sq-18",
+"w": "18²",
+"m": "324"
+},
+{
+"id": "sq-19",
+"w": "19²",
+"m": "361"
+},
+{
+"id": "sq-20",
+"w": "20²",
+"m": "400"
+},
+{
+"id": "sq-21",
+"w": "21²",
+"m": "441"
+},
+{
+"id": "sq-22",
+"w": "22²",
+"m": "484"
+},
+{
+"id": "sq-23",
+"w": "23²",
+"m": "529"
+},
+{
+"id": "sq-24",
+"w": "24²",
+"m": "576"
+},
+{
+"id": "sq-25",
+"w": "25²",
+"m": "625"
+},
+{
+"id": "sq-26",
+"w": "26²",
+"m": "676"
+},
+{
+"id": "sq-27",
+"w": "27²",
+"m": "729"
+},
+{
+"id": "sq-28",
+"w": "28²",
+"m": "784"
+},
+{
+"id": "sq-29",
+"w": "29²",
+"m": "841"
+},
+{
+"id": "sq-30",
+"w": "30²",
+"m": "900"
+}
+]
+},
+{
+"key": "cu",
+"name": "Cubes",
+"desc": "1³ to 20³",
+"quiz": false,
+"items": [
+{
+"id": "cu-1",
+"w": "1³",
+"m": "1"
+},
+{
+"id": "cu-2",
+"w": "2³",
+"m": "8"
+},
+{
+"id": "cu-3",
+"w": "3³",
+"m": "27"
+},
+{
+"id": "cu-4",
+"w": "4³",
+"m": "64"
+},
+{
+"id": "cu-5",
+"w": "5³",
+"m": "125"
+},
+{
+"id": "cu-6",
+"w": "6³",
+"m": "216"
+},
+{
+"id": "cu-7",
+"w": "7³",
+"m": "343"
+},
+{
+"id": "cu-8",
+"w": "8³",
+"m": "512"
+},
+{
+"id": "cu-9",
+"w": "9³",
+"m": "729"
+},
+{
+"id": "cu-10",
+"w": "10³",
+"m": "1000"
+},
+{
+"id": "cu-11",
+"w": "11³",
+"m": "1331"
+},
+{
+"id": "cu-12",
+"w": "12³",
+"m": "1728"
+},
+{
+"id": "cu-13",
+"w": "13³",
+"m": "2197"
+},
+{
+"id": "cu-14",
+"w": "14³",
+"m": "2744"
+},
+{
+"id": "cu-15",
+"w": "15³",
+"m": "3375"
+},
+{
+"id": "cu-16",
+"w": "16³",
+"m": "4096"
+},
+{
+"id": "cu-17",
+"w": "17³",
+"m": "4913"
+},
+{
+"id": "cu-18",
+"w": "18³",
+"m": "5832"
+},
+{
+"id": "cu-19",
+"w": "19³",
+"m": "6859"
+},
+{
+"id": "cu-20",
+"w": "20³",
+"m": "8000"
+}
+]
+},
+{
+"key": "logy",
+"name": "Study of …",
+"desc": "Names of sciences and what they study",
+"quiz": true,
+"items": [
+{
+"id": "logy-1",
+"w": "Ornithology",
+"m": "Birds"
+},
+{
+"id": "logy-2",
+"w": "Entomology",
+"m": "Insects"
+},
+{
+"id": "logy-3",
+"w": "Ichthyology",
+"m": "Fish"
+},
+{
+"id": "logy-4",
+"w": "Herpetology",
+"m": "Reptiles and amphibians"
+},
+{
+"id": "logy-5",
+"w": "Ophiology",
+"m": "Snakes"
+},
+{
+"id": "logy-6",
+"w": "Mammalogy",
+"m": "Mammals"
+},
+{
+"id": "logy-7",
+"w": "Zoology",
+"m": "Animals"
+},
+{
+"id": "logy-8",
+"w": "Botany",
+"m": "Plants"
+},
+{
+"id": "logy-9",
+"w": "Mycology",
+"m": "Fungi"
+},
+{
+"id": "logy-10",
+"w": "Phycology",
+"m": "Algae"
+},
+{
+"id": "logy-11",
+"w": "Bacteriology",
+"m": "Bacteria"
+},
+{
+"id": "logy-12",
+"w": "Virology",
+"m": "Viruses"
+},
+{
+"id": "logy-13",
+"w": "Cytology",
+"m": "Cells"
+},
+{
+"id": "logy-14",
+"w": "Histology",
+"m": "Tissues"
+},
+{
+"id": "logy-15",
+"w": "Osteology",
+"m": "Bones"
+},
+{
+"id": "logy-16",
+"w": "Myology",
+"m": "Muscles"
+},
+{
+"id": "logy-17",
+"w": "Cardiology",
+"m": "Heart"
+},
+{
+"id": "logy-18",
+"w": "Neurology",
+"m": "Nerves"
+},
+{
+"id": "logy-19",
+"w": "Nephrology",
+"m": "Kidneys"
+},
+{
+"id": "logy-20",
+"w": "Hepatology",
+"m": "Liver"
+},
+{
+"id": "logy-21",
+"w": "Haematology",
+"m": "Blood"
+},
+{
+"id": "logy-22",
+"w": "Dermatology",
+"m": "Skin"
+},
+{
+"id": "logy-23",
+"w": "Ophthalmology",
+"m": "Eyes"
+},
+{
+"id": "logy-24",
+"w": "Odontology",
+"m": "Teeth"
+},
+{
+"id": "logy-25",
+"w": "Oncology",
+"m": "Cancer"
+},
+{
+"id": "logy-26",
+"w": "Pathology",
+"m": "Diseases"
+},
+{
+"id": "logy-27",
+"w": "Pharmacology",
+"m": "Medicines"
+},
+{
+"id": "logy-28",
+"w": "Geology",
+"m": "Rocks and the earth"
+},
+{
+"id": "logy-29",
+"w": "Seismology",
+"m": "Earthquakes"
+},
+{
+"id": "logy-30",
+"w": "Volcanology",
+"m": "Volcanoes"
+},
+{
+"id": "logy-31",
+"w": "Meteorology",
+"m": "Weather"
+},
+{
+"id": "logy-32",
+"w": "Petrology",
+"m": "Rocks"
+},
+{
+"id": "logy-33",
+"w": "Pedology",
+"m": "Soil"
+},
+{
+"id": "logy-34",
+"w": "Hydrology",
+"m": "Water"
+},
+{
+"id": "logy-35",
+"w": "Oceanography",
+"m": "Oceans"
+},
+{
+"id": "logy-36",
+"w": "Limnology",
+"m": "Lakes and fresh water"
+},
+{
+"id": "logy-37",
+"w": "Astronomy",
+"m": "Stars and planets"
+},
+{
+"id": "logy-38",
+"w": "Selenology",
+"m": "Moon"
+},
+{
+"id": "logy-39",
+"w": "Palaeontology",
+"m": "Fossils"
+},
+{
+"id": "logy-40",
+"w": "Archaeology",
+"m": "Human past through remains"
+},
+{
+"id": "logy-41",
+"w": "Anthropology",
+"m": "Humankind"
+},
+{
+"id": "logy-42",
+"w": "Psychology",
+"m": "Mind"
+},
+{
+"id": "logy-43",
+"w": "Sociology",
+"m": "Society"
+},
+{
+"id": "logy-44",
+"w": "Ecology",
+"m": "Living things and their surroundings"
+},
+{
+"id": "logy-45",
+"w": "Etymology",
+"m": "Origin of words"
+},
+{
+"id": "logy-46",
+"w": "Philology",
+"m": "Languages"
+},
+{
+"id": "logy-47",
+"w": "Phonology",
+"m": "Speech sounds"
+},
+{
+"id": "logy-48",
+"w": "Numismatics",
+"m": "Coins"
+},
+{
+"id": "logy-49",
+"w": "Philately",
+"m": "Collecting stamps"
+},
+{
+"id": "logy-50",
+"w": "Vexillology",
+"m": "Flags"
+},
+{
+"id": "logy-51",
+"w": "Toxicology",
+"m": "Poisons"
+},
+{
+"id": "logy-52",
+"w": "Conchology",
+"m": "Shells"
+},
+{
+"id": "logy-53",
+"w": "Dactylology",
+"m": "Sign language"
+},
+{
+"id": "logy-54",
+"w": "Graphology",
+"m": "Handwriting"
+},
+{
+"id": "logy-55",
+"w": "Oology",
+"m": "Eggs"
+},
+{
+"id": "logy-56",
+"w": "Pomology",
+"m": "Fruits"
+},
+{
+"id": "logy-57",
+"w": "Apiculture",
+"m": "Keeping bees"
+},
+{
+"id": "logy-58",
+"w": "Sericulture",
+"m": "Raising silkworms"
+},
+{
+"id": "logy-59",
+"w": "Pisciculture",
+"m": "Raising fish"
+},
+{
+"id": "logy-60",
+"w": "Horticulture",
+"m": "Growing garden plants"
+},
+{
+"id": "logy-61",
+"w": "Viticulture",
+"m": "Growing grapes"
+},
+{
+"id": "logy-62",
+"w": "Arboriculture",
+"m": "Growing trees"
+},
+{
+"id": "logy-63",
+"w": "Floriculture",
+"m": "Growing flowers"
+},
+{
+"id": "logy-64",
+"w": "Silviculture",
+"m": "Growing forests"
+}
+]
+},
+{
+"key": "inst",
+"name": "Instruments",
+"desc": "What each instrument measures or does",
+"quiz": true,
+"items": [
+{
+"id": "inst-1",
+"w": "Barometer",
+"m": "Air pressure"
+},
+{
+"id": "inst-2",
+"w": "Thermometer",
+"m": "Temperature"
+},
+{
+"id": "inst-3",
+"w": "Hygrometer",
+"m": "Humidity of the air"
+},
+{
+"id": "inst-4",
+"w": "Anemometer",
+"m": "Speed of the wind"
+},
+{
+"id": "inst-5",
+"w": "Seismograph",
+"m": "Earthquakes"
+},
+{
+"id": "inst-6",
+"w": "Rain gauge",
+"m": "Rainfall"
+},
+{
+"id": "inst-7",
+"w": "Speedometer",
+"m": "Speed of a vehicle"
+},
+{
+"id": "inst-8",
+"w": "Odometer",
+"m": "Distance travelled by a vehicle"
+},
+{
+"id": "inst-9",
+"w": "Tachometer",
+"m": "Speed of rotation"
+},
+{
+"id": "inst-10",
+"w": "Ammeter",
+"m": "Electric current"
+},
+{
+"id": "inst-11",
+"w": "Voltmeter",
+"m": "Potential difference"
+},
+{
+"id": "inst-12",
+"w": "Galvanometer",
+"m": "Small electric currents"
+},
+{
+"id": "inst-13",
+"w": "Ohmmeter",
+"m": "Electrical resistance"
+},
+{
+"id": "inst-14",
+"w": "Wattmeter",
+"m": "Electric power"
+},
+{
+"id": "inst-15",
+"w": "Lactometer",
+"m": "Purity of milk"
+},
+{
+"id": "inst-16",
+"w": "Hydrometer",
+"m": "Relative density of liquids"
+},
+{
+"id": "inst-17",
+"w": "Manometer",
+"m": "Pressure of gases"
+},
+{
+"id": "inst-18",
+"w": "Sphygmomanometer",
+"m": "Blood pressure"
+},
+{
+"id": "inst-19",
+"w": "Stethoscope",
+"m": "Sounds of the heart and lungs"
+},
+{
+"id": "inst-20",
+"w": "Altimeter",
+"m": "Height above sea level"
+},
+{
+"id": "inst-21",
+"w": "Fathometer",
+"m": "Depth of the sea"
+},
+{
+"id": "inst-22",
+"w": "Sonar",
+"m": "Objects under water"
+},
+{
+"id": "inst-23",
+"w": "Radar",
+"m": "Position of distant objects"
+},
+{
+"id": "inst-24",
+"w": "Compass",
+"m": "Directions"
+},
+{
+"id": "inst-25",
+"w": "Chronometer",
+"m": "Accurate time at sea"
+},
+{
+"id": "inst-26",
+"w": "Photometer",
+"m": "Intensity of light"
+},
+{
+"id": "inst-27",
+"w": "Lux meter",
+"m": "Brightness of light on a surface"
+},
+{
+"id": "inst-28",
+"w": "Pyrometer",
+"m": "Very high temperatures"
+},
+{
+"id": "inst-29",
+"w": "Calorimeter",
+"m": "Amount of heat"
+},
+{
+"id": "inst-30",
+"w": "Spectrometer",
+"m": "Spectrum of light"
+},
+{
+"id": "inst-31",
+"w": "Micrometer",
+"m": "Very small lengths"
+},
+{
+"id": "inst-32",
+"w": "Vernier calipers",
+"m": "Diameter and small lengths"
+},
+{
+"id": "inst-33",
+"w": "Dynamometer",
+"m": "Force and torque"
+},
+{
+"id": "inst-34",
+"w": "Audiometer",
+"m": "Power of hearing"
+},
+{
+"id": "inst-35",
+"w": "Electrocardiograph",
+"m": "Activity of the heart"
+},
+{
+"id": "inst-36",
+"w": "Electroencephalograph",
+"m": "Activity of the brain"
+},
+{
+"id": "inst-37",
+"w": "Microscope",
+"m": "Very small objects"
+},
+{
+"id": "inst-38",
+"w": "Telescope",
+"m": "Distant objects"
+},
+{
+"id": "inst-39",
+"w": "Periscope",
+"m": "Objects above the water, from a submarine"
+},
+{
+"id": "inst-40",
+"w": "Planimeter",
+"m": "Area of a plane figure"
+}
+]
+},
+{
+"key": "unit",
+"name": "Units",
+"desc": "The quantity that each unit measures",
+"quiz": true,
+"items": [
+{
+"id": "unit-1",
+"w": "Newton",
+"m": "Force"
+},
+{
+"id": "unit-2",
+"w": "Joule",
+"m": "Energy and work"
+},
+{
+"id": "unit-3",
+"w": "Watt",
+"m": "Power"
+},
+{
+"id": "unit-4",
+"w": "Pascal",
+"m": "Pressure"
+},
+{
+"id": "unit-5",
+"w": "Ampere",
+"m": "Electric current"
+},
+{
+"id": "unit-6",
+"w": "Volt",
+"m": "Potential difference"
+},
+{
+"id": "unit-7",
+"w": "Ohm",
+"m": "Electrical resistance"
+},
+{
+"id": "unit-8",
+"w": "Coulomb",
+"m": "Electric charge"
+},
+{
+"id": "unit-9",
+"w": "Farad",
+"m": "Capacitance"
+},
+{
+"id": "unit-10",
+"w": "Henry",
+"m": "Inductance"
+},
+{
+"id": "unit-11",
+"w": "Tesla",
+"m": "Magnetic field"
+},
+{
+"id": "unit-12",
+"w": "Weber",
+"m": "Magnetic flux"
+},
+{
+"id": "unit-13",
+"w": "Hertz",
+"m": "Frequency"
+},
+{
+"id": "unit-14",
+"w": "Decibel",
+"m": "Loudness of sound"
+},
+{
+"id": "unit-15",
+"w": "Kelvin",
+"m": "Temperature"
+},
+{
+"id": "unit-16",
+"w": "Candela",
+"m": "Luminous intensity"
+},
+{
+"id": "unit-17",
+"w": "Lumen",
+"m": "Luminous flux"
+},
+{
+"id": "unit-18",
+"w": "Lux",
+"m": "Illumination"
+},
+{
+"id": "unit-19",
+"w": "Mole",
+"m": "Amount of substance"
+},
+{
+"id": "unit-20",
+"w": "Radian",
+"m": "Angle"
+},
+{
+"id": "unit-21",
+"w": "Dioptre",
+"m": "Power of a lens"
+},
+{
+"id": "unit-22",
+"w": "Becquerel",
+"m": "Radioactivity"
+},
+{
+"id": "unit-23",
+"w": "Light year",
+"m": "Distance in space"
+},
+{
+"id": "unit-24",
+"w": "Nautical mile",
+"m": "Distance at sea"
+},
+{
+"id": "unit-25",
+"w": "Knot",
+"m": "Speed of ships"
+},
+{
+"id": "unit-26",
+"w": "Hectare",
+"m": "Area of land"
+},
+{
+"id": "unit-27",
+"w": "Litre",
+"m": "Volume of liquids"
+},
+{
+"id": "unit-28",
+"w": "Carat",
+"m": "Weight of gems"
+},
+{
+"id": "unit-29",
+"w": "Fathom",
+"m": "Depth of water"
+},
+{
+"id": "unit-30",
+"w": "Bar",
+"m": "Atmospheric pressure"
+},
+{
+"id": "unit-31",
+"w": "Calorie",
+"m": "Heat"
+},
+{
+"id": "unit-32",
+"w": "Horsepower",
+"m": "Power of engines"
+}
+]
+},
+{
+"key": "young",
+"name": "Animals and their young",
+"desc": "Cow and calf, dog and puppy",
+"quiz": true,
+"items": [
+{
+"id": "young-1",
+"w": "Cow",
+"m": "Calf"
+},
+{
+"id": "young-2",
+"w": "Horse",
+"m": "Foal"
+},
+{
+"id": "young-3",
+"w": "Dog",
+"m": "Puppy"
+},
+{
+"id": "young-4",
+"w": "Cat",
+"m": "Kitten"
+},
+{
+"id": "young-5",
+"w": "Sheep",
+"m": "Lamb"
+},
+{
+"id": "young-6",
+"w": "Goat",
+"m": "Kid"
+},
+{
+"id": "young-7",
+"w": "Pig",
+"m": "Piglet"
+},
+{
+"id": "young-8",
+"w": "Lion",
+"m": "Cub"
+},
+{
+"id": "young-9",
+"w": "Deer",
+"m": "Fawn"
+},
+{
+"id": "young-10",
+"w": "Hen",
+"m": "Chick"
+},
+{
+"id": "young-11",
+"w": "Duck",
+"m": "Duckling"
+},
+{
+"id": "young-12",
+"w": "Goose",
+"m": "Gosling"
+},
+{
+"id": "young-13",
+"w": "Swan",
+"m": "Cygnet"
+},
+{
+"id": "young-14",
+"w": "Eagle",
+"m": "Eaglet"
+},
+{
+"id": "young-15",
+"w": "Owl",
+"m": "Owlet"
+},
+{
+"id": "young-16",
+"w": "Kangaroo",
+"m": "Joey"
+},
+{
+"id": "young-17",
+"w": "Frog",
+"m": "Tadpole"
+},
+{
+"id": "young-18",
+"w": "Butterfly",
+"m": "Caterpillar"
+},
+{
+"id": "young-19",
+"w": "Fish",
+"m": "Fry"
+},
+{
+"id": "young-20",
+"w": "Hare",
+"m": "Leveret"
+},
+{
+"id": "young-21",
+"w": "Eel",
+"m": "Elver"
+},
+{
+"id": "young-22",
+"w": "Pigeon",
+"m": "Squab"
+},
+{
+"id": "young-23",
+"w": "Bee",
+"m": "Larva"
+},
+{
+"id": "young-24",
+"w": "Mosquito",
+"m": "Wriggler"
+},
+{
+"id": "young-25",
+"w": "Bear",
+"m": "Cub"
+},
+{
+"id": "young-26",
+"w": "Elephant",
+"m": "Calf"
+},
+{
+"id": "young-27",
+"w": "Whale",
+"m": "Calf"
+},
+{
+"id": "young-28",
+"w": "Donkey",
+"m": "Foal"
+}
+]
+},
+{
+"key": "sound",
+"name": "Animal sounds",
+"desc": "Lions roar, frogs croak",
+"quiz": true,
+"items": [
+{
+"id": "sound-1",
+"w": "Lion",
+"m": "Roar"
+},
+{
+"id": "sound-2",
+"w": "Elephant",
+"m": "Trumpet"
+},
+{
+"id": "sound-3",
+"w": "Horse",
+"m": "Neigh"
+},
+{
+"id": "sound-4",
+"w": "Donkey",
+"m": "Bray"
+},
+{
+"id": "sound-5",
+"w": "Cow",
+"m": "Moo"
+},
+{
+"id": "sound-6",
+"w": "Dog",
+"m": "Bark"
+},
+{
+"id": "sound-7",
+"w": "Cat",
+"m": "Mew"
+},
+{
+"id": "sound-8",
+"w": "Sheep",
+"m": "Bleat"
+},
+{
+"id": "sound-9",
+"w": "Pig",
+"m": "Grunt"
+},
+{
+"id": "sound-10",
+"w": "Wolf",
+"m": "Howl"
+},
+{
+"id": "sound-11",
+"w": "Frog",
+"m": "Croak"
+},
+{
+"id": "sound-12",
+"w": "Snake",
+"m": "Hiss"
+},
+{
+"id": "sound-13",
+"w": "Bee",
+"m": "Buzz"
+},
+{
+"id": "sound-14",
+"w": "Duck",
+"m": "Quack"
+},
+{
+"id": "sound-15",
+"w": "Hen",
+"m": "Cackle"
+},
+{
+"id": "sound-16",
+"w": "Cock",
+"m": "Crow"
+},
+{
+"id": "sound-17",
+"w": "Owl",
+"m": "Hoot"
+},
+{
+"id": "sound-18",
+"w": "Crow",
+"m": "Caw"
+},
+{
+"id": "sound-19",
+"w": "Pigeon",
+"m": "Coo"
+},
+{
+"id": "sound-20",
+"w": "Sparrow",
+"m": "Chirp"
+},
+{
+"id": "sound-21",
+"w": "Monkey",
+"m": "Chatter"
+},
+{
+"id": "sound-22",
+"w": "Mouse",
+"m": "Squeak"
+},
+{
+"id": "sound-23",
+"w": "Bull",
+"m": "Bellow"
+},
+{
+"id": "sound-24",
+"w": "Turkey",
+"m": "Gobble"
+},
+{
+"id": "sound-25",
+"w": "Peacock",
+"m": "Scream"
+},
+{
+"id": "sound-26",
+"w": "Camel",
+"m": "Grunt"
+},
+{
+"id": "sound-27",
+"w": "Hyena",
+"m": "Laugh"
+},
+{
+"id": "sound-28",
+"w": "Bear",
+"m": "Growl"
+},
+{
+"id": "sound-29",
+"w": "Parrot",
+"m": "Talk"
+},
+{
+"id": "sound-30",
+"w": "Cricket",
+"m": "Chirp"
+}
+]
+},
+{
+"key": "home",
+"name": "Animal homes",
+"desc": "Where each animal lives",
+"quiz": true,
+"items": [
+{
+"id": "home-1",
+"w": "Lion",
+"m": "Den"
+},
+{
+"id": "home-2",
+"w": "Horse",
+"m": "Stable"
+},
+{
+"id": "home-3",
+"w": "Dog",
+"m": "Kennel"
+},
+{
+"id": "home-4",
+"w": "Bird",
+"m": "Nest"
+},
+{
+"id": "home-5",
+"w": "Bee",
+"m": "Hive"
+},
+{
+"id": "home-6",
+"w": "Ant",
+"m": "Anthill"
+},
+{
+"id": "home-7",
+"w": "Spider",
+"m": "Web"
+},
+{
+"id": "home-8",
+"w": "Cow",
+"m": "Shed or byre"
+},
+{
+"id": "home-9",
+"w": "Pig",
+"m": "Sty"
+},
+{
+"id": "home-10",
+"w": "Sheep",
+"m": "Pen or fold"
+},
+{
+"id": "home-11",
+"w": "Hen",
+"m": "Coop"
+},
+{
+"id": "home-12",
+"w": "Rabbit",
+"m": "Burrow"
+},
+{
+"id": "home-13",
+"w": "Eagle",
+"m": "Eyrie"
+},
+{
+"id": "home-14",
+"w": "Fox",
+"m": "Earth or lair"
+},
+{
+"id": "home-15",
+"w": "Squirrel",
+"m": "Drey"
+},
+{
+"id": "home-16",
+"w": "Beaver",
+"m": "Lodge"
+},
+{
+"id": "home-17",
+"w": "Fish",
+"m": "Water or aquarium"
+},
+{
+"id": "home-18",
+"w": "Pigeon",
+"m": "Dovecote"
+},
+{
+"id": "home-19",
+"w": "Badger",
+"m": "Sett"
+},
+{
+"id": "home-20",
+"w": "Hare",
+"m": "Form"
+},
+{
+"id": "home-21",
+"w": "Otter",
+"m": "Holt"
+},
+{
+"id": "home-22",
+"w": "Mouse",
+"m": "Hole"
+}
+]
+},
+{
+"key": "group",
+"name": "Groups",
+"desc": "A pride of lions, a school of fish",
+"quiz": true,
+"items": [
+{
+"id": "group-1",
+"w": "Lions",
+"m": "Pride"
+},
+{
+"id": "group-2",
+"w": "Wolves",
+"m": "Pack"
+},
+{
+"id": "group-3",
+"w": "Cattle",
+"m": "Herd"
+},
+{
+"id": "group-4",
+"w": "Sheep",
+"m": "Flock"
+},
+{
+"id": "group-5",
+"w": "Fish",
+"m": "Shoal or school"
+},
+{
+"id": "group-6",
+"w": "Bees",
+"m": "Swarm"
+},
+{
+"id": "group-7",
+"w": "Ants",
+"m": "Colony"
+},
+{
+"id": "group-8",
+"w": "Geese",
+"m": "Gaggle"
+},
+{
+"id": "group-9",
+"w": "Crows",
+"m": "Murder"
+},
+{
+"id": "group-10",
+"w": "Peacocks",
+"m": "Muster"
+},
+{
+"id": "group-11",
+"w": "Owls",
+"m": "Parliament"
+},
+{
+"id": "group-12",
+"w": "Whales",
+"m": "Pod"
+},
+{
+"id": "group-13",
+"w": "Puppies",
+"m": "Litter"
+},
+{
+"id": "group-14",
+"w": "Elephants",
+"m": "Herd"
+},
+{
+"id": "group-15",
+"w": "Kangaroos",
+"m": "Mob"
+},
+{
+"id": "group-16",
+"w": "Horses",
+"m": "Stud or team"
+},
+{
+"id": "group-17",
+"w": "Chickens",
+"m": "Brood"
+},
+{
+"id": "group-18",
+"w": "Monkeys",
+"m": "Troop"
+},
+{
+"id": "group-19",
+"w": "Locusts",
+"m": "Plague"
+},
+{
+"id": "group-20",
+"w": "Sailors",
+"m": "Crew"
+},
+{
+"id": "group-21",
+"w": "Soldiers",
+"m": "Army or regiment"
+},
+{
+"id": "group-22",
+"w": "Players",
+"m": "Team"
+},
+{
+"id": "group-23",
+"w": "Singers",
+"m": "Choir"
+},
+{
+"id": "group-24",
+"w": "Musicians",
+"m": "Band or orchestra"
+},
+{
+"id": "group-25",
+"w": "Actors",
+"m": "Troupe or cast"
+},
+{
+"id": "group-26",
+"w": "Dacoits",
+"m": "Gang"
+},
+{
+"id": "group-27",
+"w": "Judges",
+"m": "Bench"
+},
+{
+"id": "group-28",
+"w": "Directors",
+"m": "Board"
+},
+{
+"id": "group-29",
+"w": "Ships",
+"m": "Fleet"
+},
+{
+"id": "group-30",
+"w": "Stars",
+"m": "Constellation or cluster"
+},
+{
+"id": "group-31",
+"w": "Flowers",
+"m": "Bouquet"
+},
+{
+"id": "group-32",
+"w": "Grapes",
+"m": "Bunch"
+},
+{
+"id": "group-33",
+"w": "Keys",
+"m": "Bunch"
+},
+{
+"id": "group-34",
+"w": "Stairs",
+"m": "Flight"
+},
+{
+"id": "group-35",
+"w": "Islands",
+"m": "Archipelago"
+},
+{
+"id": "group-36",
+"w": "Mountains",
+"m": "Range"
+},
+{
+"id": "group-37",
+"w": "Books",
+"m": "Library"
+},
+{
+"id": "group-38",
+"w": "Cards",
+"m": "Pack or deck"
+},
+{
+"id": "group-39",
+"w": "Arrows",
+"m": "Quiver"
+},
+{
+"id": "group-40",
+"w": "Sticks",
+"m": "Bundle"
+}
+]
+},
+{
+"key": "work",
+"name": "Workers and their work",
+"desc": "Tools, places and products",
+"quiz": true,
+"items": [
+{
+"id": "work-1",
+"w": "Carpenter",
+"m": "Saw",
+"x": "Makes furniture in a workshop"
+},
+{
+"id": "work-2",
+"w": "Blacksmith",
+"m": "Anvil",
+"x": "Works with iron in a forge"
+},
+{
+"id": "work-3",
+"w": "Goldsmith",
+"m": "Gold",
+"x": "Makes ornaments"
+},
+{
+"id": "work-4",
+"w": "Cobbler",
+"m": "Awl",
+"x": "Mends shoes"
+},
+{
+"id": "work-5",
+"w": "Tailor",
+"m": "Needle",
+"x": "Sews clothes in a shop"
+},
+{
+"id": "work-6",
+"w": "Mason",
+"m": "Trowel",
+"x": "Builds walls at a site"
+},
+{
+"id": "work-7",
+"w": "Sculptor",
+"m": "Chisel",
+"x": "Makes statues in a studio"
+},
+{
+"id": "work-8",
+"w": "Painter",
+"m": "Brush",
+"x": "Paints in a studio"
+},
+{
+"id": "work-9",
+"w": "Surgeon",
+"m": "Scalpel",
+"x": "Works in an operation theatre"
+},
+{
+"id": "work-10",
+"w": "Barber",
+"m": "Scissors",
+"x": "Cuts hair in a saloon"
+},
+{
+"id": "work-11",
+"w": "Farmer",
+"m": "Plough",
+"x": "Works in a field"
+},
+{
+"id": "work-12",
+"w": "Gardener",
+"m": "Rake",
+"x": "Works in a garden"
+},
+{
+"id": "work-13",
+"w": "Butcher",
+"m": "Cleaver",
+"x": "Cuts meat"
+},
+{
+"id": "work-14",
+"w": "Woodcutter",
+"m": "Axe",
+"x": "Cuts trees in a forest"
+},
+{
+"id": "work-15",
+"w": "Author",
+"m": "Pen",
+"x": "Writes books"
+},
+{
+"id": "work-16",
+"w": "Chef",
+"m": "Knife",
+"x": "Cooks in a kitchen"
+},
+{
+"id": "work-17",
+"w": "Fisherman",
+"m": "Net",
+"x": "Catches fish"
+},
+{
+"id": "work-18",
+"w": "Weaver",
+"m": "Loom",
+"x": "Makes cloth"
+},
+{
+"id": "work-19",
+"w": "Astronomer",
+"m": "Telescope",
+"x": "Works in an observatory"
+},
+{
+"id": "work-20",
+"w": "Chemist",
+"m": "Test tube",
+"x": "Works in a laboratory"
+},
+{
+"id": "work-21",
+"w": "Pilot",
+"m": "Cockpit",
+"x": "Flies an aeroplane"
+},
+{
+"id": "work-22",
+"w": "Sailor",
+"m": "Ship",
+"x": "Works at sea"
+},
+{
+"id": "work-23",
+"w": "Judge",
+"m": "Court",
+"x": "Gives judgement"
+},
+{
+"id": "work-24",
+"w": "Lawyer",
+"m": "Client",
+"x": "Argues cases in court"
+},
+{
+"id": "work-25",
+"w": "Doctor",
+"m": "Patient",
+"x": "Works in a hospital"
+},
+{
+"id": "work-26",
+"w": "Teacher",
+"m": "Student",
+"x": "Works in a school"
+},
+{
+"id": "work-27",
+"w": "Editor",
+"m": "Newspaper",
+"x": "Works in a press"
+},
+{
+"id": "work-28",
+"w": "Actor",
+"m": "Stage",
+"x": "Works in a theatre"
+},
+{
+"id": "work-29",
+"w": "Umpire",
+"m": "Match",
+"x": "Works on a field"
+},
+{
+"id": "work-30",
+"w": "Curator",
+"m": "Museum",
+"x": "Looks after a collection"
+},
+{
+"id": "work-31",
+"w": "Librarian",
+"m": "Library",
+"x": "Looks after books"
+},
+{
+"id": "work-32",
+"w": "Warden",
+"m": "Hostel",
+"x": "Looks after students"
+},
+{
+"id": "work-33",
+"w": "Jockey",
+"m": "Horse",
+"x": "Rides in races"
+},
+{
+"id": "work-34",
+"w": "Potter",
+"m": "Clay",
+"x": "Makes pots on a wheel"
+},
+{
+"id": "work-35",
+"w": "Baker",
+"m": "Oven",
+"x": "Makes bread in a bakery"
+},
+{
+"id": "work-36",
+"w": "Miner",
+"m": "Pickaxe",
+"x": "Works in a mine"
+},
+{
+"id": "work-37",
+"w": "Plumber",
+"m": "Wrench",
+"x": "Mends pipes"
+},
+{
+"id": "work-38",
+"w": "Electrician",
+"m": "Tester",
+"x": "Mends wires"
+},
+{
+"id": "work-39",
+"w": "Milliner",
+"m": "Hats",
+"x": "Makes and sells hats"
+},
+{
+"id": "work-40",
+"w": "Cartographer",
+"m": "Maps",
+"x": "Draws maps"
+}
+]
+},
+{
+"key": "cap",
+"name": "Countries and capitals",
+"desc": "Often asked in analogy and odd one out",
+"quiz": true,
+"items": [
+{
+"id": "cap-1",
+"w": "Afghanistan",
+"m": "Kabul"
+},
+{
+"id": "cap-2",
+"w": "Australia",
+"m": "Canberra"
+},
+{
+"id": "cap-3",
+"w": "Austria",
+"m": "Vienna"
+},
+{
+"id": "cap-4",
+"w": "Bangladesh",
+"m": "Dhaka"
+},
+{
+"id": "cap-5",
+"w": "Belgium",
+"m": "Brussels"
+},
+{
+"id": "cap-6",
+"w": "Bhutan",
+"m": "Thimphu"
+},
+{
+"id": "cap-7",
+"w": "Brazil",
+"m": "Brasilia"
+},
+{
+"id": "cap-8",
+"w": "Canada",
+"m": "Ottawa"
+},
+{
+"id": "cap-9",
+"w": "China",
+"m": "Beijing"
+},
+{
+"id": "cap-10",
+"w": "Cuba",
+"m": "Havana"
+},
+{
+"id": "cap-11",
+"w": "Denmark",
+"m": "Copenhagen"
+},
+{
+"id": "cap-12",
+"w": "Egypt",
+"m": "Cairo"
+},
+{
+"id": "cap-13",
+"w": "Ethiopia",
+"m": "Addis Ababa"
+},
+{
+"id": "cap-14",
+"w": "Finland",
+"m": "Helsinki"
+},
+{
+"id": "cap-15",
+"w": "France",
+"m": "Paris"
+},
+{
+"id": "cap-16",
+"w": "Germany",
+"m": "Berlin"
+},
+{
+"id": "cap-17",
+"w": "Greece",
+"m": "Athens"
+},
+{
+"id": "cap-18",
+"w": "Hungary",
+"m": "Budapest"
+},
+{
+"id": "cap-19",
+"w": "Indonesia",
+"m": "Jakarta"
+},
+{
+"id": "cap-20",
+"w": "Iran",
+"m": "Tehran"
+},
+{
+"id": "cap-21",
+"w": "Iraq",
+"m": "Baghdad"
+},
+{
+"id": "cap-22",
+"w": "Ireland",
+"m": "Dublin"
+},
+{
+"id": "cap-23",
+"w": "Italy",
+"m": "Rome"
+},
+{
+"id": "cap-24",
+"w": "Japan",
+"m": "Tokyo"
+},
+{
+"id": "cap-25",
+"w": "Kenya",
+"m": "Nairobi"
+},
+{
+"id": "cap-26",
+"w": "Malaysia",
+"m": "Kuala Lumpur"
+},
+{
+"id": "cap-27",
+"w": "Maldives",
+"m": "Malé"
+},
+{
+"id": "cap-28",
+"w": "Mexico",
+"m": "Mexico City"
+},
+{
+"id": "cap-29",
+"w": "Mongolia",
+"m": "Ulaanbaatar"
+},
+{
+"id": "cap-30",
+"w": "Morocco",
+"m": "Rabat"
+},
+{
+"id": "cap-31",
+"w": "Myanmar",
+"m": "Naypyidaw"
+},
+{
+"id": "cap-32",
+"w": "Nepal",
+"m": "Kathmandu"
+},
+{
+"id": "cap-33",
+"w": "Netherlands",
+"m": "Amsterdam"
+},
+{
+"id": "cap-34",
+"w": "New Zealand",
+"m": "Wellington"
+},
+{
+"id": "cap-35",
+"w": "Nigeria",
+"m": "Abuja"
+},
+{
+"id": "cap-36",
+"w": "Norway",
+"m": "Oslo"
+},
+{
+"id": "cap-37",
+"w": "Pakistan",
+"m": "Islamabad"
+},
+{
+"id": "cap-38",
+"w": "Philippines",
+"m": "Manila"
+},
+{
+"id": "cap-39",
+"w": "Poland",
+"m": "Warsaw"
+},
+{
+"id": "cap-40",
+"w": "Portugal",
+"m": "Lisbon"
+},
+{
+"id": "cap-41",
+"w": "Qatar",
+"m": "Doha"
+},
+{
+"id": "cap-42",
+"w": "Russia",
+"m": "Moscow"
+},
+{
+"id": "cap-43",
+"w": "Saudi Arabia",
+"m": "Riyadh"
+},
+{
+"id": "cap-44",
+"w": "South Korea",
+"m": "Seoul"
+},
+{
+"id": "cap-45",
+"w": "Spain",
+"m": "Madrid"
+},
+{
+"id": "cap-46",
+"w": "Sri Lanka",
+"m": "Sri Jayawardenepura Kotte"
+},
+{
+"id": "cap-47",
+"w": "Sweden",
+"m": "Stockholm"
+},
+{
+"id": "cap-48",
+"w": "Switzerland",
+"m": "Bern"
+},
+{
+"id": "cap-49",
+"w": "Thailand",
+"m": "Bangkok"
+},
+{
+"id": "cap-50",
+"w": "Turkey",
+"m": "Ankara"
+},
+{
+"id": "cap-51",
+"w": "Ukraine",
+"m": "Kyiv"
+},
+{
+"id": "cap-52",
+"w": "United Arab Emirates",
+"m": "Abu Dhabi"
+},
+{
+"id": "cap-53",
+"w": "United Kingdom",
+"m": "London"
+},
+{
+"id": "cap-54",
+"w": "United States",
+"m": "Washington, D.C."
+},
+{
+"id": "cap-55",
+"w": "Vietnam",
+"m": "Hanoi"
+},
+{
+"id": "cap-56",
+"w": "Zimbabwe",
+"m": "Harare"
+}
+]
+},
+{
+"key": "cur",
+"name": "Countries and currencies",
+"desc": "Yen, won, riyal and more",
+"quiz": true,
+"items": [
+{
+"id": "cur-1",
+"w": "Japan",
+"m": "Yen"
+},
+{
+"id": "cur-2",
+"w": "China",
+"m": "Yuan"
+},
+{
+"id": "cur-3",
+"w": "South Korea",
+"m": "Won"
+},
+{
+"id": "cur-4",
+"w": "Thailand",
+"m": "Baht"
+},
+{
+"id": "cur-5",
+"w": "Vietnam",
+"m": "Dong"
+},
+{
+"id": "cur-6",
+"w": "Malaysia",
+"m": "Ringgit"
+},
+{
+"id": "cur-7",
+"w": "Indonesia",
+"m": "Rupiah"
+},
+{
+"id": "cur-8",
+"w": "Bangladesh",
+"m": "Taka"
+},
+{
+"id": "cur-9",
+"w": "Bhutan",
+"m": "Ngultrum"
+},
+{
+"id": "cur-10",
+"w": "Myanmar",
+"m": "Kyat"
+},
+{
+"id": "cur-11",
+"w": "Maldives",
+"m": "Rufiyaa"
+},
+{
+"id": "cur-12",
+"w": "Nepal",
+"m": "Nepalese rupee"
+},
+{
+"id": "cur-13",
+"w": "Afghanistan",
+"m": "Afghani"
+},
+{
+"id": "cur-14",
+"w": "Iran",
+"m": "Iranian rial"
+},
+{
+"id": "cur-15",
+"w": "Iraq",
+"m": "Iraqi dinar"
+},
+{
+"id": "cur-16",
+"w": "Kuwait",
+"m": "Kuwaiti dinar"
+},
+{
+"id": "cur-17",
+"w": "Saudi Arabia",
+"m": "Saudi riyal"
+},
+{
+"id": "cur-18",
+"w": "Qatar",
+"m": "Qatari riyal"
+},
+{
+"id": "cur-19",
+"w": "United Arab Emirates",
+"m": "Dirham"
+},
+{
+"id": "cur-20",
+"w": "Israel",
+"m": "Shekel"
+},
+{
+"id": "cur-21",
+"w": "Turkey",
+"m": "Lira"
+},
+{
+"id": "cur-22",
+"w": "Russia",
+"m": "Rouble"
+},
+{
+"id": "cur-23",
+"w": "Poland",
+"m": "Zloty"
+},
+{
+"id": "cur-24",
+"w": "Hungary",
+"m": "Forint"
+},
+{
+"id": "cur-25",
+"w": "Czech Republic",
+"m": "Koruna"
+},
+{
+"id": "cur-26",
+"w": "Sweden",
+"m": "Krona"
+},
+{
+"id": "cur-27",
+"w": "Norway",
+"m": "Norwegian krone"
+},
+{
+"id": "cur-28",
+"w": "Denmark",
+"m": "Danish krone"
+},
+{
+"id": "cur-29",
+"w": "Switzerland",
+"m": "Swiss franc"
+},
+{
+"id": "cur-30",
+"w": "United Kingdom",
+"m": "Pound sterling"
+},
+{
+"id": "cur-31",
+"w": "Germany",
+"m": "Euro",
+"x": "Also France, Italy, Spain, Austria and others"
+},
+{
+"id": "cur-32",
+"w": "Brazil",
+"m": "Real"
+},
+{
+"id": "cur-33",
+"w": "Mexico",
+"m": "Mexican peso"
+},
+{
+"id": "cur-34",
+"w": "Argentina",
+"m": "Argentine peso"
+},
+{
+"id": "cur-35",
+"w": "South Africa",
+"m": "Rand"
+},
+{
+"id": "cur-36",
+"w": "Nigeria",
+"m": "Naira"
+},
+{
+"id": "cur-37",
+"w": "Kenya",
+"m": "Kenyan shilling"
+},
+{
+"id": "cur-38",
+"w": "Ghana",
+"m": "Cedi"
+},
+{
+"id": "cur-39",
+"w": "Ethiopia",
+"m": "Birr"
+},
+{
+"id": "cur-40",
+"w": "Zambia",
+"m": "Kwacha"
+},
+{
+"id": "cur-41",
+"w": "Mongolia",
+"m": "Tugrik"
+},
+{
+"id": "cur-42",
+"w": "Kazakhstan",
+"m": "Tenge"
+},
+{
+"id": "cur-43",
+"w": "Ukraine",
+"m": "Hryvnia"
+},
+{
+"id": "cur-44",
+"w": "Peru",
+"m": "Sol"
+}
+]
+},
+{
+"key": "state",
+"name": "Indian states and capitals",
+"desc": "With the union territories that have a legislature",
+"quiz": true,
+"items": [
+{
+"id": "state-1",
+"w": "Andhra Pradesh",
+"m": "Amaravati"
+},
+{
+"id": "state-2",
+"w": "Arunachal Pradesh",
+"m": "Itanagar"
+},
+{
+"id": "state-3",
+"w": "Assam",
+"m": "Dispur"
+},
+{
+"id": "state-4",
+"w": "Bihar",
+"m": "Patna"
+},
+{
+"id": "state-5",
+"w": "Chhattisgarh",
+"m": "Raipur"
+},
+{
+"id": "state-6",
+"w": "Goa",
+"m": "Panaji"
+},
+{
+"id": "state-7",
+"w": "Gujarat",
+"m": "Gandhinagar"
+},
+{
+"id": "state-8",
+"w": "Haryana",
+"m": "Chandigarh",
+"x": "Shared with Punjab"
+},
+{
+"id": "state-9",
+"w": "Himachal Pradesh",
+"m": "Shimla"
+},
+{
+"id": "state-10",
+"w": "Jharkhand",
+"m": "Ranchi"
+},
+{
+"id": "state-11",
+"w": "Karnataka",
+"m": "Bengaluru"
+},
+{
+"id": "state-12",
+"w": "Kerala",
+"m": "Thiruvananthapuram"
+},
+{
+"id": "state-13",
+"w": "Madhya Pradesh",
+"m": "Bhopal"
+},
+{
+"id": "state-14",
+"w": "Maharashtra",
+"m": "Mumbai"
+},
+{
+"id": "state-15",
+"w": "Manipur",
+"m": "Imphal"
+},
+{
+"id": "state-16",
+"w": "Meghalaya",
+"m": "Shillong"
+},
+{
+"id": "state-17",
+"w": "Mizoram",
+"m": "Aizawl"
+},
+{
+"id": "state-18",
+"w": "Nagaland",
+"m": "Kohima"
+},
+{
+"id": "state-19",
+"w": "Odisha",
+"m": "Bhubaneswar"
+},
+{
+"id": "state-20",
+"w": "Punjab",
+"m": "Chandigarh",
+"x": "Shared with Haryana"
+},
+{
+"id": "state-21",
+"w": "Rajasthan",
+"m": "Jaipur"
+},
+{
+"id": "state-22",
+"w": "Sikkim",
+"m": "Gangtok"
+},
+{
+"id": "state-23",
+"w": "Tamil Nadu",
+"m": "Chennai"
+},
+{
+"id": "state-24",
+"w": "Telangana",
+"m": "Hyderabad"
+},
+{
+"id": "state-25",
+"w": "Tripura",
+"m": "Agartala"
+},
+{
+"id": "state-26",
+"w": "Uttar Pradesh",
+"m": "Lucknow"
+},
+{
+"id": "state-27",
+"w": "Uttarakhand",
+"m": "Dehradun"
+},
+{
+"id": "state-28",
+"w": "West Bengal",
+"m": "Kolkata"
+},
+{
+"id": "state-29",
+"w": "Puducherry",
+"m": "Puducherry city"
+}
+]
+},
+{
+"key": "dance",
+"name": "Dances and states",
+"desc": "Classical and folk dances",
+"quiz": true,
+"items": [
+{
+"id": "dance-1",
+"w": "Bharatanatyam",
+"m": "Tamil Nadu"
+},
+{
+"id": "dance-2",
+"w": "Kathakali",
+"m": "Kerala"
+},
+{
+"id": "dance-3",
+"w": "Mohiniyattam",
+"m": "Kerala",
+"x": "A dance of women"
+},
+{
+"id": "dance-4",
+"w": "Kuchipudi",
+"m": "Andhra Pradesh"
+},
+{
+"id": "dance-5",
+"w": "Odissi",
+"m": "Odisha"
+},
+{
+"id": "dance-6",
+"w": "Sattriya",
+"m": "Assam"
+},
+{
+"id": "dance-7",
+"w": "Manipuri",
+"m": "Manipur"
+},
+{
+"id": "dance-8",
+"w": "Kathak",
+"m": "Uttar Pradesh and north India"
+},
+{
+"id": "dance-9",
+"w": "Bihu",
+"m": "Assam",
+"x": "Folk dance"
+},
+{
+"id": "dance-10",
+"w": "Bhangra",
+"m": "Punjab"
+},
+{
+"id": "dance-11",
+"w": "Gidda",
+"m": "Punjab",
+"x": "Dance of women"
+},
+{
+"id": "dance-12",
+"w": "Garba",
+"m": "Gujarat"
+},
+{
+"id": "dance-13",
+"w": "Dandiya",
+"m": "Gujarat",
+"x": "With sticks"
+},
+{
+"id": "dance-14",
+"w": "Ghoomar",
+"m": "Rajasthan"
+},
+{
+"id": "dance-15",
+"w": "Kalbelia",
+"m": "Rajasthan",
+"x": "Snake dance"
+},
+{
+"id": "dance-16",
+"w": "Lavani",
+"m": "Maharashtra"
+},
+{
+"id": "dance-17",
+"w": "Tamasha",
+"m": "Maharashtra",
+"x": "Folk theatre"
+},
+{
+"id": "dance-18",
+"w": "Yakshagana",
+"m": "Karnataka"
+},
+{
+"id": "dance-19",
+"w": "Chhau",
+"m": "Jharkhand, Odisha and West Bengal"
+},
+{
+"id": "dance-20",
+"w": "Cheraw",
+"m": "Mizoram",
+"x": "Bamboo dance"
+},
+{
+"id": "dance-21",
+"w": "Nautanki",
+"m": "Uttar Pradesh",
+"x": "Folk theatre"
+},
+{
+"id": "dance-22",
+"w": "Rouf",
+"m": "Jammu and Kashmir"
+},
+{
+"id": "dance-23",
+"w": "Theyyam",
+"m": "Kerala",
+"x": "Ritual dance"
+},
+{
+"id": "dance-24",
+"w": "Hojagiri",
+"m": "Tripura"
+},
+{
+"id": "dance-25",
+"w": "Karma",
+"m": "Jharkhand and Chhattisgarh"
+},
+{
+"id": "dance-26",
+"w": "Pandavani",
+"m": "Chhattisgarh",
+"x": "Sung story"
+},
+{
+"id": "dance-27",
+"w": "Jhumar",
+"m": "Haryana"
+},
+{
+"id": "dance-28",
+"w": "Nati",
+"m": "Himachal Pradesh"
+}
+]
+},
+{
+"key": "rel",
+"name": "Family relations",
+"desc": "The words used in blood relation questions",
+"quiz": false,
+"items": [
+{
+"id": "rel-1",
+"w": "Father's father",
+"m": "Paternal grandfather"
+},
+{
+"id": "rel-2",
+"w": "Mother's father",
+"m": "Maternal grandfather"
+},
+{
+"id": "rel-3",
+"w": "Father's brother",
+"m": "Paternal uncle"
+},
+{
+"id": "rel-4",
+"w": "Mother's brother",
+"m": "Maternal uncle"
+},
+{
+"id": "rel-5",
+"w": "Father's sister",
+"m": "Paternal aunt"
+},
+{
+"id": "rel-6",
+"w": "Mother's sister",
+"m": "Maternal aunt"
+},
+{
+"id": "rel-7",
+"w": "Brother's or sister's son",
+"m": "Nephew"
+},
+{
+"id": "rel-8",
+"w": "Brother's or sister's daughter",
+"m": "Niece"
+},
+{
+"id": "rel-9",
+"w": "Uncle's or aunt's child",
+"m": "Cousin"
+},
+{
+"id": "rel-10",
+"w": "Husband's or wife's father",
+"m": "Father-in-law"
+},
+{
+"id": "rel-11",
+"w": "Husband's or wife's mother",
+"m": "Mother-in-law"
+},
+{
+"id": "rel-12",
+"w": "Husband's or wife's brother",
+"m": "Brother-in-law"
+},
+{
+"id": "rel-13",
+"w": "Sister's husband",
+"m": "Brother-in-law"
+},
+{
+"id": "rel-14",
+"w": "Brother's wife",
+"m": "Sister-in-law"
+},
+{
+"id": "rel-15",
+"w": "Son's wife",
+"m": "Daughter-in-law"
+},
+{
+"id": "rel-16",
+"w": "Daughter's husband",
+"m": "Son-in-law"
+},
+{
+"id": "rel-17",
+"w": "Son's son",
+"m": "Grandson"
+},
+{
+"id": "rel-18",
+"w": "Father's only son",
+"m": "Myself, if I am a man",
+"x": "For a woman it is her brother"
+},
+{
+"id": "rel-19",
+"w": "Mother's only daughter",
+"m": "Myself, if I am a woman",
+"x": "For a man it is his sister"
+},
+{
+"id": "rel-20",
+"w": "Father's wife",
+"m": "Mother"
+},
+{
+"id": "rel-21",
+"w": "Grandfather's only son",
+"m": "Father",
+"x": "When he is the paternal grandfather"
+},
+{
+"id": "rel-22",
+"w": "Father's father's only child",
+"m": "Father, so I am his son or daughter"
+}
+]
+},
+{
+"key": "cal",
+"name": "Calendar codes",
+"desc": "Odd days of months, years and centuries",
+"quiz": false,
+"items": [
+{
+"id": "cal-1",
+"w": "Odd days in an ordinary year",
+"m": "1",
+"x": "365 = 52 weeks and 1 day"
+},
+{
+"id": "cal-2",
+"w": "Odd days in a leap year",
+"m": "2",
+"x": "366 = 52 weeks and 2 days"
+},
+{
+"id": "cal-3",
+"w": "Odd days in a month of 31 days",
+"m": "3"
+},
+{
+"id": "cal-4",
+"w": "Odd days in a month of 30 days",
+"m": "2"
+},
+{
+"id": "cal-5",
+"w": "Odd days in February",
+"m": "0, or 1 in a leap year"
+},
+{
+"id": "cal-6",
+"w": "Odd days in 100 years",
+"m": "5",
+"x": "76 ordinary years and 24 leap years: 76 + 48 = 124, which leaves 5"
+},
+{
+"id": "cal-7",
+"w": "Odd days in 200 years",
+"m": "3"
+},
+{
+"id": "cal-8",
+"w": "Odd days in 300 years",
+"m": "1"
+},
+{
+"id": "cal-9",
+"w": "Odd days in 400 years",
+"m": "0",
+"x": "So 1600, 2000 and 2400 end with no odd day"
+},
+{
+"id": "cal-10",
+"w": "0 odd days",
+"m": "Sunday",
+"x": "Counting from 1 January of the year 1"
+},
+{
+"id": "cal-11",
+"w": "1 odd day",
+"m": "Monday"
+},
+{
+"id": "cal-12",
+"w": "2 odd days",
+"m": "Tuesday"
+},
+{
+"id": "cal-13",
+"w": "3 odd days",
+"m": "Wednesday"
+},
+{
+"id": "cal-14",
+"w": "4 odd days",
+"m": "Thursday"
+},
+{
+"id": "cal-15",
+"w": "5 odd days",
+"m": "Friday"
+},
+{
+"id": "cal-16",
+"w": "6 odd days",
+"m": "Saturday"
+},
+{
+"id": "cal-17",
+"w": "Leap year",
+"m": "Divisible by 4; a century year must be divisible by 400",
+"x": "2000 was a leap year, 1900 was not"
+},
+{
+"id": "cal-18",
+"w": "Months that start on the same day in an ordinary year",
+"m": "January and October; February, March and November; April and July; September and December"
+},
+{
+"id": "cal-19",
+"w": "Months that start on the same day in a leap year",
+"m": "January, April and July; February and August; March and November; September and December"
+}
+]
+},
+{
+"key": "form",
+"name": "Formulas for figures and cubes",
+"desc": "Counting and painted cubes",
+"quiz": false,
+"items": [
+{
+"id": "form-1",
+"w": "Squares in an n × n grid",
+"m": "n(n + 1)(2n + 1) ÷ 6",
+"x": "3 × 3 grid: 14. 4 × 4 grid: 30. 5 × 5 grid: 55"
+},
+{
+"id": "form-2",
+"w": "Rectangles in a grid of m rows and n columns",
+"m": "m(m + 1) ÷ 2 × n(n + 1) ÷ 2",
+"x": "Squares are counted too. 2 × 3 grid: 3 × 6 = 18"
+},
+{
+"id": "form-3",
+"w": "Triangles when lines go from the top to a base of n parts",
+"m": "n(n + 1) ÷ 2",
+"x": "4 parts: 10 triangles"
+},
+{
+"id": "form-4",
+"w": "Triangles when that figure also has h cross lines",
+"m": "h × n(n + 1) ÷ 2",
+"x": "Count the base as one of the h lines"
+},
+{
+"id": "form-5",
+"w": "Triangles in a square with both diagonals",
+"m": "8",
+"x": "4 small and 4 of two parts"
+},
+{
+"id": "form-6",
+"w": "Small cubes with 3 painted faces",
+"m": "8",
+"x": "The corners, when a painted cube is cut into n × n × n"
+},
+{
+"id": "form-7",
+"w": "Small cubes with 2 painted faces",
+"m": "12(n - 2)",
+"x": "On the 12 edges"
+},
+{
+"id": "form-8",
+"w": "Small cubes with 1 painted face",
+"m": "6(n - 2)²",
+"x": "On the 6 faces"
+},
+{
+"id": "form-9",
+"w": "Small cubes with no paint",
+"m": "(n - 2)³",
+"x": "Inside"
+},
+{
+"id": "form-10",
+"w": "Total small cubes",
+"m": "n³"
+},
+{
+"id": "form-11",
+"w": "Opposite faces of a standard dice",
+"m": "They add up to 7",
+"x": "1 and 6, 2 and 5, 3 and 4. Use it only when the question says standard dice"
+},
+{
+"id": "form-12",
+"w": "Handshakes among n people",
+"m": "n(n - 1) ÷ 2",
+"x": "10 people: 45"
+},
+{
+"id": "form-13",
+"w": "Diagonals of an n-sided figure",
+"m": "n(n - 3) ÷ 2",
+"x": "Hexagon: 9"
+},
+{
+"id": "form-14",
+"w": "Angle between the hands of a clock",
+"m": "30 × hours - 5½ × minutes",
+"x": "Take the difference without sign. If it is more than 180°, subtract it from 360°"
+},
+{
+"id": "form-15",
+"w": "Time in a mirror",
+"m": "11:60 - the time shown",
+"x": "4:25 looks like 7:35"
+},
+{
+"id": "form-16",
+"w": "Time in water",
+"m": "18:30 - the time shown",
+"x": "For a clock with hands; if minutes are more than 30, use 17:90"
+}
+]
+}
+]

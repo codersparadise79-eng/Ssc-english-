@@ -3,10 +3,10 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, MOCK, useC, useStyles } from '../theme';
 import { SessionItem } from '../lib/session';
 import { TOPIC_BY_KEY, TopicKey } from '../data/topics';
-import { Rule, fullName, ruleOf } from '../data/rules';
+import { Pattern, patternOf } from '../data/patterns';
 import { removeBookmarks, useData } from '../lib/store';
 import { LabelRow, QuestionTools } from '../components/tools';
-import { Button, Card, Chip, Explanation, Header, Muted, OptionButton, PassageCard, QuestionBlock, Section, Stat } from '../components/ui';
+import { Button, Card, Chip, Explanation, Header, Muted, Options, QuestionBlock, Section, Stat } from '../components/ui';
 
 export function scoreTest(items: SessionItem[], answers: (number | null)[], minus: number, plus: number = MOCK.plus) {
   let correct = 0;
@@ -27,7 +27,7 @@ export function scoreTest(items: SessionItem[], answers: (number | null)[], minu
 
 type Filter = 'wrong' | 'skipped' | 'slow' | 'all';
 const time = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
-const num = (n: number) => (n % 1 === 0 ? String(n) : n.toFixed(1));
+const num = (n: number) => String(Math.round(n * 100) / 100);
 
 export default function ResultScreen({
   title,
@@ -41,7 +41,7 @@ export default function ResultScreen({
   onRetry,
   retryLabel,
   fromBookmarks,
-  onRule,
+  onPattern,
 }: {
   title: string;
   items: SessionItem[];
@@ -55,7 +55,7 @@ export default function ResultScreen({
   retryLabel: string;
   /** A test made from bookmarks: offers to remove the ones answered correctly. */
   fromBookmarks?: boolean;
-  onRule: (r: Rule) => void;
+  onPattern: (p: Pattern) => void;
 }) {
   const c = useC();
   const st = useStyles(make);
@@ -77,12 +77,12 @@ export default function ResultScreen({
   }, [items, answers, times]);
 
   const missed = useMemo(() => {
-    const m = new Map<Rule, number>();
+    const m = new Map<Pattern, number>();
     items.forEach((it, i) => {
-      const rule = answers[i] !== null && answers[i] !== it.correct ? ruleOf(it.question.id) : undefined;
-      if (rule) m.set(rule, (m.get(rule) ?? 0) + 1);
+      const p = answers[i] !== null && answers[i] !== it.correct ? patternOf(it.question.id) : undefined;
+      if (p) m.set(p, (m.get(p) ?? 0) + 1);
     });
-    return [...m.entries()].map(([rule, n]) => ({ rule, n })).sort((a, b) => b.n - a.n);
+    return [...m.entries()].map(([pattern, n]) => ({ pattern, n })).sort((a, b) => b.n - a.n);
   }, [items, answers]);
 
   const all = items.map((it, i) => ({ it, i, a: answers[i], s: times[i] ?? 0 }));
@@ -143,11 +143,11 @@ export default function ResultScreen({
 
         {missed.length ? (
           <>
-            <Section title="Rules you missed" />
+            <Section title="Patterns you missed" />
             <Card style={{ paddingVertical: 8 }}>
-              {missed.map(({ rule, n }) => (
-                <Pressable key={rule.key} onPress={() => onRule(rule)} style={({ pressed }) => [st.topicRow, { minHeight: 44 }, pressed && { opacity: 0.6 }]} accessibilityRole="button">
-                  <Text style={[st.topicName, { color: c.primary, fontWeight: '700' }]}>{fullName(rule)}</Text>
+              {missed.map(({ pattern, n }) => (
+                <Pressable key={pattern.key} onPress={() => onPattern(pattern)} style={({ pressed }) => [st.topicRow, { minHeight: 44 }, pressed && { opacity: 0.6 }]} accessibilityRole="button">
+                  <Text style={[st.topicName, { color: c.primary, fontWeight: '700' }]}>{pattern.name}</Text>
                   <Muted>{n === 1 ? '1 wrong' : `${n} wrong`}</Muted>
                 </Pressable>
               ))}
@@ -168,11 +168,8 @@ export default function ResultScreen({
             <Muted style={{ marginBottom: 8 }}>
               Question {i + 1} · {time(s)}
             </Muted>
-            {it.question.g ? <PassageCard id={it.question.g} startOpen={false} /> : null}
             <QuestionBlock item={it} showTopic />
-            {it.options.map((o, oi) => (
-              <OptionButton key={oi} label={o} index={oi} state={oi === it.correct ? 'correct' : oi === a ? 'wrong' : 'dim'} />
-            ))}
+            <Options item={it} state={(oi) => (oi === it.correct ? 'correct' : oi === a ? 'wrong' : 'dim')} />
             <Explanation item={it} result={a === null ? 'skipped' : a === it.correct ? 'correct' : 'wrong'} />
             <LabelRow id={it.question.id} />
             <QuestionTools item={it} />

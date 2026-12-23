@@ -1,5 +1,5 @@
 import { ALL_QUESTIONS, PAPERS } from '../data/topics';
-import { RULES, Rule, questionsOfRule } from '../data/rules';
+import { PATTERNS, Pattern, questionsOfPattern } from '../data/patterns';
 import { AppData, DayRecord, QStat, dayNumber } from './store';
 
 const parse = (iso: string) => {
@@ -37,12 +37,12 @@ export function longestStreak(days: Record<string, DayRecord>): number {
   return best;
 }
 
-export type RuleStat = { rule: Rule; count: number; done: number; right: number; total: number; mistakes: number };
+export type PatternStat = { pattern: Pattern; count: number; done: number; right: number; total: number; mistakes: number };
 
-export function ruleStats(stats: Record<string, QStat>): RuleStat[] {
-  return RULES.map((rule) => {
-    const r: RuleStat = { rule, count: 0, done: 0, right: 0, total: 0, mistakes: 0 };
-    for (const q of questionsOfRule(rule.key)) {
+export function patternStats(stats: Record<string, QStat>): PatternStat[] {
+  return PATTERNS.map((pattern) => {
+    const r: PatternStat = { pattern, count: 0, done: 0, right: 0, total: 0, mistakes: 0 };
+    for (const q of questionsOfPattern(pattern.key)) {
       r.count++;
       const s = stats[q.id];
       if (!s) continue;
@@ -55,9 +55,9 @@ export function ruleStats(stats: Record<string, QStat>): RuleStat[] {
   });
 }
 
-/** Rules below 75% with at least five answers, weakest first. */
-export const weakRules = (stats: Record<string, QStat>) =>
-  ruleStats(stats)
+/** Patterns below 75% with at least five answers, weakest first. */
+export const weakPatterns = (stats: Record<string, QStat>) =>
+  patternStats(stats)
     .filter((r) => r.total >= 5 && r.right / r.total < 0.75)
     .sort((a, b) => a.right / a.total - b.right / b.total);
 
@@ -75,10 +75,10 @@ export function milestones(data: AppData): Milestone[] {
     return { name: name(goal), now: Math.min(now, goal), goal };
   };
   return [
-    next(done, [100, 500, 1000, 2500, ALL_QUESTIONS.length], (g) => `Answer ${g.toLocaleString('en-IN')} different questions`),
+    next(done, [100, 500, 1000, 2500, 5000, ALL_QUESTIONS.length], (g) => `Answer ${g.toLocaleString('en-IN')} different questions`),
     next(run, [3, 7, 15, 30, 60, 100], (g) => `Practise ${g} days in a row`),
-    next(papers, [1, 5, 15, 30, PAPERS.length], (g) => (g === 1 ? 'Finish your first CGL 2026 paper' : `Finish ${g} CGL 2026 papers`)),
+    next(papers, [1, 5, 15, 30, 60, PAPERS.length], (g) => (g === 1 ? 'Finish your first real paper' : `Finish ${g} real papers`)),
     next(best, [30, 35, 40, 45, 50], (g) => `Score ${g} out of 50 in a full test`),
-    next(known, [100, 300, 1000, 2000], (g) => `Learn ${g.toLocaleString('en-IN')} words`),
+    next(known, [50, 100, 300, 600], (g) => `Learn ${g} facts`),
   ];
 }

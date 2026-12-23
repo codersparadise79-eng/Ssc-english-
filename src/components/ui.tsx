@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
-import * as Speech from 'expo-speech';
+import React, { useState } from 'react';
+import { Image, Modal, Pressable, ScrollView, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle, useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, useC, useStyles } from '../theme';
-import { PASSAGES, TOPIC_BY_KEY } from '../data/topics';
-import { fullName, ruleOf } from '../data/rules';
+import { TOPIC_BY_KEY } from '../data/topics';
+import { FIGS } from '../data/figs';
+import { patternOf } from '../data/patterns';
 import { SessionItem } from '../lib/session';
 import { useData } from '../lib/store';
 
@@ -148,63 +148,88 @@ export function Stat({ n, label, color }: { n: number | string; label: string; c
   );
 }
 
-export function speak(text: string) {
-  Speech.stop();
-  Speech.speak(text, { language: 'en-IN', rate: 0.9 });
-}
-
-export function SpeakButton({ text }: { text: string }) {
-  const c = useC();
-  return (
-    <Pressable onPress={() => speak(text)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Say ${text}`} style={{ paddingHorizontal: 6 }}>
-      <Ionicons name="volume-medium-outline" size={23} color={c.primary} />
-    </Pressable>
-  );
-}
-
 export const useFont = () => useData().settings.font;
 
-/** Renders text, showing any [bracketed] part highlighted and underlined. */
-export function RichText({ text, size = 18, weight = '500' }: { text: string; size?: number; weight?: '400' | '500' }) {
-  const c = useC();
-  const f = useFont();
-  const parts = text.split(/(\[[^\]]+\])/g).filter(Boolean);
+/** A picture of a question or an option, on white paper so that it can be read in dark mode too. */
+export function Fig({ name, width, height, label, dim }: { name: string; width: number; height: number; label?: string; dim?: boolean }) {
+  const fig = FIGS[name];
+  if (!fig) return null;
+  const [src, w, h] = fig;
+  // Small pictures are enlarged up to 1.6 times; larger than that they look blurred
+  const k = Math.min(width / w, height / h, 1.6);
+  return <Image source={src()} style={{ width: w * k, height: h * k, opacity: dim ? 0.45 : 1 }} resizeMode="contain" accessibilityLabel={label} />;
+}
+
+/** The figure of a question. A tap shows it on the whole screen. */
+export function QuestionFigure({ name }: { name: string }) {
+  const s = useStyles(make);
+  const { width, height } = useWindowDimensions();
+  const [open, setOpen] = useState(false);
   return (
-    <Text style={{ fontSize: size * f, lineHeight: size * f * 1.5, color: c.text, fontWeight: weight }} selectable>
-      {parts.map((p, i) =>
-        p.startsWith('[') && p.endsWith(']') ? (
-          <Text key={i} style={{ fontWeight: '700', color: c.primary, textDecorationLine: 'underline' }}>
-            {p.slice(1, -1)}
-          </Text>
-        ) : (
-          <Text key={i}>{p}</Text>
-        ),
-      )}
-    </Text>
+    <>
+      <Pressable onPress={() => setOpen(true)} style={s.paper} accessibilityRole="imagebutton" accessibilityLabel="Figure of the question. Tap to enlarge">
+        <Fig name={name} width={width - 92} height={260} />
+      </Pressable>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+        <Pressable onPress={() => setOpen(false)} style={s.zoom} accessibilityRole="button" accessibilityLabel="Close the figure">
+          <View style={[s.paper, { marginTop: 0, padding: 12 }]}>
+            <Big name={name} width={width - 40} height={height * 0.8} />
+          </View>
+          <Text style={s.zoomText}>Tap anywhere to close</Text>
+        </Pressable>
+      </Modal>
+    </>
   );
 }
 
-/** The passage of a comprehension or cloze question, in its own scrolling box so the question stays in view. */
-export function PassageCard({ id, startOpen = true, tall }: { id: string; startOpen?: boolean; tall?: boolean }) {
-  const s = useStyles(make);
-  const p = PASSAGES[id];
-  const [open, setOpen] = useState(startOpen);
-  useEffect(() => setOpen(startOpen), [id, startOpen]);
-  if (!p) return null;
+function Big({ name, width, height }: { name: string; width: number; height: number }) {
+  const fig = FIGS[name];
+  if (!fig) return null;
+  const [src, w, h] = fig;
+  // A wide strip of figures is turned on its side, so it fills the screen
+  const turn = w / h > 2.2;
+  const k = turn ? Math.min(height / w, width / h, 3) : Math.min(width / w, height / h, 3);
   return (
-    <View style={s.passage}>
-      <Pressable onPress={() => setOpen((v) => !v)} style={s.passageHead} accessibilityRole="button">
-        <Text style={s.passageTitle}>
-          {p.t === 'cloze' ? 'Cloze passage' : 'Passage'}
-          {p.ty ? ` · ${p.ty}` : ''}
+    <View style={{ width: (turn ? h : w) * k, height: (turn ? w : h) * k, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={src()} style={{ width: w * k, height: h * k, transform: turn ? [{ rotate: '90deg' }] : [] }} resizeMode="contain" />
+    </View>
+  );
+}
+
+/** The table of a question. Long rows can be moved sideways. */
+export function Table({ rows }: { rows: string[][] }) {
+  const s = useStyles(make);
+  const f = useFont();
+  // Every column is as wide as its longest entry
+  const widths = rows[0].map((_, j) => Math.max(38, (Math.max(...rows.map((r) => r[j].length)) * 9.5 + 14) * f));
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14 }}>
+      <View style={s.table}>
+        {rows.map((r, i) => (
+          <View key={i} style={{ flexDirection: 'row' }}>
+            {r.map((c, j) => (
+              <View key={j} style={[s.cell, { width: widths[j] }, c === '?' && s.cellAsk]}>
+                <Text style={[s.cellText, { fontSize: 16 * f }]}>{c}</Text>
+              </View>
+            ))}
+          </View>
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+export function QText({ text, size = 17 }: { text: string; size?: number }) {
+  const c = useC();
+  const f = useFont();
+  // The instruction, and the data below it, are shown as separate paragraphs
+  return (
+    <View style={{ gap: 7 }}>
+      {text.split('\n').map((p, i) => (
+        <Text key={i} style={{ fontSize: size * f, lineHeight: size * f * 1.45, color: c.text, fontWeight: '500' }} selectable>
+          {p}
         </Text>
-        <Text style={s.passageToggle}>{open ? 'Hide' : 'Show'}</Text>
-      </Pressable>
-      {open ? (
-        <ScrollView style={{ maxHeight: tall ? 360 : 260 }} nestedScrollEnabled persistentScrollbar contentContainerStyle={{ padding: 14, paddingTop: 0 }}>
-          <RichText text={p.text} size={15.5} weight="400" />
-        </ScrollView>
-      ) : null}
+      ))}
     </View>
   );
 }
@@ -214,15 +239,15 @@ export function Badges({ item }: { item: SessionItem }) {
   const s = useStyles(make);
   const q = item.question;
   const [label, fg, bg] = q.d === 3 ? ['Hard', c.bad, c.badSoft] : q.d === 2 ? ['Medium', c.warn, c.warnSoft] : ['Easy', c.good, c.goodSoft];
-  const isPyq = q.kind === 'pyq' || q.kind === 'oth';
-  const src = isPyq ? `PYQ · ${q.src}` : q.kind === 'set' ? q.src ?? 'Practice set' : 'Practice question';
+  const isPyq = q.kind === 'pyq';
+  const src = isPyq ? `PYQ · ${q.src}` : q.kind === 'set' ? 'Exam question, date not given' : 'Practice question';
   return (
     <View style={s.badges}>
       <View style={[s.badge, { backgroundColor: bg }]}>
         <Text style={[s.badgeText, { color: fg }]}>{label}</Text>
       </View>
       <View style={[s.badge, { backgroundColor: isPyq ? c.primarySoft : c.sunk, flexShrink: 1 }]}>
-        <Text style={[s.badgeText, { color: isPyq ? c.primary : c.muted }]} numberOfLines={2}>
+        <Text style={[s.badgeText, { color: isPyq ? c.primary : c.muted }]} numberOfLines={3}>
           {src}
         </Text>
       </View>
@@ -230,25 +255,16 @@ export function Badges({ item }: { item: SessionItem }) {
   );
 }
 
-const SAYABLE = new Set(['synonyms', 'antonyms']);
-
 export function QuestionBlock({ item, showTopic }: { item: SessionItem; showTopic?: boolean }) {
   const s = useStyles(make);
   const q = item.question;
-  const topic = TOPIC_BY_KEY[q.topic];
-  const instruction = q.i !== undefined ? q.i : topic.instruction;
-  const single = SAYABLE.has(q.topic) && /^[A-Za-z' -]{3,30}$/.test(q.q);
   return (
     <View>
-      {showTopic ? <Text style={s.topicTag}>{topic.name}</Text> : null}
+      {showTopic ? <Text style={s.topicTag}>{TOPIC_BY_KEY[q.topic].name}</Text> : null}
       <Badges item={item} />
-      {instruction ? <Text style={s.instruction}>{instruction}</Text> : null}
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ flexShrink: 1 }}>
-          <RichText text={q.q} size={single ? 22 : 18} />
-        </View>
-        {single ? <SpeakButton text={q.q} /> : null}
-      </View>
+      <QText text={q.q} />
+      {q.tb ? <Table rows={q.tb} /> : null}
+      {q.f ? <QuestionFigure name={q.f} /> : null}
     </View>
   );
 }
@@ -304,6 +320,77 @@ export function OptionButton({
   );
 }
 
+/** One option shown as a figure. */
+function FigureOption({ fig, index, state, onPress, onLongPress, crossed }: { fig: string; index: number; state: OptionState; onPress?: () => void; onLongPress?: () => void; crossed?: boolean }) {
+  const c = useC();
+  const s = useStyles(make);
+  const { width } = useWindowDimensions();
+  const col = { idle: c.border, selected: c.primary, correct: c.good, wrong: c.bad, dim: c.border }[state];
+  const on = state === 'selected' || state === 'correct' || state === 'wrong';
+  const letter = String.fromCharCode(65 + index);
+  return (
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      disabled={!onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Figure ${letter}${crossed ? ', crossed out' : ''}${state === 'correct' ? ', correct answer' : state === 'wrong' ? ', your answer, wrong' : ''}`}
+      accessibilityState={{ selected: state === 'selected' }}
+      style={({ pressed }) => [s.figOption, { borderColor: col, opacity: pressed ? 0.85 : 1 }, on && { borderWidth: 2.5, padding: 5 }]}
+    >
+      <View style={s.figHead}>
+        <View style={[s.optionMark, { marginRight: 0, width: 26, height: 26, borderColor: on ? col : '#C3CAD6', backgroundColor: on ? col : 'transparent' }]}>
+          <Text style={[s.optionMarkText, { color: on ? c.onPrimary : '#5A6575' }]}>{letter}</Text>
+        </View>
+        {state === 'correct' || state === 'wrong' ? <Ionicons name={state === 'correct' ? 'checkmark-circle' : 'close-circle'} size={22} color={col} /> : null}
+      </View>
+      <View style={s.figBody}>
+        <Fig name={fig} width={(width - 32 - 10) / 2 - 28} height={118} dim={crossed || state === 'dim'} />
+      </View>
+      {crossed ? <View style={s.cross} /> : null}
+    </Pressable>
+  );
+}
+
+/** All options of a question, as a list of texts or as a grid of figures. */
+export function Options({
+  item,
+  state,
+  onPress,
+  onLongPress,
+  crossed,
+}: {
+  item: SessionItem;
+  state: (i: number) => OptionState;
+  onPress?: (i: number) => void;
+  onLongPress?: (i: number) => void;
+  crossed?: (i: number) => boolean;
+}) {
+  const s = useStyles(make);
+  const props = (i: number) => ({
+    index: i,
+    state: state(i),
+    onPress: onPress ? () => onPress(i) : undefined,
+    onLongPress: onLongPress ? () => onLongPress(i) : undefined,
+    crossed: crossed?.(i),
+  });
+  if (item.figs)
+    return (
+      <View style={s.figGrid}>
+        {item.figs.map((f, i) => (
+          <FigureOption key={i} fig={f} {...props(i)} />
+        ))}
+      </View>
+    );
+  return (
+    <>
+      {item.options.map((o, i) => (
+        <OptionButton key={i} label={o} {...props(i)} />
+      ))}
+    </>
+  );
+}
+
 export function Explanation({ item, result }: { item: SessionItem; result: 'correct' | 'wrong' | 'skipped' }) {
   const c = useC();
   const s = useStyles(make);
@@ -314,16 +401,16 @@ export function Explanation({ item, result }: { item: SessionItem; result: 'corr
       : result === 'wrong'
         ? [c.bad, c.badSoft, 'Incorrect']
         : [c.warn, c.warnSoft, 'Not answered'];
-  const rule = ruleOf(item.question.id);
+  const pattern = patternOf(item.question.id);
   return (
     <View style={[s.explain, { backgroundColor: bg, borderColor: fg }]}>
       <Text style={[s.explainTitle, { color: fg }]}>
         {title} · Answer {String.fromCharCode(65 + item.correct)}
       </Text>
       <Text style={{ fontSize: 15 * f, lineHeight: 23 * f, color: c.text }} selectable>
-        {item.question.e || `The correct answer is "${item.options[item.correct]}".`}
+        {item.question.e}
       </Text>
-      {rule ? <Text style={s.rule}>Grammar rule: {fullName(rule)}</Text> : null}
+      {pattern ? <Text style={s.rule}>Pattern: {pattern.name}</Text> : null}
     </View>
   );
 }
@@ -355,7 +442,6 @@ const make = (c: Colors) =>
     chipOn: { backgroundColor: c.primary, borderColor: c.primary },
     chipText: { fontSize: 13, fontWeight: '700', color: c.text },
     topicTag: { fontSize: 13, fontWeight: '700', color: c.primary, marginBottom: 6 },
-    instruction: { fontSize: 13.5, color: c.muted, marginBottom: 10, lineHeight: 19 },
     badges: { flexDirection: 'row', gap: 6, marginBottom: 10, flexWrap: 'wrap' },
     badge: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
     badgeText: { fontSize: 11.5, fontWeight: '700' },
@@ -365,8 +451,16 @@ const make = (c: Colors) =>
     explain: { marginTop: 16, borderRadius: 12, borderWidth: 1, padding: 14 },
     explainTitle: { fontWeight: '800', marginBottom: 6, fontSize: 15 },
     rule: { marginTop: 10, fontSize: 13.5, fontWeight: '700', color: c.muted },
-    passage: { backgroundColor: c.card, borderRadius: 14, borderWidth: 1, borderColor: c.border, marginBottom: 12, overflow: 'hidden' },
-    passageHead: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 12 },
-    passageTitle: { fontSize: 14, fontWeight: '800', color: c.text },
-    passageToggle: { fontSize: 14, fontWeight: '700', color: c.primary },
+    paper: { backgroundColor: '#FFFFFF', borderRadius: 10, borderWidth: 1, borderColor: c.dark ? '#FFFFFF' : c.border, padding: 10, marginTop: 14, alignItems: 'center', justifyContent: 'center' },
+    zoom: { flex: 1, backgroundColor: 'rgba(0,0,0,0.85)', alignItems: 'center', justifyContent: 'center' },
+    zoomText: { color: '#FFFFFF', marginTop: 14, fontSize: 14 },
+    table: { borderTopWidth: 1, borderLeftWidth: 1, borderColor: c.muted },
+    cell: { borderRightWidth: 1, borderBottomWidth: 1, borderColor: c.muted, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
+    cellAsk: { backgroundColor: c.primarySoft },
+    cellText: { color: c.text, fontWeight: '600' },
+    figGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
+    figOption: { flexBasis: '47%', flexGrow: 1, backgroundColor: '#FFFFFF', borderWidth: 1.5, borderRadius: 12, padding: 6 },
+    figHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 28 },
+    figBody: { minHeight: 90, alignItems: 'center', justifyContent: 'center', paddingBottom: 6 },
+    cross: { position: 'absolute', left: 12, right: 12, top: '50%', height: 2, backgroundColor: '#5A6575' },
   });

@@ -1,7 +1,7 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Colors, useC, useStyles } from '../theme';
-import { ALL_QUESTIONS, Question, TOPIC_BY_KEY } from '../data/topics';
+import { ALL_QUESTIONS, Question, TOPIC_BY_KEY, plainText } from '../data/topics';
 import { ALL_WORDS, Word } from '../data/words';
 import { Chip, Header, Muted, Tap } from '../components/ui';
 import { BookmarkButton } from '../components/tools';
@@ -14,16 +14,16 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
   const c = useC();
   const st = useStyles(make);
   const [text, setText] = useState('');
-  const [tab, setTab] = useState<'w' | 'q'>('w');
+  const [tab, setTab] = useState<'w' | 'q'>('q');
   const term = useDeferredValue(text.trim().toLowerCase());
 
   const found = useMemo(() => {
     if (term.length < 2) return { w: [] as Row[], q: [] as Row[] };
     // Matches at the start of the word come first
-    const w = ALL_WORDS.filter(({ word }) => word.w.toLowerCase().includes(term) || word.m.toLowerCase().includes(term) || word.h?.includes(term))
+    const w = ALL_WORDS.filter(({ word }) => word.w.toLowerCase().includes(term) || word.m.toLowerCase().includes(term))
       .sort((a, b) => Number(b.word.w.toLowerCase().startsWith(term)) - Number(a.word.w.toLowerCase().startsWith(term)))
       .map(({ word, list }): Row => ({ kind: 'w', w: word, list: list.name }));
-    const q = ALL_QUESTIONS.filter((x) => x.q.toLowerCase().includes(term) || x.o.some((o) => o.toLowerCase().includes(term))).map(
+    const q = ALL_QUESTIONS.filter((x) => x.q.toLowerCase().includes(term) || x.src?.toLowerCase().includes(term) || x.o.some((o) => o.toLowerCase().includes(term))).map(
       (x): Row => ({ kind: 'q', q: x }),
     );
     return { w, q };
@@ -40,13 +40,13 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
           onChangeText={setText}
           autoFocus
           autoCorrect={false}
-          placeholder="English or Hindi word, or part of a question"
+          placeholder="Part of a question, an exam date or a fact"
           placeholderTextColor={c.muted}
           style={st.input}
         />
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-          <Chip label="Words" count={found.w.length} on={tab === 'w'} onPress={() => setTab('w')} />
           <Chip label="Questions" count={found.q.length} on={tab === 'q'} onPress={() => setTab('q')} />
+          <Chip label="Facts" count={found.w.length} on={tab === 'w'} onPress={() => setTab('w')} />
         </View>
       </View>
       <FlatList
@@ -56,7 +56,7 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
         contentContainerStyle={{ padding: 16, paddingTop: 4 }}
         ListEmptyComponent={
           <Muted style={{ textAlign: 'center', marginTop: 24 }}>
-            {term.length < 2 ? 'Type at least two letters.' : `No ${tab === 'w' ? 'words' : 'questions'} found.`}
+            {term.length < 2 ? 'Type at least two letters or digits.' : `No ${tab === 'w' ? 'facts' : 'questions'} found.`}
           </Muted>
         }
         renderItem={({ item }) =>
@@ -69,7 +69,7 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
                 <BookmarkButton id={item.q.id} />
               </View>
               <Text style={st.q} numberOfLines={3}>
-                {item.q.q}
+                {plainText(item.q)}
               </Text>
             </Tap>
           )

@@ -1,13 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Colors, MOCK, TIER2, useStyles } from '../theme';
+import { CPO, Colors, MOCK, TIER2, useStyles } from '../theme';
 import { TIER2_TITLE } from '../lib/plan';
-import { ALL_QUESTIONS, LEVEL_LABEL, Level, PAPERS, Paper, SOURCE_LABEL, SourceFilter, TOPICS, TopicKey, GROUPS } from '../data/topics';
+import { ALL_QUESTIONS, LEVEL_LABEL, Level, EXAMS, PAPERS, Paper, SOURCES, SOURCE_LABEL, SourceFilter, TOPICS, TopicKey, GROUPS, fromSource } from '../data/topics';
 import { AppData, useData } from '../lib/store';
 import { Button, Card, Chip, Header, Muted, Section, Tap } from '../components/ui';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export const paperName = (p: Paper) => `CGL 2026 · ${Number(p.date.slice(8))} ${MONTHS[Number(p.date.slice(5, 7)) - 1]} · Shift ${p.shift}`;
+export const paperName = (p: Paper) => `${p.exam} · ${Number(p.date.slice(8))} ${MONTHS[Number(p.date.slice(5, 7)) - 1]} · Shift ${p.shift}`;
+/** Marks and time as in that exam. CPO papers have 50 questions of one mark, the others 25 questions of two marks. */
+export const paperRules = (p: Paper) =>
+  p.exam.startsWith('CPO') ? { minutes: 2 * MOCK.minutes, plus: CPO.plus, minus: CPO.minus } : { minutes: MOCK.minutes, plus: MOCK.plus, minus: MOCK.minus };
 
 type From = 'all' | 'new' | 'mistakes' | 'bookmarks';
 const FROM: Record<From, string> = { all: 'All questions', new: 'Not attempted', mistakes: 'My mistakes', bookmarks: 'Bookmarks' };
@@ -18,6 +21,7 @@ export type CustomTest = CustomFilter & { count: number; minutes: number; plus: 
 const MARKS = [
   { name: 'Tier 1: +2 / −0.5', plus: 2, minus: 0.5 },
   { name: 'Tier 2: +3 / −1', plus: 3, minus: 1 },
+  { name: 'CPO: +1 / −0.25', plus: 1, minus: 0.25 },
   { name: 'No negative marking', plus: 2, minus: 0 },
 ];
 
@@ -26,7 +30,7 @@ export function customPool(f: CustomFilter, data: AppData) {
   const flags = new Set(data.flags);
   const marks = new Set(data.bookmarks);
   return ALL_QUESTIONS.filter((q) => {
-    if (!topics.has(q.topic) || flags.has(q.id) || (f.level && q.d !== f.level) || (f.source !== 'all' && q.kind !== f.source)) return false;
+    if (!topics.has(q.topic) || flags.has(q.id) || (f.level && q.d !== f.level) || !fromSource(q, f.source)) return false;
     const s = data.stats[q.id];
     return f.from === 'all' || (f.from === 'new' ? !s : f.from === 'mistakes' ? !!s && !s.last : marks.has(q.id));
   });
@@ -50,6 +54,7 @@ export default function TestsScreen({
   const st = useStyles(make);
   const data = useData();
   const [level, setLevel] = useState<Level>(0);
+  const [exam, setExam] = useState(EXAMS[0]);
 
   const best = useMemo(() => {
     const m: Record<string, number> = {};
@@ -62,12 +67,14 @@ export default function TestsScreen({
   const dates = useMemo(() => {
     const m = new Map<string, Paper[]>();
     for (const p of PAPERS) {
+      if (p.exam !== exam) continue;
       const l = m.get(p.date);
       if (l) l.push(p);
       else m.set(p.date, [p]);
     }
     return [...m.entries()];
-  }, []);
+  }, [exam]);
+  const size = exam.startsWith('CPO') ? 50 : 25;
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
@@ -89,7 +96,7 @@ export default function TestsScreen({
       <Section title="Mixed mock test" />
       <Card>
         <Muted>
-          {MOCK.questions} questions from every topic, with one passage or cloze test. {MOCK.minutes} minutes, +{MOCK.plus} / −{MOCK.minus}.
+          {MOCK.questions} questions in about the mix of a real paper. {MOCK.minutes} minutes, +{MOCK.plus} / −{MOCK.minus}.
         </Muted>
         <View style={st.chips}>
           {([0, 1, 2, 3] as Level[]).map((l) => (
@@ -99,10 +106,10 @@ export default function TestsScreen({
         <Button label="Start mock test" onPress={() => onMock(level)} style={{ marginTop: 14 }} />
       </Card>
 
-      <Section title="Tier 2 English" />
+      <Section title="Tier 2 reasoning" />
       <Card>
         <Muted>
-          {TIER2.questions} medium and hard questions in {TIER2.minutes} minutes, +{TIER2.plus} / −{TIER2.minus}, with two passages and one cloze test.
+          {TIER2.questions} medium and hard questions in {TIER2.minutes} minutes, +{TIER2.plus} / −{TIER2.minus}.
           {tier2 !== null ? ` Your best: ${tier2} of ${TIER2.questions * TIER2.plus}.` : ''}
         </Muted>
         <Button label="Start Tier 2 test" kind="secondary" onPress={onTier2} style={{ marginTop: 14 }} />
@@ -114,8 +121,15 @@ export default function TestsScreen({
         <Muted style={{ marginTop: 2 }}>From all questions, your mistakes or your bookmarks. You choose the topics, level, time and marks.</Muted>
       </Tap>
 
-      <Section title="SSC CGL 2026 papers" right={<Muted>{Object.keys(best).length}/{PAPERS.length} done</Muted>} />
-      <Muted style={{ marginBottom: 6 }}>The complete English section of each Tier 1 shift, 25 questions each.</Muted>
+      <Section title="Real papers" right={<Muted>{Object.keys(best).length}/{PAPERS.length} done</Muted>} />
+      <View style={[st.wrap, { marginBottom: 12 }]}>
+        {EXAMS.map((e) => (
+          <Chip key={e} label={`${e} (${PAPERS.filter((p) => p.exam === e).length})`} on={exam === e} onPress={() => setExam(e)} />
+        ))}
+      </View>
+      <Muted style={{ marginBottom: 6 }}>
+        The reasoning section of each shift: {size} questions in {size === 50 ? 30 : 15} minutes. A few papers have one or more questions less, because these could not be read or checked.
+      </Muted>
       {dates.map(([date, papers]) => (
         <View key={date} style={st.day}>
           <View style={{ width: 62 }}>
@@ -130,11 +144,11 @@ export default function TestsScreen({
                   key={p.key}
                   onPress={() => onPaper(p)}
                   accessibilityRole="button"
-                  accessibilityLabel={`${paperName(p)}${b !== undefined ? `, best score ${b} out of 50` : ''}`}
+                  accessibilityLabel={`${paperName(p)}${b !== undefined ? `, best score ${b} out of ${p.ids.length * paperRules(p).plus}` : ''}`}
                   style={({ pressed }) => [st.shift, b !== undefined && st.shiftDone, pressed && { opacity: 0.8 }]}
                 >
                   <Text style={st.shiftName}>Shift {p.shift}</Text>
-                  <Text style={[st.shiftScore, b !== undefined && st.shiftScoreDone]}>{b !== undefined ? `${b}/50` : 'Start'}</Text>
+                  <Text style={[st.shiftScore, b !== undefined && st.shiftScoreDone]}>{b !== undefined ? `${b}/${p.ids.length * paperRules(p).plus}` : 'Start'}</Text>
                 </Pressable>
               );
             })}
@@ -203,15 +217,15 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
             <Chip key={l} label={LEVEL_LABEL[l]} on={level === l} onPress={() => setLevel(l)} />
           ))}
         </View>
-        <Section title="Source" />
+        <Section title="Exam" />
         <View style={st.wrap}>
-          {(['all', 'pyq', 'oth', 'set', 'own'] as SourceFilter[]).map((s) => (
+          {SOURCES.map((s) => (
             <Chip key={s} label={SOURCE_LABEL[s]} on={source === s} onPress={() => setSource(s)} />
           ))}
         </View>
         <Section title="Number of questions" />
         <View style={st.wrap}>
-          {[10, 25, 45, 50, 100].map((n) => (
+          {[10, 25, 30, 50, 100].map((n) => (
             <Chip key={n} label={String(n)} on={count === n} onPress={() => setCount(n)} />
           ))}
         </View>

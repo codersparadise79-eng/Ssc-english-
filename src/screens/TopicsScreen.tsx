@@ -25,7 +25,7 @@ export function topicStats(topic: Topic, stats: Record<string, QStat>) {
 export const PYQ_COUNT: Record<string, number> = {};
 for (const q of ALL_QUESTIONS) if (q.kind === 'pyq') PYQ_COUNT[q.topic] = (PYQ_COUNT[q.topic] ?? 0) + 1;
 
-export default function TopicsScreen({ onTopic, onRules }: { onTopic: (t: Topic) => void; onRules: () => void }) {
+export default function TopicsScreen({ onTopic, onPatterns }: { onTopic: (t: Topic) => void; onPatterns: () => void }) {
   const c = useC();
   const st = useStyles(make);
   const data = useData();
@@ -38,9 +38,9 @@ export default function TopicsScreen({ onTopic, onRules }: { onTopic: (t: Topic)
       <Muted>
         {ALL_QUESTIONS.length.toLocaleString('en-IN')} questions, {pyq.toLocaleString('en-IN')} from SSC exams
       </Muted>
-      <Tap onPress={onRules} style={{ marginTop: 14 }}>
-        <Text style={st.cardTitle}>Practice by grammar rule</Text>
-        <Muted style={{ marginTop: 2 }}>Find the rules you keep missing, such as articles or tenses, and practise only those.</Muted>
+      <Tap onPress={onPatterns} style={{ marginTop: 14 }}>
+        <Text style={st.cardTitle}>Practice by pattern</Text>
+        <Muted style={{ marginTop: 2 }}>Find the ideas you keep missing, such as opposite letters or squares and cubes, and practise only those.</Muted>
       </Tap>
       {GROUPS.map((g) => (
         <View key={g}>
@@ -54,7 +54,7 @@ export default function TopicsScreen({ onTopic, onRules }: { onTopic: (t: Topic)
                   <View style={{ flex: 1 }}>
                     <Text style={st.name}>{t.name}</Text>
                     <Muted style={{ fontSize: 13 }}>
-                      {s.count} questions{PYQ_COUNT[t.key] ? ` · ${PYQ_COUNT[t.key]} SSC PYQs` : ''}
+                      {s.count} questions
                     </Muted>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>

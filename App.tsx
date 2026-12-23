@@ -6,7 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, MOCK, TIER2, ThemeProvider, useC, useStyles } from './src/theme';
 import { ALL_QUESTIONS, Level, PAPERS, Paper, QUESTION_BY_ID, Question, SourceFilter, TOPIC_BY_KEY, Topic, applyFilters, questionsOf } from './src/data/topics';
 import { WORD_LISTS, Word, WordList } from './src/data/words';
-import { RULE_BY_KEY, Rule, RuleKey, questionsOfRule } from './src/data/rules';
+import { PATTERN_BY_KEY, Pattern, questionsOfPattern } from './src/data/patterns';
 import { Note } from './src/data/notes';
 import { SessionItem, buildMixed, buildSession, buildTier2, itemsFromIds, paceMinutes, prepare, withOrder } from './src/lib/session';
 import { buildDaily, dueQuestions } from './src/lib/daily';
@@ -17,14 +17,14 @@ import HomeScreen from './src/screens/HomeScreen';
 import TopicsScreen from './src/screens/TopicsScreen';
 import TopicScreen, { PracticeFilter } from './src/screens/TopicScreen';
 import PracticeScreen from './src/screens/PracticeScreen';
-import TestsScreen, { CustomTest, CustomTestScreen, customPool, paperName } from './src/screens/TestsScreen';
+import TestsScreen, { CustomTest, CustomTestScreen, customPool, paperName, paperRules } from './src/screens/TestsScreen';
 import TestScreen, { TestConfig, TestOutcome } from './src/screens/TestScreen';
 import ResultScreen, { scoreTest } from './src/screens/ResultScreen';
-import RulesScreen, { RuleScreen } from './src/screens/RulesScreen';
+import PatternsScreen, { PatternScreen } from './src/screens/PatternsScreen';
 import PlanScreen from './src/screens/PlanScreen';
-import ListenScreen from './src/screens/ListenScreen';
 import LearnScreen, { buildDeck, CardsScreen, NoteScreen, WordFormScreen, WordListScreen } from './src/screens/LearnScreen';
 import QuizScreen from './src/screens/QuizScreen';
+import DrillScreen from './src/screens/DrillScreen';
 import SpeedScreen from './src/screens/SpeedScreen';
 import SavedScreen from './src/screens/SavedScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
@@ -41,9 +41,9 @@ type Route =
   | { name: 'word'; word?: Word }
   | { name: 'cards'; title: string; deck: Word[] }
   | { name: 'quiz'; list?: WordList }
-  | { name: 'listen'; list?: WordList }
-  | { name: 'rules' }
-  | { name: 'rule'; rule: Rule }
+  | { name: 'drill' }
+  | { name: 'patterns' }
+  | { name: 'pattern'; pattern: Pattern }
   | { name: 'plan' }
   | { name: 'speed' }
   | { name: 'saved' }
@@ -161,7 +161,7 @@ function Main() {
 
   const startPaper = (p: Paper) =>
     openTest(
-      { title: paperName(p), paper: p.key, minutes: MOCK.minutes, minus: MOCK.minus, items: itemsFromIds(p.ids) },
+      { title: paperName(p), paper: p.key, ...paperRules(p), items: itemsFromIds(p.ids) },
       () => startPaper(p),
     );
 
@@ -256,9 +256,8 @@ function Main() {
   const openQuestion = (q: Question) => practise(TOPIC_BY_KEY[q.topic].name, [prepare(q)], false);
   const openCards = (title: string, deck: Word[]) => push({ name: 'cards', title, deck });
   const openQuiz = (list?: WordList) => push({ name: 'quiz', list });
-  const openListen = (list?: WordList) => push({ name: 'listen', list });
   const openNote = (note: Note) => push({ name: 'note', note });
-  const openRule = (rule: Rule) => push({ name: 'rule', rule });
+  const openPattern = (pattern: Pattern) => push({ name: 'pattern', pattern });
   const practisePool = (title: string, qs: Question[]) => practise(title, buildSession(visible(qs)));
 
   /** Starts a task of the study plan with what is left of it. */
@@ -271,12 +270,13 @@ function Main() {
         const topic = TOPIC_BY_KEY[t.key as Topic['key']];
         return practise(topic.name, buildSession(newOf(d, topic.key), left), false);
       }
-      case 'rule': {
-        const rule = RULE_BY_KEY[t.key as RuleKey];
+      case 'pattern': {
+        const pattern = PATTERN_BY_KEY[t.key!];
+        if (!pattern) return;
         // Wrong and new questions first
-        const qs = visible(questionsOfRule(rule.key));
+        const qs = visible(questionsOfPattern(pattern.key));
         const first = qs.filter((q) => !d.stats[q.id]?.last);
-        return practise(rule.name, buildSession(first.length >= left ? first : qs, left));
+        return practise(pattern.name, buildSession(first.length >= left ? first : qs, left));
       }
       case 'words': {
         const list = WORD_LISTS.find((l) => l.key === t.key);
@@ -297,7 +297,7 @@ function Main() {
   const renderRoute = (r: Route) => {
     switch (r.name) {
       case 'topic':
-        return <TopicScreen topic={r.topic} onBack={pop} onStart={(f, l, s) => startTopic(r.topic, f, l, s)} onTest={(qs, n) => startPoolTest(`${r.topic.name} test`, qs, n)} />;
+        return <TopicScreen topic={r.topic} onBack={pop} onStart={(f, l, s) => startTopic(r.topic, f, l, s)} onTest={(qs, n) => startPoolTest(`${r.topic.name} test`, qs, n)} onNote={openNote} onPattern={openPattern} />;
       case 'practice':
         return (
           <PracticeScreen
@@ -320,7 +320,7 @@ function Main() {
             items={r.config.items}
             minus={r.config.minus}
             plus={r.config.plus}
-            onRule={openRule}
+            onPattern={openPattern}
             {...r.outcome}
             onHome={pop}
             onRetry={r.again}
@@ -329,19 +329,19 @@ function Main() {
           />
         );
       case 'words':
-        return <WordListScreen list={r.list} onBack={pop} onCards={openCards} onQuiz={openQuiz} onListen={openListen} onEdit={(word) => push({ name: 'word', word })} />;
+        return <WordListScreen list={r.list} onBack={pop} onCards={openCards} onQuiz={openQuiz} onEdit={(word) => push({ name: 'word', word })} />;
       case 'word':
         return <WordFormScreen word={r.word} onBack={pop} />;
       case 'cards':
         return <CardsScreen title={r.title} deck={r.deck} onExit={pop} />;
       case 'quiz':
         return <QuizScreen list={r.list} onBack={pop} />;
-      case 'listen':
-        return <ListenScreen list={r.list} onBack={pop} />;
-      case 'rules':
-        return <RulesScreen onBack={pop} onRule={openRule} />;
-      case 'rule':
-        return <RuleScreen rule={r.rule} onBack={pop} onPractise={practisePool} onTest={startPoolTest} onNote={openNote} />;
+      case 'drill':
+        return <DrillScreen onBack={pop} />;
+      case 'patterns':
+        return <PatternsScreen onBack={pop} onPattern={openPattern} />;
+      case 'pattern':
+        return <PatternScreen pattern={r.pattern} onBack={pop} onPractise={practisePool} onTest={startPoolTest} onNote={openNote} />;
       case 'plan':
         return <PlanScreen onBack={pop} onTask={startTask} />;
       case 'speed':
@@ -355,7 +355,6 @@ function Main() {
             onQuestion={openQuestion}
             onCards={openCards}
             onQuiz={openQuiz}
-            onListen={openListen}
           />
         );
       case 'note': {
@@ -379,9 +378,10 @@ function Main() {
             onMistakes={startMistakes}
             onSaved={() => push({ name: 'saved' })}
             onSpeed={() => push({ name: 'speed' })}
-            onQuiz={() => openQuiz()}
+            onDrill={() => push({ name: 'drill' })}
             onPlan={() => push({ name: 'plan' })}
-            onRule={openRule}
+            onPattern={openPattern}
+            onNote={openNote}
             onSearch={() => push({ name: 'search' })}
             onSettings={() => push({ name: 'settings' })}
             onTopic={openTopic}
@@ -389,7 +389,7 @@ function Main() {
           />
         );
       case 'Practice':
-        return <TopicsScreen onTopic={openTopic} onRules={() => push({ name: 'rules' })} />;
+        return <TopicsScreen onTopic={openTopic} onPatterns={() => push({ name: 'patterns' })} />;
       case 'Tests':
         return (
           <TestsScreen
@@ -407,7 +407,7 @@ function Main() {
           />
         );
       case 'Learn':
-        return <LearnScreen onList={(list) => push({ name: 'words', list })} onNote={openNote} onQuiz={() => openQuiz()} onListen={() => openListen()} />;
+        return <LearnScreen onList={(list) => push({ name: 'words', list })} onNote={openNote} onQuiz={() => openQuiz()} onDrill={() => push({ name: 'drill' })} />;
       case 'Progress':
         return <ProgressScreen onTopic={openTopic} onTest={openResult} />;
     }

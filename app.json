@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "SSC English",
-    "slug": "ssc-english-practice",
-    "version": "2.2.0",
+    "name": "SSC Reasoning",
+    "slug": "ssc-reasoning-practice",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -11,14 +11,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#3451C7",
+        "backgroundColor": "#6A3FB5",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.sameer.sscenglish",
-      "versionCode": 5
+      "package": "com.sameer.sscreasoning",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -31,7 +31,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#3451C7"
+          "color": "#6A3FB5"
         }
       ]
     ],

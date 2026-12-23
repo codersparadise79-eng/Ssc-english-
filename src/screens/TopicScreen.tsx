@@ -1,9 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import { Level, LEVEL_LABEL, Question, SOURCE_LABEL, SourceFilter, Topic, applyFilters, questionsOf } from '../data/topics';
+import { ScrollView, Text, View } from 'react-native';
+import { Level, LEVEL_LABEL, Question, SOURCES, SOURCE_LABEL, SourceFilter, Topic, applyFilters, questionsOf } from '../data/topics';
+import { PATTERNS, Pattern, questionsOfPattern } from '../data/patterns';
+import { NOTE_BY_KEY, Note } from '../data/notes';
+import { useC } from '../theme';
 import { useData } from '../lib/store';
 import { paceMinutes } from '../lib/session';
-import { Button, Card, Chip, Header, Muted, Section, Stat } from '../components/ui';
+import { Button, Card, Chip, Header, Muted, Section, Stat, Tap } from '../components/ui';
 
 export type PracticeFilter = 'all' | 'new' | 'mistakes' | 'quick';
 
@@ -12,12 +15,17 @@ export default function TopicScreen({
   onBack,
   onStart,
   onTest,
+  onNote,
+  onPattern,
 }: {
   topic: Topic;
   onBack: () => void;
   onStart: (filter: PracticeFilter, level: Level, source: SourceFilter) => void;
   onTest: (qs: Question[], count: number) => void;
+  onNote: (n: Note) => void;
+  onPattern: (p: Pattern) => void;
 }) {
+  const col = useC();
   const data = useData();
   const [level, setLevel] = useState<Level>(0);
   const [source, setSource] = useState<SourceFilter>('all');
@@ -36,10 +44,11 @@ export default function TopicScreen({
     }
   }
 
-  const sources = (['all', 'pyq', 'oth', 'set', 'own'] as SourceFilter[]).filter(
+  const sources = SOURCES.filter(
     (s) => s === 'all' || applyFilters(all, 0, s).length > 0,
   );
-  const reading = topic.group === 'Reading';
+  const note = NOTE_BY_KEY[topic.key];
+  const patterns = PATTERNS.filter((p) => p.note === topic.key);
 
   return (
     <View style={{ flex: 1 }}>
@@ -53,6 +62,13 @@ export default function TopicScreen({
           </View>
         </Card>
 
+        {note ? (
+          <Tap onPress={() => onNote(note)} style={{ marginTop: 12 }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: col.primary }}>Shortcuts for this topic</Text>
+            <Muted style={{ marginTop: 2 }}>{note.rules.length} short methods with examples</Muted>
+          </Tap>
+        ) : null}
+
         <Section title="Difficulty" />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {([0, 1, 2, 3] as Level[]).map((l) => (
@@ -60,7 +76,7 @@ export default function TopicScreen({
           ))}
         </View>
 
-        <Section title="Source" />
+        <Section title="Exam" />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {sources.map((s) => (
             <Chip key={s} label={SOURCE_LABEL[s]} count={applyFilters(all, level, s).length} on={source === s} onPress={() => setSource(s)} />
@@ -74,7 +90,7 @@ export default function TopicScreen({
           style={{ marginTop: 24 }}
         />
         <Button
-          label={reading ? 'Quick 10 (2 passages)' : 'Quick 10'}
+          label="Quick 10"
           kind="secondary"
           disabled={pool.length === 0}
           onPress={() => onStart('quick', level, source)}
@@ -101,8 +117,19 @@ export default function TopicScreen({
           onPress={() => onTest(pool, 25)}
           style={{ marginTop: 12 }}
         />
-        {reading ? (
-          <Muted style={{ marginTop: 16 }}>Filters may hide some questions of a passage. Choose All to get complete sets.</Muted>
+        {patterns.length ? (
+          <>
+            <Section title="By pattern" />
+            {patterns.map((p) => (
+              <Tap key={p.key} onPress={() => onPattern(p)} style={{ marginBottom: 8, paddingVertical: 12 }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10 }}>
+                  <Text style={{ fontSize: 15.5, fontWeight: '700', color: col.text, flexShrink: 1 }}>{p.name}</Text>
+                  <Muted>{questionsOfPattern(p.key).length}</Muted>
+                </View>
+                <Muted style={{ fontSize: 13 }}>{p.desc}</Muted>
+              </Tap>
+            ))}
+          </>
         ) : null}
       </ScrollView>
     </View>

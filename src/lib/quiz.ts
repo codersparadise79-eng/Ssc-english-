@@ -1,116 +1,58 @@
-import { WORD_LISTS, Word, WORD_BY_ID } from '../data/words';
-import { WRONG_PREPOSITIONS } from '../data/prepositions';
+import { WORD_LISTS, Word, WORD_BY_ID, WordList } from '../data/words';
 import { shuffle } from './session';
 
-export type QuizMode = 'meaning' | 'word' | 'mixed' | 'hindi';
-export type QuizItem = { word: Word; ask: string; prompt: string; hint?: string; options: string[]; correct: number };
+export type QuizMode = 'meaning' | 'word' | 'mixed';
+export type QuizItem = { word: Word; ask: string; prompt: string; options: string[]; correct: number };
 
-const STOP = new Set(
-  'the and for with that this from who which one able person someone something somebody people thing things being been have has had having not without into very more than them they their his her its also state quality act used make made make being about any other such what when where does doing done over under some used like using cause caused give given take taken especially usually often'.split(' '),
-);
-const stems = (t: string) =>
-  new Set(
-    t
-      .toLowerCase()
-      .replace(/[^a-z\s]/g, ' ')
-      .split(/\s+/)
-      .filter((x) => x.length > 3 && !STOP.has(x))
-      .map((x) => x.slice(0, 5)),
-  );
-
-/** One short meaning: the first one when a word has several, without the synonym and antonym lines. */
-function shortMeaning(w: Word): string | null {
-  const first = w.m.split('\n')[0].replace(/^1\.\s*/, '').trim();
-  if (/^Antonyms/.test(first)) return null;
-  const t = first.replace(/^Synonyms:\s*/, '').replace(/\.$/, '');
-  return t.length < 3 || t.length > 150 ? null : t;
-}
-
-type Entry = { w: Word; m: string; key: Set<string>; head: Set<string> };
-
-/** Words whose meaning can be asked: the meaning must be short and must not contain the word itself. */
-function entries(items: Word[]): Entry[] {
-  const out: Entry[] = [];
-  for (const w of items) {
-    const m = shortMeaning(w);
-    if (!m) continue;
-    const head = stems(w.w);
-    const own = stems(m);
-    if ([...head].some((h) => own.has(h))) continue;
-    // Meanings and synonyms, without antonyms, to recognise words that mean nearly the same
-    out.push({ w, m, key: stems(w.m.replace(/Antonyms:[^\n]*/g, '').replace(/Synonyms:/g, '') + ' ' + w.w), head });
-  }
-  return out;
-}
-
-const overlap = (a: Set<string>, b: Set<string>) => [...a].some((x) => b.has(x));
-
-const CACHE = new Map<string, Entry[]>();
-const listEntries = (key: string) => {
-  let e = CACHE.get(key);
-  if (!e) {
-    e = entries(WORD_LISTS.find((l) => l.key === key)?.items ?? []);
-    CACHE.set(key, e);
-  }
-  return e;
+/** What to ask for each list: from the front of the card, and from the back. */
+const ASK: Record<string, [string, string]> = {
+  logy: ['What does this science or work deal with?', 'What is this study or work called?'],
+  inst: ['What does this instrument measure or show?', 'Which instrument is used for this?'],
+  unit: ['What does this unit measure?', 'Which unit measures this?'],
+  young: ['What is its young one called?', 'Whose young one is this?'],
+  sound: ['What is its sound called?', 'Which animal makes this sound?'],
+  home: ['Where does it live?', 'Which animal lives here?'],
+  group: ['What is a group of these called?', 'A group of what is called this?'],
+  work: ['What goes with this worker?', 'Which worker goes with this?'],
+  cap: ['What is the capital of this country?', 'Which country has this capital?'],
+  cur: ['What is the currency of this country?', 'Which country has this currency?'],
+  state: ['What is the capital of this state?', 'Which state has this capital?'],
+  dance: ['Which state is this dance from?', 'Which of these is a dance of this state?'],
 };
 
-/** Confusing words have long explanations, not one meaning, so they are only in the list and flashcards. */
-export const canQuiz = (listKey: string) => listKey !== 'confuse';
+const low = (t: string) => t.toLowerCase();
+const words = (t: string) => new Set(low(t).split(/[^a-z]+/).filter((x) => x.length > 3));
+/** Two answers that share a word (herd, shed; cells, dry cells) could both be right. */
+const close = (a: string, b: string) => {
+  if (low(a) === low(b)) return true;
+  const x = words(a);
+  return [...words(b)].some((w) => x.has(w));
+};
 
-function prepositionItem(w: Word): QuizItem | null {
-  const wrong = WRONG_PREPOSITIONS[w.w];
-  if (!wrong) return null;
-  const cut = w.w.lastIndexOf(' ');
-  const right = w.w.slice(cut + 1);
-  const options = shuffle([right, ...wrong]);
-  return {
-    word: w,
-    ask: 'Choose the correct preposition.',
-    prompt: `${w.w.slice(0, cut)} ___`,
-    hint: w.m,
-    options,
-    correct: options.indexOf(right),
-  };
-}
+const canAsk = (w: Word) => !low(w.m).includes(low(w.w));
+export const canQuiz = (l: WordList) => l.quiz;
+/** How many facts of a list can be asked. */
+export const quizSize = (items: Word[]) => items.filter((w) => WORD_BY_ID[w.id]?.list.quiz && canAsk(w)).length;
 
-/** Makes up to `count` questions from the given words. Wrong options come from the same list as the word. */
+/** Makes up to `count` questions from the given facts. Wrong options come from the same list. */
 export function buildQuiz(items: Word[], count: number, mode: QuizMode): QuizItem[] {
   const out: QuizItem[] = [];
-  const byId = new Map(entries(items).map((e) => [e.w.id, e]));
   for (const w of shuffle(items)) {
     if (out.length >= count) break;
-    const listKey = WORD_BY_ID[w.id]?.list.key;
-    if (listKey === 'prep') {
-      const p = prepositionItem(w);
-      if (p) out.push(p);
-      continue;
-    }
-    const e = byId.get(w.id);
-    if (!e || listKey === 'confuse') continue;
-    const pool = shuffle(listEntries(listKey ?? 'hindu'));
-    const fromHindi = mode === 'hindi' && !!w.h;
-    const wrong: Entry[] = [];
-    for (const x of pool) {
+    const list = WORD_BY_ID[w.id]?.list;
+    if (!list?.quiz || !canAsk(w)) continue;
+    const back = mode === 'word' || (mode === 'mixed' && Math.random() < 0.4);
+    const wrong: Word[] = [];
+    for (const x of shuffle(WORD_LISTS.find((l) => l.key === list.key)!.items)) {
       if (wrong.length === 3) break;
-      if (x.w.id === w.id || x.w.h === w.h || overlap(x.key, e.key) || wrong.some((y) => overlap(y.key, x.key))) continue;
+      // The wrong ones must differ from the right one and from each other, on both sides of the card
+      if (x.id === w.id || close(x.m, w.m) || close(x.w, w.w) || wrong.some((y) => close(y.m, x.m))) continue;
       wrong.push(x);
     }
     if (wrong.length < 3) continue;
-    const askWord = fromHindi || mode === 'word' || mode === 'hindi' || (mode === 'mixed' && Math.random() < 0.5);
-    const all = shuffle([e, ...wrong]);
-    out.push({
-      word: w,
-      ask: askWord ? 'Which word or phrase means this?' : 'What does this mean?',
-      prompt: fromHindi ? w.h! : askWord ? e.m : w.w,
-      options: all.map((x) => (askWord ? x.w.w : x.m)),
-      correct: all.indexOf(e),
-    });
+    const all = shuffle([w, ...wrong]);
+    const ask = ASK[list.key] ?? ['What goes with this?', 'What goes with this?'];
+    out.push({ word: w, ask: ask[back ? 1 : 0], prompt: back ? w.m : w.w, options: all.map((x) => (back ? x.w : x.m)), correct: all.indexOf(w) });
   }
   return out;
 }
-
-/** How many words of a list can be asked in a quiz. */
-export const quizSize = (items: Word[]) =>
-  entries(items).filter((e) => !['prep', 'confuse'].includes(WORD_BY_ID[e.w.id]?.list.key ?? '')).length +
-  items.filter((w) => WORD_BY_ID[w.id]?.list.key === 'prep' && WRONG_PREPOSITIONS[w.w]).length;

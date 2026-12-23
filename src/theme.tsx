@@ -9,9 +9,9 @@ const light = {
   text: '#1B1F2A',
   muted: '#5A6575',
   border: '#DDE2EC',
-  primary: '#3451C7',
+  primary: '#6A3FB5',
   onPrimary: '#FFFFFF',
-  primarySoft: '#E7ECFB',
+  primarySoft: '#EFE8FA',
   good: '#1E8E3E',
   goodSoft: '#E3F4E8',
   bad: '#C62828',
@@ -31,9 +31,9 @@ const dark: Colors = {
   text: '#E9EDF5',
   muted: '#A0ABBD',
   border: '#2E374A',
-  primary: '#8EA4FF',
-  onPrimary: '#0F1530',
-  primarySoft: '#26315A',
+  primary: '#BFA2FF',
+  onPrimary: '#1D1033',
+  primarySoft: '#372A57',
   good: '#6BD08A',
   goodSoft: '#1B3526',
   bad: '#FF8A85',
@@ -62,5 +62,7 @@ export function useStyles<T>(make: (c: Colors) => T): T {
 }
 
 export const MOCK = { questions: 25, minutes: 15, plus: 2, minus: 0.5 };
-/** English in SSC CGL Tier 2, Paper I, Section II: 135 marks. */
-export const TIER2 = { questions: 45, minutes: 40, plus: 3, minus: 1 };
+/** Reasoning in SSC CGL Tier 2, Paper I, Section I: 90 marks. */
+export const TIER2 = { questions: 30, minutes: 30, plus: 3, minus: 1 };
+/** SSC CPO Paper I: one mark for each question. */
+export const CPO = { plus: 1, minus: 0.25 };

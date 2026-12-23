@@ -1,14 +1,15 @@
 import { ALL_QUESTIONS, GROUPS, Group, PAPERS, Question, TOPICS, TOPIC_BY_KEY, Topic, TopicKey, questionsOf } from '../data/topics';
 import { ALL_WORDS, WORD_LISTS } from '../data/words';
-import { RULE_BY_KEY, RuleKey, fullName, questionsOfRule } from '../data/rules';
+import { PATTERN_BY_KEY, questionsOfPattern } from '../data/patterns';
 import { dueQuestions } from './daily';
-import { daysToExam, weakRules } from './progress';
+import { daysToExam, weakPatterns } from './progress';
 import { AppData, DayPlan, PlanTask, dayKey, dayNumber } from './store';
 
 /** The last days before the exam are kept for papers and revision. */
 const FINAL_DAYS = 7;
 const MAX_NEW = 100;
 const MIN_NEW = 20;
+const TOPICS_A_DAY = 3;
 const round5 = (n: number) => Math.max(5, Math.round(n / 5) * 5);
 
 const midnight = () => {
@@ -16,7 +17,7 @@ const midnight = () => {
   d.setHours(0, 0, 0, 0);
   return d.getTime();
 };
-export const TIER2_TITLE = 'Tier 2 English test';
+export const TIER2_TITLE = 'Tier 2 reasoning test';
 
 export const papersDone = (data: AppData) => new Set(data.tests.filter((t) => t.paper).map((t) => t.paper));
 const testsToday = (data: AppData, paper: boolean) =>
@@ -88,25 +89,29 @@ export function makePlan(data: AppData): DayPlan | null {
   if (due) tasks.push({ kind: 'revise', target: Math.min(due, 40), from: due });
 
   if (w.unseen) {
-    for (const group of GROUPS) {
-      const p = pickTopic(data, group, day);
+    // Three of the groups each day, in turn, so that a day does not have too many small tasks
+    const open = GROUPS.map((group) => ({ group, n: TOPICS.filter((t) => t.group === group).reduce((n, t) => n + newOf(data, t.key).length, 0) })).filter((g) => g.n);
+    const start = (day * TOPICS_A_DAY) % open.length;
+    const today = [...open, ...open].slice(start, start + Math.min(TOPICS_A_DAY, open.length));
+    const all = today.reduce((n, g) => n + Math.sqrt(g.n), 0);
+    for (const { group, n } of today) {
+      const p = pickTopic(data, group, Math.floor((day * TOPICS_A_DAY) / GROUPS.length));
       if (!p) continue;
-      const inGroup = TOPICS.filter((t) => t.group === group).reduce((n, t) => n + newOf(data, t.key).length, 0);
-      const target = Math.min(p.left, round5((w.perDay * inGroup) / w.unseen));
+      const target = Math.min(p.left, round5((w.perDay * Math.sqrt(n)) / all));
       tasks.push({ kind: 'topic', key: p.topic.key, target, from: questionsOf(p.topic.key).length - newOf(data, p.topic.key).length });
     }
   }
 
-  const weak = weakRules(data.stats)[0];
-  if (weak && day % 2 === 0) tasks.push({ kind: 'rule', key: weak.rule.key, target: Math.min(10, weak.count), from: weak.total });
+  const weak = weakPatterns(data.stats)[0];
+  if (weak && day % 2 === 0) tasks.push({ kind: 'pattern', key: weak.pattern.key, target: Math.min(10, weak.count), from: weak.total });
 
   if (w.words) {
     const open = WORD_LISTS.map((l) => ({ l, left: l.items.filter((x) => !data.words[x.id]).length }))
       .filter((x) => x.left)
       .sort((a, b) => b.left / b.l.items.length - a.left / a.l.items.length);
     const list = open[day % Math.min(3, open.length)];
-    const target = Math.min(3, Math.max(1, Math.ceil(w.words / left / 20))) * 20;
-    tasks.push({ kind: 'words', key: list.l.key, target: Math.min(target, Math.max(20, list.left), list.l.items.length), from: data.days[dayKey()]?.w ?? 0 });
+    const target = Math.min(2, Math.max(1, Math.ceil(w.words / left / 20))) * 20;
+    tasks.push({ kind: 'words', key: list.l.key, target: Math.min(target, list.l.items.length), from: data.days[dayKey()]?.w ?? 0 });
   }
 
   if (w.papers) {
@@ -124,8 +129,8 @@ export function taskDone(data: AppData, t: PlanTask): number {
         return t.from - dueQuestions(data).length;
       case 'topic':
         return questionsOf(t.key as TopicKey).filter((q) => data.stats[q.id] || data.flags.includes(q.id)).length - t.from;
-      case 'rule':
-        return questionsOfRule(t.key as RuleKey).reduce((n, q) => n + (data.stats[q.id] ? data.stats[q.id].c + data.stats[q.id].w : 0), 0) - t.from;
+      case 'pattern':
+        return questionsOfPattern(t.key!).reduce((n, q) => n + (data.stats[q.id] ? data.stats[q.id].c + data.stats[q.id].w : 0), 0) - t.from;
       case 'words':
         return (data.days[dayKey()]?.w ?? 0) - t.from;
       case 'paper':
@@ -143,14 +148,14 @@ export function taskText(t: PlanTask): { title: string; detail: string } {
       return { title: 'Revision', detail: `${t.target} questions that are due today` };
     case 'topic':
       return { title: TOPIC_BY_KEY[t.key as TopicKey].name, detail: `${t.target} new questions` };
-    case 'rule':
-      return { title: fullName(RULE_BY_KEY[t.key as RuleKey]), detail: `${t.target} questions on a weak rule` };
+    case 'pattern':
+      return { title: PATTERN_BY_KEY[t.key!]?.name ?? 'Weak pattern', detail: `${t.target} questions on a weak pattern` };
     case 'words':
-      return { title: WORD_LISTS.find((l) => l.key === t.key)?.name ?? 'Words', detail: `${t.target} flashcards` };
+      return { title: WORD_LISTS.find((l) => l.key === t.key)?.name ?? 'Facts', detail: `${t.target} flashcards` };
     case 'paper':
-      return { title: t.target > 1 ? 'CGL 2026 papers' : 'CGL 2026 paper', detail: t.target > 1 ? `${t.target} full papers, 15 minutes each` : 'One full paper, 15 minutes' };
+      return { title: t.target > 1 ? 'Real papers' : 'Real paper', detail: t.target > 1 ? `${t.target} full papers, 15 minutes each` : 'One full paper, 15 minutes' };
     case 'tier2':
-      return { title: TIER2_TITLE, detail: '45 questions, 40 minutes' };
+      return { title: TIER2_TITLE, detail: '30 questions, 30 minutes' };
   }
 }
 

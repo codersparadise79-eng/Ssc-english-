@@ -5,7 +5,6 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, useC, useStyles } from '../theme';
 import { Label, setLabel, setNote, toggleBookmark, toggleFlag, toggleStar, useData } from '../lib/store';
 import { SessionItem } from '../lib/session';
-import { PASSAGES } from '../data/topics';
 import { Chip, Header, Muted } from './ui';
 
 export const LABELS: { key: Label; name: string }[] = [
@@ -25,12 +24,12 @@ export function BookmarkButton({ id }: { id: string }) {
   );
 }
 
-/** Star icon that saves a word. */
+/** Star icon that saves a card. */
 export function StarButton({ id }: { id: string }) {
   const c = useC();
   const on = useData().stars.includes(id);
   return (
-    <Pressable onPress={() => toggleStar(id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={on ? 'Remove from saved words' : 'Save this word'} style={{ paddingHorizontal: 6 }}>
+    <Pressable onPress={() => toggleStar(id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={on ? 'Remove from saved cards' : 'Save this card'} style={{ paddingHorizontal: 6 }}>
       <Ionicons name={on ? 'star' : 'star-outline'} size={22} color={on ? c.warn : c.primary} />
     </Pressable>
   );
@@ -52,9 +51,10 @@ export function LabelRow({ id }: { id: string }) {
 
 const shareText = (item: SessionItem) => {
   const { question: q, options, correct } = item;
-  const plain = q.q.replace(/[[\]]/g, '*'); // bold in WhatsApp
-  const passage = q.g && PASSAGES[q.g] ? `${PASSAGES[q.g].text}\n\n` : '';
-  return `${passage}${q.i ? `${q.i}\n` : ''}${plain}\n\n${options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('\n')}\n\nAnswer: ${String.fromCharCode(65 + correct)}`;
+  const table = q.tb ? `\n\n${q.tb.map((r) => r.join('  |  ')).join('\n')}` : '';
+  const figure = q.f || q.of ? '\n\n(This question has a figure, which is not in this message.)' : '';
+  const list = item.figs ? 'Options: figures A to D' : options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('\n');
+  return `${q.q}${table}${figure}\n\n${list}\n\nAnswer: ${String.fromCharCode(65 + correct)}\n${q.e}`;
 };
 
 /** Bookmark, note, share and report, below an answered question. */
@@ -133,12 +133,12 @@ export function NoteEditor({ id, question, onClose }: { id: string; question: st
               onChangeText={setText}
               autoFocus
               multiline
-              placeholder="A rule, a trick or why you got it wrong"
+              placeholder="A trick, a rule or why you got it wrong"
               placeholderTextColor={c.muted}
               style={st.input}
               textAlignVertical="top"
             />
-            <Muted style={{ marginTop: 14 }}>{question.replace(/[[\]]/g, '')}</Muted>
+            <Muted style={{ marginTop: 14 }}>{question}</Muted>
           </ScrollView>
         </SafeAreaView>
       </SafeAreaProvider>

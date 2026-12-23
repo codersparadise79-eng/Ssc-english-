@@ -4,26 +4,24 @@ import { Colors, useStyles } from '../theme';
 import { WORD_LISTS, WordList } from '../data/words';
 import { QuizItem, QuizMode, buildQuiz, canQuiz, quizSize } from '../lib/quiz';
 import { markWord, toggleStar, useData } from '../lib/store';
-import { Button, Card, Chip, Header, Muted, OptionButton, OptionState, ProgressBar, Section, SpeakButton } from '../components/ui';
+import { Button, Card, Chip, Header, Muted, OptionButton, OptionState, ProgressBar, Section } from '../components/ui';
 import { StarButton } from '../components/tools';
-import { MY_WORDS, SAVED_WORDS, WordRow, useList } from './LearnScreen';
+import { SAVED_WORDS, WordRow, useList } from './LearnScreen';
 
 const MODES: { key: QuizMode; name: string }[] = [
   { key: 'mixed', name: 'Mixed' },
-  { key: 'meaning', name: 'Find the meaning' },
-  { key: 'word', name: 'Find the word' },
-  { key: 'hindi', name: 'Hindi to English' },
+  { key: 'meaning', name: 'Name to fact' },
+  { key: 'word', name: 'Fact to name' },
 ];
 
-/** Choose the lists, then answer. Answers count towards the flashcard steps of each word. */
+/** Choose the lists, then answer. Answers count towards the flashcard steps of each card. */
 export default function QuizScreen({ list, onBack }: { list?: WordList; onBack: () => void }) {
   const saved = useList(SAVED_WORDS);
-  const mine = useList(MY_WORDS);
   const lists = useMemo(
-    () => [saved, mine, ...WORD_LISTS.filter((l) => canQuiz(l.key))].map((l) => ({ l, n: quizSize(l.items) })).filter((x) => x.n >= 4),
-    [saved, mine],
+    () => [saved, ...WORD_LISTS.filter(canQuiz)].map((l) => ({ l, n: quizSize(l.items) })).filter((x) => x.n >= 4),
+    [saved],
   );
-  const [on, setOn] = useState<string[]>(list ? [list.key] : ['idioms', 'ows', 'phrasal']);
+  const [on, setOn] = useState<string[]>(list ? [list.key] : ['logy', 'inst', 'unit']);
   const [mode, setMode] = useState<QuizMode>('mixed');
   const [count, setCount] = useState(20);
   const [items, setItems] = useState<QuizItem[] | null>(null);
@@ -54,9 +52,9 @@ export default function QuizScreen({ list, onBack }: { list?: WordList; onBack: 
 
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Word quiz" onBack={onBack} />
+      <Header title="Fact quiz" onBack={onBack} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 0, paddingBottom: 24 }}>
-        <Section title="Words from" />
+        <Section title="Facts from" />
         <View style={wrap}>
           {lists.map(({ l, n }) => (
             <Chip key={l.key} label={l.name} count={n} on={on.includes(l.key)} onPress={() => setOn((v) => (v.includes(l.key) ? v.filter((k) => k !== l.key) : [...v, l.key]))} />
@@ -98,7 +96,7 @@ function Run({ items, onExit, onAgain }: { items: QuizItem[]; onExit: () => void
     const unsaved = wrong.filter((w) => !stars.includes(w.id));
     return (
       <View style={{ flex: 1 }}>
-        <Header title="Word quiz" onBack={onExit} />
+        <Header title="Fact quiz" onBack={onExit} />
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
           <Card style={{ alignItems: 'center' }}>
             <Text style={st.big}>
@@ -112,8 +110,8 @@ function Run({ items, onExit, onAgain }: { items: QuizItem[]; onExit: () => void
           </View>
           {wrong.length ? (
             <>
-              <Section title="Words to learn" />
-              {unsaved.length ? <Button label={unsaved.length === 1 ? 'Save this word' : `Save all ${unsaved.length} words`} kind="secondary" onPress={() => unsaved.forEach((w) => toggleStar(w.id))} /> : null}
+              <Section title="Facts to learn" />
+              {unsaved.length ? <Button label={unsaved.length === 1 ? 'Save this card' : `Save all ${unsaved.length} cards`} kind="secondary" onPress={() => unsaved.forEach((w) => toggleStar(w.id))} /> : null}
               {wrong.map((w) => (
                 <WordRow key={w.id} word={w} />
               ))}
@@ -136,7 +134,7 @@ function Run({ items, onExit, onAgain }: { items: QuizItem[]; onExit: () => void
 
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Word quiz" onBack={onExit} right={<StarButton id={item.word.id} />} />
+      <Header title="Fact quiz" onBack={onExit} right={<StarButton id={item.word.id} />} />
       <View style={{ padding: 16, paddingBottom: 0 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
           <Muted>
@@ -150,20 +148,15 @@ function Run({ items, onExit, onAgain }: { items: QuizItem[]; onExit: () => void
         <Card>
           <Muted style={{ marginBottom: 8 }}>{item.ask}</Muted>
           <Text style={[st.prompt, item.prompt.length > 40 && { fontSize: 18, lineHeight: 27, fontWeight: '600' }]}>{item.prompt}</Text>
-          {item.hint ? <Muted style={{ marginTop: 6 }}>{item.hint}</Muted> : null}
         </Card>
         {item.options.map((o, i) => (
           <OptionButton key={`${index}-${i}`} label={o} index={i} state={state(i)} onPress={answered ? undefined : () => pick(i)} />
         ))}
         {answered ? (
           <Card style={{ marginTop: 16 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={[st.word, { flexShrink: 1 }]}>{item.word.w}</Text>
-              <SpeakButton text={item.word.w} />
-            </View>
-            {item.word.h ? <Text style={st.meaning}>{item.word.h}</Text> : null}
+            <Text style={st.word}>{item.word.w}</Text>
             <Text style={st.meaning}>{item.word.m}</Text>
-            {item.word.x ? <Muted style={{ marginTop: 6, fontStyle: 'italic' }}>{item.word.x}</Muted> : null}
+            {item.word.x ? <Muted style={{ marginTop: 6 }}>{item.word.x}</Muted> : null}
           </Card>
         ) : null}
       </ScrollView>

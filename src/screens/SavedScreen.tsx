@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, useC, useStyles } from '../theme';
-import { LEVEL_LABEL, Level, QUESTION_BY_ID, Question, TOPICS, TOPIC_BY_KEY, TopicKey } from '../data/topics';
+import { LEVEL_LABEL, Level, QUESTION_BY_ID, Question, TOPICS, TOPIC_BY_KEY, TopicKey, plainText } from '../data/topics';
 import { Word, WordList } from '../data/words';
 import { Label, useData } from '../lib/store';
 import { paceMinutes } from '../lib/session';
-import { Button, Card, Chip, Header, Muted, Tap } from '../components/ui';
+import { Button, Card, Chip, Fig, Header, Muted, Tap } from '../components/ui';
 import { BookmarkButton, LABELS } from '../components/tools';
 import { SAVED_WORDS, WordActions, WordRow, useList } from './LearnScreen';
 
@@ -19,7 +19,6 @@ export default function SavedScreen({
   onQuestion,
   onCards,
   onQuiz,
-  onListen,
 }: {
   onBack: () => void;
   onPractise: (title: string, qs: Question[]) => void;
@@ -27,7 +26,6 @@ export default function SavedScreen({
   onQuestion: (q: Question) => void;
   onCards: (title: string, deck: Word[]) => void;
   onQuiz: (l: WordList) => void;
-  onListen: (l: WordList) => void;
 }) {
   const c = useC();
   const st = useStyles(make);
@@ -58,7 +56,7 @@ export default function SavedScreen({
   const Tabs = (
     <View style={st.tabs}>
       <Chip label="Questions" count={marked.length} on={tab === 'questions'} onPress={() => setTab('questions')} />
-      <Chip label="Words" count={words.items.length} on={tab === 'words'} onPress={() => setTab('words')} />
+      <Chip label="Cards" count={words.items.length} on={tab === 'words'} onPress={() => setTab('words')} />
       <Chip label="Notes" count={noted.length} on={tab === 'notes'} onPress={() => setTab('notes')} />
     </View>
   );
@@ -75,9 +73,14 @@ export default function SavedScreen({
         {note ? null : <BookmarkButton id={q.id} />}
       </View>
       <Text style={st.q} numberOfLines={3}>
-        {q.q.replace(/[[\]]/g, '')}
+        {plainText(q)}
       </Text>
-      {q.g ? null : (
+      {q.f ? (
+        <View style={st.thumb}>
+          <Fig name={q.f} width={240} height={80} />
+        </View>
+      ) : null}
+      {q.of ? null : (
         <Text style={st.opts} numberOfLines={2}>
           {q.o.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('   ')}
         </Text>
@@ -152,10 +155,10 @@ export default function SavedScreen({
           ListHeaderComponent={
             <View>
               {Tabs}
-              <WordActions list={words} onCards={onCards} onQuiz={onQuiz} onListen={onListen} />
+              <WordActions list={words} onCards={onCards} onQuiz={onQuiz} />
             </View>
           }
-          ListEmptyComponent={empty('Tap the star next to a word in the word lists, flashcards or search to save it here.')}
+          ListEmptyComponent={empty('Tap the star next to a card in the fact lists, flashcards or search to save it here.')}
           renderItem={({ item }) => <WordRow word={item} known={(data.words[item.id]?.b ?? 0) > 0} />}
         />
       ) : (
@@ -169,7 +172,7 @@ export default function SavedScreen({
               {noted.length ? <Button label={`Practise these ${noted.length}`} onPress={() => onPractise('Questions with notes', noted)} style={{ marginBottom: 14 }} /> : null}
             </View>
           }
-          ListEmptyComponent={empty('After you answer a question, tap Add note to write down a rule or a trick. All your notes are listed here.')}
+          ListEmptyComponent={empty('After you answer a question, tap Add note to write down a trick or a rule. All your notes are listed here.')}
           renderItem={({ item }) => row(item, data.notes[item.id])}
         />
       )}
@@ -193,6 +196,7 @@ const make = (c: Colors) =>
     list: { padding: 16, paddingBottom: 32 },
     cardTitle: { fontSize: 16, fontWeight: '700', color: c.text },
     q: { fontSize: 15, color: c.text, lineHeight: 22, marginTop: 4 },
+    thumb: { alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 8, padding: 6, marginTop: 8 },
     opts: { fontSize: 13.5, color: c.muted, lineHeight: 19, marginTop: 5 },
     note: { fontSize: 14.5, color: c.text, lineHeight: 21, marginTop: 8, backgroundColor: c.warnSoft, borderRadius: 8, padding: 10, overflow: 'hidden' },
   });

@@ -2,18 +2,17 @@ import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, useC, useStyles } from '../theme';
-import { ALL_WORDS } from '../data/words';
+import { NOTES, Note } from '../data/notes';
 import { DAILY_SIZE, dueQuestions, weakTopics } from '../lib/daily';
 import { dayKey, dayNumber, streak, useData } from '../lib/store';
 import { Topic } from '../data/topics';
-import { daysToExam, weakRules } from '../lib/progress';
+import { daysToExam, weakPatterns } from '../lib/progress';
 import { currentPlan, plansDone } from '../lib/plan';
-import { Rule, fullName } from '../data/rules';
-import { Button, Card, Muted, ProgressBar, Section, SpeakButton, Tap } from '../components/ui';
-import { StarButton } from '../components/tools';
+import { Pattern } from '../data/patterns';
+import { Button, Card, Muted, ProgressBar, Section, Tap } from '../components/ui';
 
-/** Lists that make a good word of the day (prepositions and roots do not). */
-const DAILY_WORDS = ALL_WORDS.filter((x) => ['idioms', 'ows', 'hindu', 'foreign'].includes(x.list.key));
+/** Every shortcut that comes with an example. */
+const TIPS = NOTES.flatMap((note) => note.rules.filter((r) => r.x.length).map((rule) => ({ note, rule })));
 
 export default function HomeScreen({
   onDaily,
@@ -21,9 +20,10 @@ export default function HomeScreen({
   onMistakes,
   onSaved,
   onSpeed,
-  onQuiz,
+  onDrill,
   onPlan,
-  onRule,
+  onPattern,
+  onNote,
   onSearch,
   onSettings,
   onTopic,
@@ -34,9 +34,10 @@ export default function HomeScreen({
   onMistakes: () => void;
   onSaved: () => void;
   onSpeed: () => void;
-  onQuiz: () => void;
+  onDrill: () => void;
   onPlan: () => void;
-  onRule: (r: Rule) => void;
+  onPattern: (p: Pattern) => void;
+  onNote: (n: Note) => void;
   onSearch: () => void;
   onSettings: () => void;
   onTopic: (t: Topic) => void;
@@ -54,13 +55,13 @@ export default function HomeScreen({
   const plan = currentPlan(data);
   const days2exam = daysToExam(data.settings.exam);
   const done = useMemo(() => (plan ? plansDone(data, plan) : 0), [data, plan]);
-  const rules = useMemo(() => weakRules(data.stats).slice(0, 3), [data.stats]);
-  const word = DAILY_WORDS.length ? DAILY_WORDS[(dayNumber() * 7919) % DAILY_WORDS.length] : null;
+  const patterns = useMemo(() => weakPatterns(data.stats).slice(0, 3), [data.stats]);
+  const tip = TIPS[(dayNumber() * 7919) % TIPS.length];
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
       <View style={st.top}>
-        <Text style={st.title}>SSC English</Text>
+        <Text style={st.title}>SSC Reasoning</Text>
         <View style={{ flexDirection: 'row', gap: 18 }}>
           <Pressable onPress={onSearch} hitSlop={10} accessibilityRole="button" accessibilityLabel="Search">
             <Ionicons name="search" size={24} color={c.primary} />
@@ -102,7 +103,7 @@ export default function HomeScreen({
       ) : (
         <Tap onPress={onPlan} style={{ marginTop: 12 }}>
           <Text style={st.cardTitle}>Make a study plan</Text>
-          <Muted style={{ marginTop: 2 }}>Enter your exam date to get a list of topics, papers and words for each day.</Muted>
+          <Muted style={{ marginTop: 2 }}>Enter your exam date to get a list of topics, papers and facts for each day.</Muted>
         </Tap>
       )}
 
@@ -134,35 +135,29 @@ export default function HomeScreen({
           <Ionicons name="flash-outline" size={20} color={c.primary} />
           <Text style={st.cardTitle}>Speed round</Text>
         </Tap>
-        <Tap onPress={onQuiz} style={st.quick}>
-          <Ionicons name="help-circle-outline" size={21} color={c.primary} />
-          <Text style={st.cardTitle}>Word quiz</Text>
+        <Tap onPress={onDrill} style={st.quick}>
+          <Ionicons name="barbell-outline" size={21} color={c.primary} />
+          <Text style={st.cardTitle}>Quick drills</Text>
         </Tap>
       </View>
 
-      {word ? (
-        <>
-          <Section title="Word of the day" />
-          <Card>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={[st.word, { flexShrink: 1 }]}>{word.word.w}</Text>
-              <SpeakButton text={word.word.w} />
-              <StarButton id={word.word.id} />
-            </View>
-            {word.word.h ? <Text style={[st.meaning, { color: c.primary }]}>{word.word.h}</Text> : null}
-            <Text style={st.meaning}>{word.word.m}</Text>
-            {word.word.x ? <Muted style={{ marginTop: 6 }}>{word.word.x}</Muted> : null}
-            <Muted style={{ marginTop: 8, fontSize: 12.5 }}>{word.list.name}</Muted>
-          </Card>
-        </>
-      ) : null}
+      <Section title="Shortcut of the day" />
+      <Tap onPress={() => onNote(tip.note)}>
+        <Text style={st.meaning}>{tip.rule.r}</Text>
+        {tip.rule.x.map((x) => (
+          <Text key={x} style={st.example}>
+            {x}
+          </Text>
+        ))}
+        <Muted style={{ marginTop: 8, fontSize: 12.5 }}>{tip.note.title}</Muted>
+      </Tap>
 
-      {weak.length || rules.length ? (
+      {weak.length || patterns.length ? (
         <>
           <Section title="Work on these" />
           {[
             ...weak.map((w) => ({ key: w.topic.key as string, name: w.topic.name, acc: w.acc, open: () => onTopic(w.topic) })),
-            ...rules.map((r) => ({ key: `rule-${r.rule.key}`, name: `Rule: ${fullName(r.rule)}`, acc: r.right / r.total, open: () => onRule(r.rule) })),
+            ...patterns.map((r) => ({ key: `pattern-${r.pattern.key}`, name: r.pattern.name, acc: r.right / r.total, open: () => onPattern(r.pattern) })),
           ].map((w) => (
             <Tap key={w.key} onPress={w.open} style={st.weak}>
               <Text style={[st.cardTitle, { flex: 1 }]}>{w.name}</Text>
@@ -190,7 +185,7 @@ const make = (c: Colors) =>
     tileNum: { fontSize: 22, fontWeight: '800' },
     tileLabel: { fontSize: 13, color: c.muted, marginTop: 2 },
     cardTitle: { fontSize: 15.5, fontWeight: '700', color: c.text },
-    word: { fontSize: 20, fontWeight: '800', color: c.text },
-    meaning: { fontSize: 16, color: c.text, lineHeight: 23, marginTop: 4 },
+    meaning: { fontSize: 15.5, color: c.text, lineHeight: 23, fontWeight: '600' },
+    example: { fontSize: 15, color: c.primary, lineHeight: 22, marginTop: 7 },
     weak: { marginBottom: 8, flexDirection: 'row', alignItems: 'center', paddingVertical: 13 },
   });

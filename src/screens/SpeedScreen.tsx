@@ -4,18 +4,19 @@ import { Colors, useC, useStyles } from '../theme';
 import { ALL_QUESTIONS, TopicKey } from '../data/topics';
 import { SessionItem, prepare, shuffle } from '../lib/session';
 import { recordAnswers, saveSpeed, useData } from '../lib/store';
-import { Button, Card, Chip, Header, Muted, OptionButton, OptionState, ProgressBar, QuestionBlock, Section, Stat } from '../components/ui';
+import { Button, Card, Chip, Header, Muted, OptionState, Options, ProgressBar, QuestionBlock, Section, Stat } from '../components/ui';
 
 /** Topics that can be answered quickly. */
 const TOPICS: { name: string; keys: TopicKey[] }[] = [
-  { name: 'Vocabulary mix', keys: ['synonyms', 'antonyms', 'one_word', 'idioms', 'phrasal_verbs'] },
-  { name: 'Synonyms & antonyms', keys: ['synonyms', 'antonyms'] },
-  { name: 'One word', keys: ['one_word'] },
-  { name: 'Idioms', keys: ['idioms'] },
-  { name: 'Spelling', keys: ['spelling'] },
-  { name: 'Fill in the blanks', keys: ['fill_blanks'] },
+  { name: 'Mixed', keys: ['ana_word', 'ana_num', 'ana_let', 'odd_word', 'odd_num', 'odd_let', 'ser_num', 'ser_let', 'cod_let', 'mat'] },
+  { name: 'Analogy', keys: ['ana_word', 'ana_num', 'ana_let'] },
+  { name: 'Odd one out', keys: ['odd_word', 'odd_num', 'odd_let'] },
+  { name: 'Series', keys: ['ser_num', 'ser_let'] },
+  { name: 'Coding', keys: ['cod_let', 'cod_num'] },
+  { name: 'Signs', keys: ['mat'] },
+  { name: 'Mirror images', keys: ['mir'] },
 ];
-const TIMES = [60, 180, 300];
+const TIMES = [180, 300, 600];
 
 type Done = { items: SessionItem[]; picked: number[] };
 
@@ -25,23 +26,23 @@ export default function SpeedScreen({ onBack, onReview }: { onBack: () => void; 
   const st = useStyles(make);
   const data = useData();
   const [kind, setKind] = useState(0);
-  const [seconds, setSeconds] = useState(60);
+  const [seconds, setSeconds] = useState(180);
   const [items, setItems] = useState<SessionItem[] | null>(null);
   const [result, setResult] = useState<(Done & { best: boolean }) | null>(null);
 
   const start = () => {
     const flags = new Set(data.flags);
     const keys = new Set(TOPICS[kind].keys);
-    // Short questions only: long ones are about reading speed, not about the word
-    const pool = ALL_QUESTIONS.filter((q) => keys.has(q.topic) && !q.g && !flags.has(q.id) && q.q.length < 160);
+    // Short questions only: long ones are about reading speed. Easy and medium, so that a round keeps moving
+    const pool = ALL_QUESTIONS.filter((q) => keys.has(q.topic) && !flags.has(q.id) && q.q.length < 260 && q.d < 3);
     setResult(null);
-    setItems(shuffle(pool).slice(0, seconds).map(prepare));
+    setItems(shuffle(pool).slice(0, seconds / 3).map(prepare));
   };
 
   const finish = (d: Done) => {
     const score = d.picked.filter((p, i) => p === d.items[i].correct).length;
     setItems(null);
-    setResult({ ...d, best: saveSpeed(seconds, score) });
+    setResult({ ...d, best: saveSpeed(String(seconds), score) });
   };
 
   if (items) return <Run items={items} seconds={seconds} onDone={finish} onExit={() => setItems(null)} />;
@@ -149,9 +150,7 @@ function Run({ items, seconds, onDone, onExit }: { items: SessionItem[]; seconds
         <Card>
           <QuestionBlock item={item} showTopic />
         </Card>
-        {item.options.map((o, i) => (
-          <OptionButton key={i} label={o} index={i} state={state(i)} onPress={choice === null ? () => pick(i) : undefined} />
-        ))}
+        <Options item={item} state={state} onPress={choice === null ? pick : undefined} />
       </ScrollView>
       <View style={st.footer}>
         <Button label="Stop" kind="secondary" onPress={stop} />

@@ -1,126 +1,103 @@
-/** pyq = SSC exam question; oth = bank / defence / railway exam question; set = from a practice book; own = written for this app. */
-export type SourceKind = 'pyq' | 'oth' | 'set' | 'own';
+/** pyq = SSC exam question; set = from a book, exam not given; own = made for this app. */
+export type SourceKind = 'pyq' | 'set' | 'own';
 
-export type RawQuestion = {
+export type Question = {
   id: string;
+  topic: TopicKey;
   d: number; // difficulty 1 easy, 2 medium, 3 hard
   q: string;
+  /** Text options. Empty strings when the options are figures. */
   o: string[];
   a: number;
   e: string;
+  /** Exam, date and shift. */
   src?: string;
-  k?: string;
-  /** Question-specific instruction. '' means the question text already says what to do. */
-  i?: string;
-  /** Passage or cloze group this question belongs to. */
-  g?: string;
-  /** Topic key, in files that hold several topics. */
-  t?: string;
+  kind: SourceKind;
+  /** Question figure and option figures: names in figs.ts. */
+  f?: string;
+  of?: string[];
+  /** Table of numbers or letters below the question. */
+  tb?: string[][];
+  /** The options must stay in their own order. */
+  n?: number;
 };
 
-export type Question = RawQuestion & { topic: TopicKey; kind: SourceKind };
-
-export type Passage = { id: string; t: string; text: string; src: string; k: string; ty?: string };
+type RawQuestion = Omit<Question, 'topic' | 'kind'> & { t: string; k: string };
 
 export type TopicKey =
-  | 'error_spotting'
-  | 'fill_blanks'
-  | 'sentence_improvement'
-  | 'voice'
-  | 'narration'
-  | 'para_jumbles'
-  | 'grammar_basics'
-  | 'synonyms'
-  | 'antonyms'
-  | 'idioms'
-  | 'one_word'
-  | 'phrasal_verbs'
-  | 'homonyms'
-  | 'spelling'
-  | 'cloze'
-  | 'passage';
+  | 'ana_word' | 'ana_num' | 'ana_let' | 'odd_word' | 'odd_num' | 'odd_let'
+  | 'ser_num' | 'ser_let' | 'ser_blank' | 'cod_let' | 'cod_num' | 'cod_word'
+  | 'mat' | 'mis' | 'ari' | 'age' | 'cal'
+  | 'syl' | 'sta' | 'ine' | 'ven' | 'sju' | 'eli'
+  | 'blo' | 'dir' | 'sit' | 'ran'
+  | 'log' | 'dic' | 'wor' | 'adr'
+  | 'fse' | 'fco' | 'emb' | 'cou' | 'mir' | 'pap' | 'dcu' | 'mtx';
 
-export type Group = 'Grammar' | 'Vocabulary' | 'Reading';
+export type Group = 'Analogy and odd one out' | 'Series and coding' | 'Maths-based' | 'Logic' | 'People and places' | 'Words' | 'Figures';
 
-export type Topic = {
-  key: TopicKey;
-  name: string;
-  group: Group;
-  instruction: string;
-  /** Own and older questions may be shown with options in random order (false where order matters). */
-  shuffleOptions: boolean;
-};
+export type Topic = { key: TopicKey; name: string; group: Group };
 
-const T = (key: TopicKey, name: string, group: Group, shuffleOptions: boolean, instruction: string): Topic => ({
-  key,
-  name,
-  group,
-  shuffleOptions,
-  instruction,
-});
+const T = (key: TopicKey, name: string, group: Group): Topic => ({ key, name, group });
 
 export const TOPICS: Topic[] = [
-  T('error_spotting', 'Spotting Errors', 'Grammar', false, 'Identify the part of the sentence that contains an error. If there is no error, select "No error".'),
-  T('fill_blanks', 'Fill in the Blanks', 'Grammar', true, 'Select the most appropriate option to fill in the blank(s).'),
-  T('sentence_improvement', 'Sentence Improvement', 'Grammar', false, 'Select the option that best replaces the highlighted part. If no change is needed, select "No improvement".'),
-  T('voice', 'Active & Passive Voice', 'Grammar', true, 'Select the option that correctly expresses the sentence in the other voice.'),
-  T('narration', 'Direct & Indirect Speech', 'Grammar', true, 'Select the option that correctly converts the sentence into the other form of speech.'),
-  T('para_jumbles', 'Para Jumbles', 'Grammar', true, 'Arrange the sentences in the correct order to form a meaningful paragraph.'),
-  T('grammar_basics', 'Parts of Speech & Clauses', 'Grammar', false, 'Choose the correct option.'),
-  T('synonyms', 'Synonyms', 'Vocabulary', true, 'Select the word most similar in meaning to the given word.'),
-  T('antonyms', 'Antonyms', 'Vocabulary', true, 'Select the word most opposite in meaning to the given word.'),
-  T('idioms', 'Idioms & Phrases', 'Vocabulary', true, 'Select the option that best expresses the meaning of the idiom or phrase.'),
-  T('one_word', 'One Word Substitution', 'Vocabulary', true, 'Select the word that can be substituted for the given group of words.'),
-  T('phrasal_verbs', 'Phrasal Verbs', 'Vocabulary', true, 'Select the most appropriate phrasal verb.'),
-  T('homonyms', 'Homonyms & Homophones', 'Vocabulary', false, 'Choose the correct option.'),
-  T('spelling', 'Spelling', 'Vocabulary', true, 'Select the correctly spelt word.'),
-  T('cloze', 'Cloze Test', 'Reading', false, 'Read the passage and choose the best option for each blank.'),
-  T('passage', 'Reading Comprehension', 'Reading', false, 'Read the passage and answer the question.'),
+  T('ana_word', 'Word Analogy', 'Analogy and odd one out'),
+  T('ana_num', 'Number Analogy', 'Analogy and odd one out'),
+  T('ana_let', 'Letter Analogy', 'Analogy and odd one out'),
+  T('odd_word', 'Odd One Out: Words', 'Analogy and odd one out'),
+  T('odd_num', 'Odd One Out: Numbers', 'Analogy and odd one out'),
+  T('odd_let', 'Odd One Out: Letters', 'Analogy and odd one out'),
+  T('ser_num', 'Number Series', 'Series and coding'),
+  T('ser_let', 'Letter Series', 'Series and coding'),
+  T('ser_blank', 'Fill the Series', 'Series and coding'),
+  T('cod_let', 'Letter Coding', 'Series and coding'),
+  T('cod_num', 'Number Coding', 'Series and coding'),
+  T('cod_word', 'Sentence Coding', 'Series and coding'),
+  T('mat', 'Mathematical Operations', 'Maths-based'),
+  T('mis', 'Missing Number', 'Maths-based'),
+  T('ari', 'Arithmetic Reasoning', 'Maths-based'),
+  T('age', 'Ages', 'Maths-based'),
+  T('cal', 'Calendar and Clock', 'Maths-based'),
+  T('syl', 'Syllogism', 'Logic'),
+  T('sta', 'Statement and Conclusion', 'Logic'),
+  T('ine', 'Inequality', 'Logic'),
+  T('ven', 'Venn Diagram', 'Logic'),
+  T('sju', 'Situation Judgement', 'Logic'),
+  T('eli', 'Eligibility', 'Logic'),
+  T('blo', 'Blood Relations', 'People and places'),
+  T('dir', 'Direction and Distance', 'People and places'),
+  T('sit', 'Sitting Arrangement and Puzzles', 'People and places'),
+  T('ran', 'Order, Ranking and Dates', 'People and places'),
+  T('log', 'Logical Order of Words', 'Words'),
+  T('dic', 'Dictionary Order', 'Words'),
+  T('wor', 'Word Formation', 'Words'),
+  T('adr', 'Address Matching', 'Words'),
+  T('fse', 'Figure Series and Analogy', 'Figures'),
+  T('fco', 'Figure Completion', 'Figures'),
+  T('emb', 'Hidden Figures', 'Figures'),
+  T('cou', 'Counting Figures', 'Figures'),
+  T('mir', 'Mirror and Water Images', 'Figures'),
+  T('pap', 'Paper Folding and Cutting', 'Figures'),
+  T('dcu', 'Cube and Dice', 'Figures'),
+  T('mtx', 'Matrix', 'Figures'),
 ];
 
-export const GROUPS: Group[] = ['Grammar', 'Vocabulary', 'Reading'];
+export const GROUPS: Group[] = ['Analogy and odd one out', 'Series and coding', 'Maths-based', 'Logic', 'People and places', 'Words', 'Figures'];
 
 export const TOPIC_BY_KEY = Object.fromEntries(TOPICS.map((t) => [t.key, t])) as Record<TopicKey, Topic>;
 
-const load = (list: unknown, topic?: TopicKey): Question[] =>
-  (list as RawQuestion[]).map((q) => ({
-    ...q,
-    topic: topic ?? (q.t as TopicKey),
-    kind: (q.k as SourceKind) ?? 'own',
-  }));
+const load = (list: unknown): Question[] =>
+  (list as RawQuestion[]).map(({ t, k, ...q }) => ({ ...q, topic: t as TopicKey, kind: k as SourceKind }));
 
 // The files are loaded with require() so TypeScript does not try to infer a type for thousands of literals.
 export const ALL_QUESTIONS: Question[] = [
-  // Version 1: questions written for the app
-  ...load(require('./questions/error_spotting.json'), 'error_spotting'),
-  ...load(require('./questions/fill_blanks.json'), 'fill_blanks'),
-  ...load(require('./questions/sentence_improvement.json'), 'sentence_improvement'),
-  ...load(require('./questions/voice.json'), 'voice'),
-  ...load(require('./questions/narration.json'), 'narration'),
-  ...load(require('./questions/para_jumbles.json'), 'para_jumbles'),
-  ...load(require('./questions/synonyms.json'), 'synonyms'),
-  ...load(require('./questions/antonyms.json'), 'antonyms'),
-  ...load(require('./questions/idioms.json'), 'idioms'),
-  ...load(require('./questions/one_word.json'), 'one_word'),
-  ...load(require('./questions/spelling.json'), 'spelling'),
-  // Version 1: from the first three PDFs
-  ...load(require('./pyq/error_spotting.json'), 'error_spotting'),
-  ...load(require('./pyq/fill_blanks.json'), 'fill_blanks'),
-  ...load(require('./pyq/sentence_improvement.json'), 'sentence_improvement'),
-  ...load(require('./pyq/voice.json'), 'voice'),
-  ...load(require('./pyq/narration.json'), 'narration'),
-  ...load(require('./pyq/para_jumbles.json'), 'para_jumbles'),
-  ...load(require('./pyq/spelling.json'), 'spelling'),
-  // Version 2: each file holds several topics
-  ...load(require('./v2/cgl2026.json')),
-  ...load(require('./v2/comprehension.json')),
-  ...load(require('./v2/vocab.json')),
-  ...load(require('./v2/perfection.json')),
+  ...load(require('./q/analogy.json')),
+  ...load(require('./q/series.json')),
+  ...load(require('./q/maths.json')),
+  ...load(require('./q/logic.json')),
+  ...load(require('./q/people.json')),
+  ...load(require('./q/words.json')),
+  ...load(require('./q/figures.json')),
 ];
-
-export const PASSAGES: Record<string, Passage> = Object.fromEntries(
-  (require('./v2/passages.json') as Passage[]).map((p) => [p.id, p]),
-);
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.id, q]));
 
@@ -132,46 +109,30 @@ export const questionsOf = (key: TopicKey) => BY_TOPIC[key];
 
 // ---- Filters
 export type Level = 0 | 1 | 2 | 3; // 0 = all
-export type SourceFilter = 'all' | SourceKind;
+export type SourceFilter = 'all' | 'CGL' | 'CHSL' | 'CPO' | 'MTS' | 'app';
 
 export const LEVEL_LABEL: Record<Level, string> = { 0: 'All', 1: 'Easy', 2: 'Medium', 3: 'Hard' };
+export const SOURCES: SourceFilter[] = ['all', 'CGL', 'CHSL', 'CPO', 'MTS', 'app'];
 export const SOURCE_LABEL: Record<SourceFilter, string> = {
   all: 'All',
-  pyq: 'SSC PYQs',
-  oth: 'Other exams',
-  set: 'Book practice',
-  own: 'App practice',
+  CGL: 'SSC CGL',
+  CHSL: 'SSC CHSL',
+  CPO: 'SSC CPO',
+  MTS: 'SSC MTS',
+  app: 'App practice',
 };
 
+export const fromSource = (q: Question, s: SourceFilter) =>
+  s === 'all' || (s === 'app' ? q.kind === 'own' : q.kind === 'pyq' && !!q.src?.includes(`SSC ${s} `));
+
 export function applyFilters(qs: Question[], level: Level, source: SourceFilter) {
-  return qs.filter((q) => (level === 0 || q.d === level) && (source === 'all' || q.kind === source));
+  return qs.filter((q) => (level === 0 || q.d === level) && fromSource(q, source));
 }
 
-// ---- Real papers: every CGL 2026 shift is a complete set of 25 questions
-export type Paper = { key: string; date: string; shift: number; ids: string[] };
+/** The question in one line of plain text, for lists. */
+export const plainText = (q: Question) => q.q.replace(/\s*\n\s*/g, ' ');
 
-const ORDER: TopicKey[] = [
-  'synonyms', 'antonyms', 'one_word', 'idioms', 'phrasal_verbs', 'homonyms', 'spelling', 'fill_blanks',
-  'error_spotting', 'sentence_improvement', 'grammar_basics', 'voice', 'narration', 'para_jumbles', 'cloze', 'passage',
-];
-
-export const PAPERS: Paper[] = (() => {
-  const m = new Map<string, Question[]>();
-  for (const q of ALL_QUESTIONS) {
-    if (!q.id.startsWith('c26-') || !q.src) continue;
-    const list = m.get(q.src);
-    if (list) list.push(q);
-    else m.set(q.src, [q]);
-  }
-  return [...m.entries()]
-    .map(([key, qs]) => {
-      const p = /(\d\d)\/(\d\d)\/(\d\d) Shift (\d)/.exec(key)!;
-      return {
-        key,
-        date: `20${p[3]}-${p[2]}-${p[1]}`,
-        shift: Number(p[4]),
-        ids: qs.sort((a, b) => ORDER.indexOf(a.topic) - ORDER.indexOf(b.topic)).map((q) => q.id),
-      };
-    })
-    .sort((a, b) => a.date.localeCompare(b.date) || a.shift - b.shift);
-})();
+// ---- Real papers: the reasoning section of one shift
+export type Paper = { key: string; exam: string; date: string; shift: number; ids: string[] };
+export const PAPERS: Paper[] = require('./papers.json');
+export const EXAMS = [...new Set(PAPERS.map((p) => p.exam))];
