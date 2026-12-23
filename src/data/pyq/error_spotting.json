@@ -227,10 +227,10 @@
  {
   "id": "pin-er-18",
   "d": 3,
-  "q": "The profound implications of the burgeoning quantum theories / , a field still largely inscrutable to the uninitiated, remains a contentious subject / amongst the most eminent physicists / engaging in spirited academic discourse.",
+  "q": "The profound implications of the burgeoning quantum theories, / a field still largely inscrutable to the uninitiated, remains a contentious subject / amongst the most eminent physicists / engaging in spirited academic discourse.",
   "o": [
-   "The profound implications of the burgeoning quantum theories",
-   ", a field still largely inscrutable to the uninitiated, remains a contentious subject",
+   "The profound implications of the burgeoning quantum theories,",
+   "a field still largely inscrutable to the uninitiated, remains a contentious subject",
    "amongst the most eminent physicists",
    "engaging in spirited academic discourse."
   ],
@@ -242,10 +242,10 @@
  {
   "id": "pin-er-19",
   "d": 3,
-  "q": "The profound impact of digital technology on societal norms / , a phenomenon universally acknowledged by sociologists / are increasingly becoming a topic / of interdisciplinary academic debate.",
+  "q": "The profound impact of digital technology on societal norms, / a phenomenon universally acknowledged by sociologists, / are increasingly becoming a topic / of interdisciplinary academic debate.",
   "o": [
-   "The profound impact of digital technology on societal norms",
-   ", a phenomenon universally acknowledged by sociologists,",
+   "The profound impact of digital technology on societal norms,",
+   "a phenomenon universally acknowledged by sociologists,",
    "are increasingly becoming a topic",
    "of interdisciplinary academic debate."
   ],

@@ -1,10 +1,12 @@
-import { Question, TOPIC_BY_KEY } from '../data/topics';
+import { Question, QUESTION_BY_ID, TOPIC_BY_KEY } from '../data/topics';
 
 /** A question prepared for display: options possibly shuffled, with the correct index remapped. */
 export type SessionItem = {
   question: Question;
   options: string[];
   correct: number;
+  /** Original option index at each position, so a saved session can be restored exactly. */
+  order: number[];
 };
 
 export function shuffle<T>(arr: T[]): T[] {
@@ -16,41 +18,67 @@ export function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+/** Explanations in book and exam questions refer to options by letter, so only the older questions are shuffled. */
+const canShuffle = (q: Question) => q.i === undefined && TOPIC_BY_KEY[q.topic].shuffleOptions;
+
+export function withOrder(question: Question, order: number[]): SessionItem {
+  return { question, options: order.map((i) => question.o[i]), correct: order.indexOf(question.a), order };
+}
+
 export function prepare(question: Question): SessionItem {
-  const topic = TOPIC_BY_KEY[question.topic];
-  if (!topic.shuffleOptions) {
-    return { question, options: question.o, correct: question.a };
+  const natural = question.o.map((_, i) => i);
+  return withOrder(question, canShuffle(question) ? shuffle(natural) : natural);
+}
+
+/** Shuffles questions but keeps the questions of one passage together and in their original order. */
+export function shuffleKeepingGroups(questions: Question[]): Question[] {
+  const units = new Map<string, Question[]>();
+  for (const q of questions) {
+    const key = q.g ?? q.id;
+    const u = units.get(key);
+    if (u) u.push(q);
+    else units.set(key, [q]);
   }
-  const order = shuffle(question.o.map((_, i) => i));
-  return {
-    question,
-    options: order.map((i) => question.o[i]),
-    correct: order.indexOf(question.a),
-  };
+  return shuffle([...units.values()]).flat();
 }
 
 export function buildSession(questions: Question[], limit?: number): SessionItem[] {
-  const picked = shuffle(questions);
-  return (limit ? picked.slice(0, limit) : picked).map(prepare);
+  const all = shuffleKeepingGroups(questions);
+  return (limit ? all.slice(0, limit) : all).map(prepare);
 }
 
-/** Pick questions spread evenly across topics, as in a sectional mock test. */
+/** Picks questions spread evenly across topics. Passage questions come as whole sets of up to five. */
 export function buildMixed(pool: Question[], count: number): SessionItem[] {
+  const single = pool.filter((q) => !q.g);
+  const grouped = new Map<string, Question[]>();
+  for (const q of pool) {
+    if (!q.g) continue;
+    const g = grouped.get(q.g);
+    if (g) g.push(q);
+    else grouped.set(q.g, [q]);
+  }
+  const picked: Question[] = [];
+  // One passage or cloze set in every 25 questions, if there are any
+  const sets = shuffle([...grouped.values()].filter((g) => g.length >= 3));
+  const wantSets = single.length ? Math.floor(count / 25) : Math.ceil(count / 5);
+  const setQs = sets.slice(0, wantSets).flatMap((g) => g.slice(0, 5)).slice(0, count);
+
   const byTopic = new Map<string, Question[]>();
-  for (const q of shuffle(pool)) {
-    const list = byTopic.get(q.topic) ?? [];
-    list.push(q);
-    byTopic.set(q.topic, list);
+  for (const q of shuffle(single)) {
+    const l = byTopic.get(q.topic);
+    if (l) l.push(q);
+    else byTopic.set(q.topic, [q]);
   }
   const lists = shuffle([...byTopic.values()]);
-  const picked: Question[] = [];
-  let round = 0;
-  while (picked.length < count && lists.some((l) => l.length > round)) {
+  for (let round = 0; picked.length < count - setQs.length && lists.some((l) => l.length > round); round++) {
     for (const l of lists) {
-      if (picked.length >= count) break;
+      if (picked.length >= count - setQs.length) break;
       if (l[round]) picked.push(l[round]);
     }
-    round++;
   }
-  return shuffle(picked).map(prepare);
+  return [...shuffle(picked), ...setQs].map(prepare);
+}
+
+export function itemsFromIds(ids: string[]): SessionItem[] {
+  return ids.map((id) => QUESTION_BY_ID[id]).filter(Boolean).map((q) => withOrder(q, q.o.map((_, i) => i)));
 }

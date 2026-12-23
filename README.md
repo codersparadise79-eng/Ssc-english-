@@ -1,15 +1,18 @@
 # SSC English
 
-A personal Android app for SSC CGL English grammar practice. Works fully offline.
+A personal Android app for SSC CGL English practice. Works fully offline.
 
-## Features
+**Keep this repository private.** It contains questions taken from books bought for personal study.
 
-- **1,019 questions in 11 topics.** Grammar: spotting errors, fill in the blanks, sentence improvement, active/passive voice, direct/indirect speech, para jumbles. Vocabulary: synonyms, antonyms, idioms & phrases, one word substitution, spelling.
-- **Easy / Medium / Hard** filter in every topic, plus a source filter: SSC PYQs, 2025 topic-wise sets, or practice questions.
-- **Exam tags:** 179 SSC previous-year questions show the exam and date they appeared in (CGL, CHSL, CPO, MTS, Stenographer, Selection Post).
-- **Practice mode:** instant feedback with an explanation of the rule; all, quick 10, only new, or only your mistakes.
-- **Mock test:** 25 mixed questions (Mixed / Easy / Medium / Hard), 15-minute timer, +2 / −0.5 marking, question palette, review of wrong and skipped answers.
-- **Progress:** accuracy per topic (weakest first), mistakes to revise, bookmarks, test history.
+## What is in it
+
+- **5,364 questions in 16 topics**, each with an explanation and an Easy / Medium / Hard level.
+- **Daily practice:** 20 questions chosen from what is due for revision, your weakest topics and new questions. Daily goal and streak.
+- **Spaced revision:** a question comes back after 1, 3, 7, 16 and 35 days. A wrong answer starts it again.
+- **Tests:** all 53 CGL 2026 Tier 1 papers (25 questions each), mixed mock tests and a custom test. +2 / -0.5 marking, timer, resume, time per topic.
+- **Learn:** 2,974 words and phrases in 9 lists with flashcards, plus short grammar notes.
+- **Search** across questions and words, bookmarks, mistakes list, report a wrong question.
+- **Settings:** dark mode, text size, daily goal, backup and restore. Words can be read aloud.
 
 ## Getting the APK
 
@@ -23,32 +26,30 @@ Newer builds install over the old one and keep your progress.
 
 ## Where the questions come from
 
-- `src/data/questions/` — practice questions written for this app.
-- `src/data/pyq/` — questions taken from the SSC PYQ bank in *Pinnacle Zero to Hero in 60 Days* (tagged with exam and date) and from the CGL 2025 / CHSL 2025 topic-wise compilations. Each one was checked by hand: broken, duplicate or ambiguous questions were removed, wrong answer keys were corrected, and every explanation was rewritten.
+| Folder | Source |
+| --- | --- |
+| `src/data/questions/` | Written for this app |
+| `src/data/pyq/` | Pinnacle Zero to Hero, CGL 2025 and CHSL 2025 topic-wise sets |
+| `src/data/v2/cgl2026.json` | CGL 2026 Tier 1 chapter-wise (all 53 shifts) |
+| `src/data/v2/comprehension.json` | Pinnacle English Comprehension, 2nd edition |
+| `src/data/v2/vocab.json` | Vocab Prodigy: synonyms, practice sets, spelling, one-word substitution |
+| `src/data/v2/perfection.json` | Perfection: only the questions that could be read reliably from the scan |
+| `src/data/v2/words.json` | Vocab Prodigy word lists |
 
-Fields `src` (where it appeared) and `k` (`pyq` or `set`) are optional; questions without them show as practice questions.
+Printed answers that were wrong were corrected; the explanation says so. In the one-word exam questions from Vocab Prodigy the book gives only the phrase and the exam, so the options were written for this app.
 
-## Adding questions
+Some word meanings in explanations come from WordNet 3.1, Copyright Princeton University, used under the WordNet licence.
 
-Add to `src/data/questions/<topic>.json`. Each entry:
+## Question format
 
 ```json
-{
-  "id": "fb-21",
-  "d": 2,
-  "q": "She is fond ___ music.",
-  "o": ["of", "for", "with", "about"],
-  "a": 0,
-  "e": "The correct phrase is 'fond of'."
-}
+{ "id": "fb-21", "d": 2, "q": "She is fond ___ music.", "o": ["of", "for", "with", "about"], "a": 0, "e": "The correct phrase is 'fond of'." }
 ```
 
-- `id`: unique, topic prefix + number
-- `d`: difficulty 1–3
-- `q`: question text. In sentence improvement, wrap the part to replace in `[square brackets]`.
-- `o`: exactly four options (`"No error"` / `"No improvement"` last where used)
-- `a`: index of the correct option (0–3)
-- `e`: explanation
+- `id` unique, and never changed later (progress is stored against it); `d` difficulty 1-3; `a` index of the correct option; `e` explanation
+- `t` topic key (files in `v2/` only); `src` where it appeared; `k` kind: `pyq` (SSC exam), `oth` (other exam), `set` (book practice), `own`
+- `i` instruction shown above the question; when present, options keep their order. `g` passage id from `passages.json`
+- `[square brackets]` in `q` highlight a word or phrase
 
 Run `node scripts/check-questions.mjs` before pushing.
 
