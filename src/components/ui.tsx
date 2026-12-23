@@ -4,6 +4,7 @@ import * as Speech from 'expo-speech';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, useC, useStyles } from '../theme';
 import { PASSAGES, TOPIC_BY_KEY } from '../data/topics';
+import { fullName, ruleOf } from '../data/rules';
 import { SessionItem } from '../lib/session';
 import { useData } from '../lib/store';
 
@@ -313,6 +314,7 @@ export function Explanation({ item, result }: { item: SessionItem; result: 'corr
       : result === 'wrong'
         ? [c.bad, c.badSoft, 'Incorrect']
         : [c.warn, c.warnSoft, 'Not answered'];
+  const rule = ruleOf(item.question.id);
   return (
     <View style={[s.explain, { backgroundColor: bg, borderColor: fg }]}>
       <Text style={[s.explainTitle, { color: fg }]}>
@@ -321,6 +323,7 @@ export function Explanation({ item, result }: { item: SessionItem; result: 'corr
       <Text style={{ fontSize: 15 * f, lineHeight: 23 * f, color: c.text }} selectable>
         {item.question.e || `The correct answer is "${item.options[item.correct]}".`}
       </Text>
+      {rule ? <Text style={s.rule}>Grammar rule: {fullName(rule)}</Text> : null}
     </View>
   );
 }
@@ -361,6 +364,7 @@ const make = (c: Colors) =>
     optionMarkText: { fontSize: 13, fontWeight: '700' },
     explain: { marginTop: 16, borderRadius: 12, borderWidth: 1, padding: 14 },
     explainTitle: { fontWeight: '800', marginBottom: 6, fontSize: 15 },
+    rule: { marginTop: 10, fontSize: 13.5, fontWeight: '700', color: c.muted },
     passage: { backgroundColor: c.card, borderRadius: 14, borderWidth: 1, borderColor: c.border, marginBottom: 12, overflow: 'hidden' },
     passageHead: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 12 },
     passageTitle: { fontSize: 14, fontWeight: '800', color: c.text },

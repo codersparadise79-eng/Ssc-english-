@@ -62,3 +62,5 @@ export function useStyles<T>(make: (c: Colors) => T): T {
 }
 
 export const MOCK = { questions: 25, minutes: 15, plus: 2, minus: 0.5 };
+/** English in SSC CGL Tier 2, Paper I, Section II: 135 marks. */
+export const TIER2 = { questions: 45, minutes: 40, plus: 3, minus: 1 };

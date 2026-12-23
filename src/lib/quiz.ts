@@ -2,7 +2,7 @@ import { WORD_LISTS, Word, WORD_BY_ID } from '../data/words';
 import { WRONG_PREPOSITIONS } from '../data/prepositions';
 import { shuffle } from './session';
 
-export type QuizMode = 'meaning' | 'word' | 'mixed';
+export type QuizMode = 'meaning' | 'word' | 'mixed' | 'hindi';
 export type QuizItem = { word: Word; ask: string; prompt: string; hint?: string; options: string[]; correct: number };
 
 const STOP = new Set(
@@ -89,19 +89,20 @@ export function buildQuiz(items: Word[], count: number, mode: QuizMode): QuizIte
     const e = byId.get(w.id);
     if (!e || listKey === 'confuse') continue;
     const pool = shuffle(listEntries(listKey ?? 'hindu'));
+    const fromHindi = mode === 'hindi' && !!w.h;
     const wrong: Entry[] = [];
     for (const x of pool) {
       if (wrong.length === 3) break;
-      if (x.w.id === w.id || overlap(x.key, e.key) || wrong.some((y) => overlap(y.key, x.key))) continue;
+      if (x.w.id === w.id || x.w.h === w.h || overlap(x.key, e.key) || wrong.some((y) => overlap(y.key, x.key))) continue;
       wrong.push(x);
     }
     if (wrong.length < 3) continue;
-    const askWord = mode === 'word' || (mode === 'mixed' && Math.random() < 0.5);
+    const askWord = fromHindi || mode === 'word' || mode === 'hindi' || (mode === 'mixed' && Math.random() < 0.5);
     const all = shuffle([e, ...wrong]);
     out.push({
       word: w,
       ask: askWord ? 'Which word or phrase means this?' : 'What does this mean?',
-      prompt: askWord ? e.m : w.w,
+      prompt: fromHindi ? w.h! : askWord ? e.m : w.w,
       options: all.map((x) => (askWord ? x.w.w : x.m)),
       correct: all.indexOf(e),
     });

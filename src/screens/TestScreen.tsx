@@ -5,7 +5,7 @@ import { SessionItem } from '../lib/session';
 import { LiveTest, saveLive, toggleBookmark, useData } from '../lib/store';
 import { Button, Card, Header, Muted, OptionButton, PassageCard, QuestionBlock } from '../components/ui';
 
-export type TestConfig = { title: string; paper?: string; minutes: number; minus: number; items: SessionItem[]; resume?: LiveTest; /** Retake uses the same questions. */ same?: boolean };
+export type TestConfig = { title: string; paper?: string; minutes: number; minus: number; plus?: number; items: SessionItem[]; resume?: LiveTest; /** Retake uses the same questions. */ same?: boolean };
 export type TestOutcome = { answers: (number | null)[]; seconds: number; times: number[] };
 
 export default function TestScreen({
@@ -52,6 +52,7 @@ export default function TestScreen({
       paper: config.paper,
       minutes,
       minus: config.minus,
+      plus: config.plus,
       items: items.map((it) => ({ id: it.question.id, order: it.order })),
       answers,
       marked,

@@ -28,10 +28,12 @@ export default function LearnScreen({
   onList,
   onNote,
   onQuiz,
+  onListen,
 }: {
   onList: (l: WordList) => void;
   onNote: (n: Note) => void;
   onQuiz: () => void;
+  onListen: () => void;
 }) {
   const st = useStyles(make);
   const c = useC();
@@ -43,7 +45,11 @@ export default function LearnScreen({
       <Text style={st.title}>Learn</Text>
       <Tap onPress={onQuiz} style={{ marginTop: 14 }}>
         <Text style={st.name}>Word quiz</Text>
-        <Muted style={{ marginTop: 2 }}>Test yourself on the meanings, idioms, prepositions and more.</Muted>
+        <Muted style={{ marginTop: 2 }}>Test yourself on meanings, idioms, prepositions, or from Hindi to English.</Muted>
+      </Tap>
+      <Tap onPress={onListen} style={{ marginTop: 10 }}>
+        <Text style={st.name}>Listen</Text>
+        <Muted style={{ marginTop: 2 }}>Hear words with their Hindi and English meanings, one after another.</Muted>
       </Tap>
 
       <Section title="Your words" />
@@ -86,24 +92,37 @@ export default function LearnScreen({
 const DECK = 20;
 
 /** Cards due today first, then new words in list order; when everything has been seen, repeats at random. */
-export function buildDeck(items: Word[], words: Record<string, { b: number; n: number }>): Word[] {
+export function buildDeck(items: Word[], words: Record<string, { b: number; n: number }>, size = DECK): Word[] {
   const today = dayNumber();
   const due = items.filter((w) => words[w.id] && words[w.id].n <= today && words[w.id].b < STEPS.length);
-  const d = shuffle(due).slice(0, DECK);
-  d.push(...items.filter((w) => !words[w.id]).slice(0, DECK - d.length));
-  return d.length ? shuffle(d) : shuffle(items).slice(0, DECK);
+  const d = shuffle(due).slice(0, size);
+  d.push(...items.filter((w) => !words[w.id]).slice(0, size - d.length));
+  return d.length ? shuffle(d) : shuffle(items).slice(0, size);
 }
 
 /** Cards and quiz buttons above a list of words. */
-export function WordActions({ list, onCards, onQuiz }: { list: WordList; onCards: (title: string, deck: Word[]) => void; onQuiz: (l: WordList) => void }) {
+export function WordActions({
+  list,
+  onCards,
+  onQuiz,
+  onListen,
+}: {
+  list: WordList;
+  onCards: (title: string, deck: Word[]) => void;
+  onQuiz: (l: WordList) => void;
+  onListen: (l: WordList) => void;
+}) {
   const { words } = useData();
   const quiz = useMemo(() => canQuiz(list.key) && quizSize(list.items) >= 4, [list]);
   const deck = Math.min(DECK, list.items.length);
   if (!deck) return null;
   return (
-    <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
-      <Button label={`Flashcards (${deck})`} onPress={() => onCards(list.name, buildDeck(list.items, words))} style={{ flex: 1 }} />
-      {quiz ? <Button label="Quiz" kind="secondary" onPress={() => onQuiz(list)} style={{ flex: 1 }} /> : null}
+    <View style={{ marginTop: 14, gap: 10 }}>
+      <Button label={`Flashcards (${deck})`} onPress={() => onCards(list.name, buildDeck(list.items, words))} />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        {quiz ? <Button label="Quiz" kind="secondary" onPress={() => onQuiz(list)} style={{ flex: 1 }} /> : null}
+        <Button label="Listen" kind="secondary" onPress={() => onListen(list)} style={{ flex: 1 }} />
+      </View>
     </View>
   );
 }
@@ -113,12 +132,14 @@ export function WordListScreen({
   onBack,
   onCards,
   onQuiz,
+  onListen,
   onEdit,
 }: {
   list: WordList;
   onBack: () => void;
   onCards: (title: string, deck: Word[]) => void;
   onQuiz: (l: WordList) => void;
+  onListen: (l: WordList) => void;
   /** Opens the form to add a word, or to change one of the user's own words. */
   onEdit: (w?: Word) => void;
 }) {
@@ -133,7 +154,7 @@ export function WordListScreen({
   const own = list.key === 'mine';
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return t ? list.items.filter((w) => w.w.toLowerCase().includes(t) || w.m.toLowerCase().includes(t)) : list.items;
+    return t ? list.items.filter((w) => w.w.toLowerCase().includes(t) || w.m.toLowerCase().includes(t) || w.h?.includes(t)) : list.items;
   }, [q, list]);
 
   return (
@@ -164,7 +185,7 @@ export function WordListScreen({
                   <Stat n={known} label="Known" color={c.good} />
                   <Stat n={due} label="Due today" color={c.primary} />
                 </View>
-                <WordActions list={list} onCards={onCards} onQuiz={onQuiz} />
+                <WordActions list={list} onCards={onCards} onQuiz={onQuiz} onListen={onListen} />
               </Card>
               <TextInput
                 value={q}
@@ -203,10 +224,15 @@ export function WordRow({ word, known, onPress }: { word: Word; known?: boolean;
       <Pressable style={{ flex: 1 }} onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} accessibilityHint={onPress ? 'Change this word' : undefined}>
         <Text style={st.word} selectable={!onPress}>
           {word.w}
+          {word.l ? <Text style={{ fontSize: 13, fontWeight: '500', color: c.muted }}> {word.l}</Text> : null}
           {known ? <Text style={{ color: c.good }}> ✓</Text> : null}
         </Text>
+        {word.h ? (
+          <Text style={[st.meaning, { color: c.primary }]} selectable={!onPress}>
+            {word.h}
+          </Text>
+        ) : null}
         <Text style={st.meaning} selectable={!onPress}>
-          {word.h ? `${word.h}: ` : ''}
           {word.m}
         </Text>
         {word.x ? <Muted style={{ marginTop: 2, fontStyle: 'italic' }}>{word.x}</Muted> : null}

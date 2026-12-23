@@ -31,11 +31,17 @@ export type TestReview = {
   seconds: number;
   minutes: number;
   minus: number;
+  plus?: number;
 };
+
+/** One task of the study plan. `from` is the count when the plan was made, so progress = count now - from. */
+export type PlanTask = { kind: 'revise' | 'topic' | 'rule' | 'words' | 'paper' | 'tier2'; key?: string; target: number; from: number };
+export type DayPlan = { day: number; exam: string; tasks: PlanTask[] };
 
 export type Label = 'imp' | 'doubt' | 'learn';
 
-export type DayRecord = { q: number; c: number };
+/** q = questions answered, c = correct, w = flashcards and quiz words. */
+export type DayRecord = { q: number; c: number; w?: number };
 
 /** A test in progress, saved after every change so it can be resumed. */
 export type LiveTest = {
@@ -43,6 +49,8 @@ export type LiveTest = {
   paper?: string;
   minutes: number;
   minus: number;
+  /** Marks for a correct answer; 2 when missing. */
+  plus?: number;
   items: { id: string; order: number[] }[];
   answers: (number | null)[];
   marked: boolean[];
@@ -61,6 +69,8 @@ export type Settings = {
   remind: number | null;
   /** Go to the next question by itself after a correct answer. */
   autoNext: boolean;
+  /** Put a Tier 2 test in the study plan every week. */
+  tier2: boolean;
 };
 
 export type AppData = {
@@ -76,6 +86,10 @@ export type AppData = {
   mine: Word[];
   /** Best speed round score for each length in seconds. */
   speed: Record<string, number>;
+  /** Listen mode: position reached in each list. */
+  heard: Record<string, number>;
+  /** Today's part of the study plan. */
+  plan: DayPlan | null;
   tests: TestRecord[];
   days: Record<string, DayRecord>;
   /** Flashcards: b = step reached (0 = still learning), n = day number when next due. */
@@ -95,11 +109,13 @@ const DEFAULTS: AppData = {
   stars: [],
   mine: [],
   speed: {},
+  heard: {},
+  plan: null,
   tests: [],
   days: {},
   words: {},
   flags: [],
-  settings: { goal: 50, theme: 'system', font: 1, exam: null, remind: null, autoNext: false },
+  settings: { goal: 50, theme: 'system', font: 1, exam: null, remind: null, autoNext: false, tier2: false },
   live: null,
 };
 
@@ -188,7 +204,7 @@ export function recordAnswers(results: { id: string; correct: boolean }[]) {
   const d = data.days[k] ?? { q: 0, c: 0 };
   commit({
     stats,
-    days: { ...data.days, [k]: { q: d.q + results.length, c: d.c + results.filter((r) => r.correct).length } },
+    days: { ...data.days, [k]: { ...d, q: d.q + results.length, c: d.c + results.filter((r) => r.correct).length } },
   });
 }
 
@@ -277,6 +293,8 @@ export function loadReview(date: number): TestReview | null {
 }
 
 export const saveLive = (live: LiveTest | null) => commit({ live });
+export const saveHeard = (list: string, index: number) => commit({ heard: { ...data.heard, [list]: index } });
+export const savePlan = (plan: DayPlan | null) => commit({ plan });
 export const setSettings = (s: Partial<Settings>) => commit({ settings: { ...data.settings, ...s } });
 
 /** Flashcard result: known moves the card to the next step, otherwise it starts again. */
@@ -284,7 +302,12 @@ export function markWord(id: string, known: boolean) {
   const today = dayNumber();
   const prev = data.words[id];
   const b = known ? Math.min((prev?.b ?? 0) + 1, STEPS.length) : 0;
-  commit({ words: { ...data.words, [id]: { b, n: known ? today + STEPS[b - 1] : today } } });
+  const k = dayKey();
+  const d = data.days[k] ?? { q: 0, c: 0 };
+  commit({
+    words: { ...data.words, [id]: { b, n: known ? today + STEPS[b - 1] : today } },
+    days: { ...data.days, [k]: { ...d, w: (d.w ?? 0) + 1 } },
+  });
 }
 
 export function resetAll() {

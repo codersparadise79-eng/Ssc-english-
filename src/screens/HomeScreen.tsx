@@ -5,8 +5,10 @@ import { Colors, useC, useStyles } from '../theme';
 import { ALL_WORDS } from '../data/words';
 import { DAILY_SIZE, dueQuestions, weakTopics } from '../lib/daily';
 import { dayKey, dayNumber, streak, useData } from '../lib/store';
-import { ALL_QUESTIONS, Topic } from '../data/topics';
-import { daysToExam } from '../lib/progress';
+import { Topic } from '../data/topics';
+import { daysToExam, weakRules } from '../lib/progress';
+import { currentPlan, plansDone } from '../lib/plan';
+import { Rule, fullName } from '../data/rules';
 import { Button, Card, Muted, ProgressBar, Section, SpeakButton, Tap } from '../components/ui';
 import { StarButton } from '../components/tools';
 
@@ -20,6 +22,8 @@ export default function HomeScreen({
   onSaved,
   onSpeed,
   onQuiz,
+  onPlan,
+  onRule,
   onSearch,
   onSettings,
   onTopic,
@@ -31,6 +35,8 @@ export default function HomeScreen({
   onSaved: () => void;
   onSpeed: () => void;
   onQuiz: () => void;
+  onPlan: () => void;
+  onRule: (r: Rule) => void;
   onSearch: () => void;
   onSettings: () => void;
   onTopic: (t: Topic) => void;
@@ -45,8 +51,10 @@ export default function HomeScreen({
   const due = useMemo(() => dueQuestions(data).length, [data]);
   const weak = useMemo(() => weakTopics(data).slice(0, 3), [data]);
   const mistakes = Object.values(data.stats).filter((s) => !s.last).length;
-  const exam = daysToExam(data.settings.exam);
-  const unseen = ALL_QUESTIONS.length - Object.keys(data.stats).length;
+  const plan = currentPlan(data);
+  const days2exam = daysToExam(data.settings.exam);
+  const done = useMemo(() => (plan ? plansDone(data, plan) : 0), [data, plan]);
+  const rules = useMemo(() => weakRules(data.stats).slice(0, 3), [data.stats]);
   const word = DAILY_WORDS.length ? DAILY_WORDS[(dayNumber() * 7919) % DAILY_WORDS.length] : null;
 
   return (
@@ -80,15 +88,23 @@ export default function HomeScreen({
         <Button label={`Daily practice: ${DAILY_SIZE} questions`} onPress={onDaily} style={{ marginTop: 14 }} />
       </Card>
 
-      {exam !== null && exam >= 0 ? (
-        <Tap onPress={onSettings} style={st.exam} label={`${exam} days to your exam`}>
-          <Text style={st.examNum}>{exam}</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={st.cardTitle}>{exam === 0 ? 'Your exam is today. All the best!' : exam === 1 ? 'day to your exam' : 'days to your exam'}</Text>
-            {exam > 0 && unseen > 0 ? <Muted>{Math.ceil(unseen / exam)} new questions a day would finish them all.</Muted> : null}
+      {plan && days2exam !== null ? (
+        <Tap onPress={onPlan} style={{ marginTop: 12 }} label={`Study plan, ${done} of ${plan.tasks.length} done today, ${days2exam} days to your exam`}>
+          <View style={st.planRow}>
+            <Text style={[st.cardTitle, { flex: 1 }]}>{done === plan.tasks.length ? "Today's plan is done" : "Today's plan"}</Text>
+            <Text style={st.planDays}>{days2exam === 0 ? 'Exam today. All the best!' : days2exam === 1 ? 'Exam tomorrow' : `${days2exam} days to exam`}</Text>
           </View>
+          <ProgressBar value={plan.tasks.length ? done / plan.tasks.length : 1} color={done === plan.tasks.length ? c.good : c.primary} />
+          <Muted style={{ marginTop: 7 }}>
+            {done} of {plan.tasks.length} tasks done
+          </Muted>
         </Tap>
-      ) : null}
+      ) : (
+        <Tap onPress={onPlan} style={{ marginTop: 12 }}>
+          <Text style={st.cardTitle}>Make a study plan</Text>
+          <Muted style={{ marginTop: 2 }}>Enter your exam date to get a list of topics, papers and words for each day.</Muted>
+        </Tap>
+      )}
 
       {data.live ? (
         <Tap onPress={onResume} style={{ marginTop: 12 }}>
@@ -133,6 +149,7 @@ export default function HomeScreen({
               <SpeakButton text={word.word.w} />
               <StarButton id={word.word.id} />
             </View>
+            {word.word.h ? <Text style={[st.meaning, { color: c.primary }]}>{word.word.h}</Text> : null}
             <Text style={st.meaning}>{word.word.m}</Text>
             {word.word.x ? <Muted style={{ marginTop: 6 }}>{word.word.x}</Muted> : null}
             <Muted style={{ marginTop: 8, fontSize: 12.5 }}>{word.list.name}</Muted>
@@ -140,15 +157,16 @@ export default function HomeScreen({
         </>
       ) : null}
 
-      {weak.length ? (
+      {weak.length || rules.length ? (
         <>
           <Section title="Work on these" />
-          {weak.map((w) => (
-            <Tap key={w.topic.key} onPress={() => onTopic(w.topic)} style={st.weak}>
-              <Text style={[st.cardTitle, { flex: 1 }]}>{w.topic.name}</Text>
-              <Text style={{ color: w.acc < 0.5 ? c.bad : w.acc < 0.75 ? c.warn : c.good, fontWeight: '800', fontSize: 15 }}>
-                {Math.round(w.acc * 100)}%
-              </Text>
+          {[
+            ...weak.map((w) => ({ key: w.topic.key as string, name: w.topic.name, acc: w.acc, open: () => onTopic(w.topic) })),
+            ...rules.map((r) => ({ key: `rule-${r.rule.key}`, name: `Rule: ${fullName(r.rule)}`, acc: r.right / r.total, open: () => onRule(r.rule) })),
+          ].map((w) => (
+            <Tap key={w.key} onPress={w.open} style={st.weak}>
+              <Text style={[st.cardTitle, { flex: 1 }]}>{w.name}</Text>
+              <Text style={{ color: w.acc < 0.5 ? c.bad : w.acc < 0.75 ? c.warn : c.good, fontWeight: '800', fontSize: 15 }}>{Math.round(w.acc * 100)}%</Text>
             </Tap>
           ))}
         </>
@@ -167,8 +185,8 @@ const make = (c: Colors) =>
     streak: { fontSize: 14, fontWeight: '700', color: c.muted, marginBottom: 4 },
     tile: { flex: 1, paddingVertical: 14, paddingHorizontal: 6, alignItems: 'center' },
     quick: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, paddingHorizontal: 8 },
-    exam: { marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12 },
-    examNum: { fontSize: 28, fontWeight: '800', color: c.primary },
+    planRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+    planDays: { fontSize: 14, fontWeight: '700', color: c.primary },
     tileNum: { fontSize: 22, fontWeight: '800' },
     tileLabel: { fontSize: 13, color: c.muted, marginTop: 2 },
     cardTitle: { fontSize: 15.5, fontWeight: '700', color: c.text },

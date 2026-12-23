@@ -83,5 +83,21 @@ export function itemsFromIds(ids: string[]): SessionItem[] {
   return ids.map((id) => QUESTION_BY_ID[id]).filter(Boolean).map((q) => withOrder(q, q.o.map((_, i) => i)));
 }
 
+/**
+ * A Tier 2 test: 45 medium and hard questions with two passages and one cloze test.
+ * SSC does not publish how many questions come from each topic, so the mix is this app's own.
+ */
+export function buildTier2(pool: Question[], count: number): SessionItem[] {
+  const groups = new Map<string, Question[]>();
+  for (const q of pool) if (q.g) groups.set(q.g, [...(groups.get(q.g) ?? []), q]);
+  const pick = (topic: string, sets: number) =>
+    shuffle([...groups.values()].filter((g) => g[0].topic === topic && g.length >= 4 && g.some((q) => q.d > 1)))
+      .slice(0, sets)
+      .flatMap((g) => g.slice(0, 5));
+  const reading = [...pick('cloze', 1), ...pick('passage', 2)];
+  const single = pool.filter((q) => !q.g && q.d > 1);
+  return [...buildMixed(single, count - reading.length), ...reading.map(prepare)];
+}
+
 /** Time for a test of any length at the exam's pace: 25 questions in 15 minutes. */
 export const paceMinutes = (count: number) => Math.max(1, Math.ceil(count * 0.6));

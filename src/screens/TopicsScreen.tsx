@@ -25,7 +25,7 @@ export function topicStats(topic: Topic, stats: Record<string, QStat>) {
 export const PYQ_COUNT: Record<string, number> = {};
 for (const q of ALL_QUESTIONS) if (q.kind === 'pyq') PYQ_COUNT[q.topic] = (PYQ_COUNT[q.topic] ?? 0) + 1;
 
-export default function TopicsScreen({ onTopic }: { onTopic: (t: Topic) => void }) {
+export default function TopicsScreen({ onTopic, onRules }: { onTopic: (t: Topic) => void; onRules: () => void }) {
   const c = useC();
   const st = useStyles(make);
   const data = useData();
@@ -38,6 +38,10 @@ export default function TopicsScreen({ onTopic }: { onTopic: (t: Topic) => void 
       <Muted>
         {ALL_QUESTIONS.length.toLocaleString('en-IN')} questions, {pyq.toLocaleString('en-IN')} from SSC exams
       </Muted>
+      <Tap onPress={onRules} style={{ marginTop: 14 }}>
+        <Text style={st.cardTitle}>Practice by grammar rule</Text>
+        <Muted style={{ marginTop: 2 }}>Find the rules you keep missing, such as articles or tenses, and practise only those.</Muted>
+      </Tap>
       {GROUPS.map((g) => (
         <View key={g}>
           <Section title={g} />
@@ -70,6 +74,7 @@ export default function TopicsScreen({ onTopic }: { onTopic: (t: Topic) => void 
 
 const make = (c: Colors) =>
   StyleSheet.create({
+    cardTitle: { fontSize: 16, fontWeight: '700', color: c.text },
     title: { fontSize: 26, fontWeight: '800', color: c.text, marginTop: 8 },
     topic: { marginBottom: 10, paddingVertical: 14 },
     head: { flexDirection: 'row', marginBottom: 10, alignItems: 'flex-start' },

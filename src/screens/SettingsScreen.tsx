@@ -1,40 +1,17 @@
-import React, { useState } from 'react';
-import { Alert, Linking, ScrollView, Text, TextInput, View } from 'react-native';
+import React from 'react';
+import { Alert, Linking, ScrollView, Text, View } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { ThemeMode, useC } from '../theme';
 import { dayKey, exportText, getData, importText, resetAll, setSettings, toggleFlag, useData } from '../lib/store';
 import { setReminder, syncReminder } from '../lib/reminder';
-import { daysToExam, readDate, showDate } from '../lib/progress';
 import { QUESTION_BY_ID, TOPIC_BY_KEY } from '../data/topics';
 import { Button, Card, Chip, Header, Muted, RichText, Section } from '../components/ui';
+import ExamDate from '../components/ExamDate';
 
 export default function SettingsScreen({ onBack }: { onBack: () => void }) {
   const c = useC();
   const { settings, flags } = useData();
-  const [date, setDate] = useState(settings.exam ? showDate(settings.exam) : '');
-  const days = daysToExam(settings.exam);
-
-  const typeDate = (typed: string) => {
-    // Only digits are needed; the slashes are put in automatically
-    const n = typed.replace(/\D/g, '').slice(0, 8);
-    const t = [n.slice(0, 2), n.slice(2, 4), n.slice(4)].filter(Boolean).join('/');
-    setDate(t);
-    if (!t.trim()) setSettings({ exam: null });
-    else {
-      const d = n.length === 8 ? readDate(t) : null;
-      if (d) setSettings({ exam: d });
-    }
-  };
-  const dateNote = !date.trim()
-    ? 'Shows a countdown on the Home page.'
-    : date.length < 10 || !readDate(date)
-      ? 'Type day, month and year, for example 15/09/2027.'
-      : days! < 0
-        ? 'This date is over.'
-        : days === 0
-          ? 'That is today.'
-          : `${days} ${days === 1 ? 'day' : 'days'} to go.`;
 
   const remind = async (hour: number | null) => {
     try {
@@ -109,17 +86,7 @@ export default function SettingsScreen({ onBack }: { onBack: () => void }) {
         </View>
 
         <Section title="Exam date" />
-        <TextInput
-          value={date}
-          onChangeText={typeDate}
-          placeholder="DD/MM/YYYY"
-          placeholderTextColor={c.muted}
-          keyboardType="number-pad"
-          maxLength={10}
-          accessibilityLabel="Exam date"
-          style={{ borderWidth: 1, borderColor: c.border, backgroundColor: c.card, color: c.text, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 11, fontSize: 16 }}
-        />
-        <Muted style={{ marginTop: 6 }}>{dateNote}</Muted>
+        <ExamDate />
 
         <Section title="Practice" />
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>

@@ -1,5 +1,5 @@
-/** w = word or phrase, m = meaning, h = Hindi meaning, x = example. */
-export type Word = { id: string; w: string; m: string; h?: string; x?: string };
+/** w = word or phrase, m = meaning, h = Hindi meaning, x = example, l = language of a foreign phrase. */
+export type Word = { id: string; w: string; m: string; h?: string; x?: string; l?: string };
 export type WordList = { key: string; name: string; desc: string; items: Word[] };
 
 export const WORD_LISTS: WordList[] = require('./v2/words.json');

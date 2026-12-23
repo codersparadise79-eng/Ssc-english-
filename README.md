@@ -10,8 +10,10 @@ A personal Android app for SSC CGL English practice. Works fully offline.
 - **Daily practice:** 20 questions chosen from what is due for revision, your weakest topics and new questions. Daily goal, streak, reminder and exam countdown.
 - **Spaced revision:** a question comes back after 1, 3, 7, 16 and 35 days. A wrong answer starts it again.
 - **Bookmarks:** bookmark any question in practice, tests, results or search. Label it (Important, Doubt, Learn), filter by topic and level, then practise or take a timed test on the bookmarks. Add your own notes to questions.
-- **Tests:** all 53 CGL 2026 Tier 1 papers (25 questions each), mixed mock tests, topic tests and a custom test from all questions, new ones, your mistakes or your bookmarks. +2 / -0.5 marking, timer, resume, crossing out options, time per topic. Finished tests can be opened again.
-- **Learn:** 2,972 words and phrases in 9 lists with flashcards and a quiz, saved words, your own words, and short grammar notes.
+- **Practice by rule:** 1,099 grammar questions sorted by the rule they test, with accuracy per rule and the rule explained.
+- **Study plan:** a daily list of topics, rules, words and papers up to the exam date. Missed days are spread over the days left.
+- **Tests:** all 53 CGL 2026 Tier 1 papers (25 questions each), mixed mock tests, topic tests and a custom test from all questions, new ones, your mistakes or your bookmarks. Tier 2 English tests with 45 questions, 40 minutes, +3 / -1. Timer, resume, crossing out options, time per topic. Finished tests can be opened again.
+- **Learn:** 2,972 words and phrases in 9 lists with Hindi meanings, flashcards, a quiz and a listen mode, saved words, your own words, and short grammar notes.
 - **Speed round:** as many correct answers as possible in 1, 3 or 5 minutes.
 - **Progress:** practice calendar, score trend, accuracy by difficulty and topic, milestones.
 - **Search** across questions and words, share a question, report a wrong question.
@@ -37,7 +39,8 @@ Newer builds install over the old one and keep your progress.
 | `src/data/v2/comprehension.json` | Pinnacle English Comprehension, 2nd edition |
 | `src/data/v2/vocab.json` | Vocab Prodigy: synonyms, practice sets, spelling, one-word substitution |
 | `src/data/v2/perfection.json` | Perfection: only the questions that could be read reliably from the scan |
-| `src/data/v2/words.json` | Vocab Prodigy word lists |
+| `src/data/v2/words.json` | Vocab Prodigy word lists; most Hindi meanings (`h`) were written for this app |
+| `src/data/ruleTags.json` | Grammar rule of each question, tagged for this app |
 
 Printed answers that were wrong were corrected; the explanation says so. In the one-word exam questions from Vocab Prodigy the book gives only the phrase and the exam, so the options were written for this app.
 

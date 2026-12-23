@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Colors, MOCK, useStyles } from '../theme';
+import { Colors, MOCK, TIER2, useStyles } from '../theme';
+import { TIER2_TITLE } from '../lib/plan';
 import { ALL_QUESTIONS, LEVEL_LABEL, Level, PAPERS, Paper, SOURCE_LABEL, SourceFilter, TOPICS, TopicKey, GROUPS } from '../data/topics';
 import { AppData, useData } from '../lib/store';
 import { Button, Card, Chip, Header, Muted, Section, Tap } from '../components/ui';
@@ -12,7 +13,13 @@ type From = 'all' | 'new' | 'mistakes' | 'bookmarks';
 const FROM: Record<From, string> = { all: 'All questions', new: 'Not attempted', mistakes: 'My mistakes', bookmarks: 'Bookmarks' };
 
 type CustomFilter = { topics: TopicKey[]; level: Level; source: SourceFilter; from: From };
-export type CustomTest = CustomFilter & { count: number; minutes: number; minus: number };
+export type CustomTest = CustomFilter & { count: number; minutes: number; plus: number; minus: number };
+
+const MARKS = [
+  { name: 'Tier 1: +2 / −0.5', plus: 2, minus: 0.5 },
+  { name: 'Tier 2: +3 / −1', plus: 3, minus: 1 },
+  { name: 'No negative marking', plus: 2, minus: 0 },
+];
 
 export function customPool(f: CustomFilter, data: AppData) {
   const topics = new Set(f.topics);
@@ -29,12 +36,14 @@ export default function TestsScreen({
   onPaper,
   onMock,
   onCustom,
+  onTier2,
   onResume,
   onDiscard,
 }: {
   onPaper: (p: Paper) => void;
   onMock: (level: Level) => void;
   onCustom: () => void;
+  onTier2: () => void;
   onResume: () => void;
   onDiscard: () => void;
 }) {
@@ -47,6 +56,8 @@ export default function TestsScreen({
     for (const t of data.tests) if (t.paper) m[t.paper] = Math.max(m[t.paper] ?? -99, t.score);
     return m;
   }, [data.tests]);
+
+  const tier2 = data.tests.filter((t) => t.title === TIER2_TITLE).reduce<number | null>((b, t) => (b === null || t.score > b ? t.score : b), null);
 
   const dates = useMemo(() => {
     const m = new Map<string, Paper[]>();
@@ -88,10 +99,19 @@ export default function TestsScreen({
         <Button label="Start mock test" onPress={() => onMock(level)} style={{ marginTop: 14 }} />
       </Card>
 
+      <Section title="Tier 2 English" />
+      <Card>
+        <Muted>
+          {TIER2.questions} medium and hard questions in {TIER2.minutes} minutes, +{TIER2.plus} / −{TIER2.minus}, with two passages and one cloze test.
+          {tier2 !== null ? ` Your best: ${tier2} of ${TIER2.questions * TIER2.plus}.` : ''}
+        </Muted>
+        <Button label="Start Tier 2 test" kind="secondary" onPress={onTier2} style={{ marginTop: 14 }} />
+      </Card>
+
       <Section title="Build your own test" />
       <Tap onPress={onCustom}>
         <Text style={st.cardTitle}>Custom test</Text>
-        <Muted style={{ marginTop: 2 }}>From all questions, your mistakes or your bookmarks. You choose the topics, level, time and negative marking.</Muted>
+        <Muted style={{ marginTop: 2 }}>From all questions, your mistakes or your bookmarks. You choose the topics, level, time and marks.</Muted>
       </Tap>
 
       <Section title="SSC CGL 2026 papers" right={<Muted>{Object.keys(best).length}/{PAPERS.length} done</Muted>} />
@@ -134,7 +154,7 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
   const [source, setSource] = useState<SourceFilter>('all');
   const [count, setCount] = useState(25);
   const [minutes, setMinutes] = useState(15);
-  const [minus, setMinus] = useState(0.5);
+  const [marks, setMarks] = useState(MARKS[0]);
 
   const available = useMemo(
     () => customPool({ topics, level, source, from }, data).length,
@@ -201,10 +221,10 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
             <Chip key={n} label={`${n} min`} on={minutes === n} onPress={() => setMinutes(n)} />
           ))}
         </View>
-        <Section title="Negative marking (out of +2)" />
+        <Section title="Marks" />
         <View style={st.wrap}>
-          {[0, 0.5, 1].map((n) => (
-            <Chip key={n} label={n === 0 ? 'None' : `−${n}`} on={minus === n} onPress={() => setMinus(n)} />
+          {MARKS.map((m) => (
+            <Chip key={m.name} label={m.name} on={marks === m} onPress={() => setMarks(m)} />
           ))}
         </View>
       </ScrollView>
@@ -212,7 +232,7 @@ export function CustomTestScreen({ onBack, onStart }: { onBack: () => void; onSt
         <Button
           label={available === 0 ? 'No questions match' : `Start: ${Math.min(count, available)} questions`}
           disabled={available === 0}
-          onPress={() => onStart({ topics, level, source, from, count, minutes, minus })}
+          onPress={() => onStart({ topics, level, source, from, count, minutes, plus: marks.plus, minus: marks.minus })}
         />
       </View>
     </View>

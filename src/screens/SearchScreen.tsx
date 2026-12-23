@@ -20,7 +20,7 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
   const found = useMemo(() => {
     if (term.length < 2) return { w: [] as Row[], q: [] as Row[] };
     // Matches at the start of the word come first
-    const w = ALL_WORDS.filter(({ word }) => word.w.toLowerCase().includes(term) || word.m.toLowerCase().includes(term))
+    const w = ALL_WORDS.filter(({ word }) => word.w.toLowerCase().includes(term) || word.m.toLowerCase().includes(term) || word.h?.includes(term))
       .sort((a, b) => Number(b.word.w.toLowerCase().startsWith(term)) - Number(a.word.w.toLowerCase().startsWith(term)))
       .map(({ word, list }): Row => ({ kind: 'w', w: word, list: list.name }));
     const q = ALL_QUESTIONS.filter((x) => x.q.toLowerCase().includes(term) || x.o.some((o) => o.toLowerCase().includes(term))).map(
@@ -40,7 +40,7 @@ export default function SearchScreen({ onBack, onQuestion }: { onBack: () => voi
           onChangeText={setText}
           autoFocus
           autoCorrect={false}
-          placeholder="A word, idiom or part of a question"
+          placeholder="English or Hindi word, or part of a question"
           placeholderTextColor={c.muted}
           style={st.input}
         />

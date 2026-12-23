@@ -19,6 +19,7 @@ export default function SavedScreen({
   onQuestion,
   onCards,
   onQuiz,
+  onListen,
 }: {
   onBack: () => void;
   onPractise: (title: string, qs: Question[]) => void;
@@ -26,6 +27,7 @@ export default function SavedScreen({
   onQuestion: (q: Question) => void;
   onCards: (title: string, deck: Word[]) => void;
   onQuiz: (l: WordList) => void;
+  onListen: (l: WordList) => void;
 }) {
   const c = useC();
   const st = useStyles(make);
@@ -150,7 +152,7 @@ export default function SavedScreen({
           ListHeaderComponent={
             <View>
               {Tabs}
-              <WordActions list={words} onCards={onCards} onQuiz={onQuiz} />
+              <WordActions list={words} onCards={onCards} onQuiz={onQuiz} onListen={onListen} />
             </View>
           }
           ListEmptyComponent={empty('Tap the star next to a word in the word lists, flashcards or search to save it here.')}

@@ -12,6 +12,7 @@ const MODES: { key: QuizMode; name: string }[] = [
   { key: 'mixed', name: 'Mixed' },
   { key: 'meaning', name: 'Find the meaning' },
   { key: 'word', name: 'Find the word' },
+  { key: 'hindi', name: 'Hindi to English' },
 ];
 
 /** Choose the lists, then answer. Answers count towards the flashcard steps of each word. */

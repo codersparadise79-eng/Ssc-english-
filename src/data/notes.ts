@@ -110,6 +110,39 @@ export const NOTES: Note[] = [
     ],
   },
   {
+    key: 'adj',
+    title: 'Adjectives and adverbs',
+    topic: 'error_spotting',
+    rules: [
+      { r: 'An adjective describes a noun. An adverb describes a verb, an adjective or another adverb.', x: ['✗ She sings beautiful.', '✓ She sings beautifully.', '✓ an extremely useful book'] },
+      { r: 'After be, become, seem, look, feel, taste, smell, sound: use an adjective.', x: ['✗ The food tastes well.', '✓ The food tastes good.'] },
+      { r: 'Good is an adjective, well is an adverb. Well is an adjective only for health.', x: ['✓ He plays well.', '✓ I am not well today.'] },
+      { r: 'Fast, hard, late, early are both adjectives and adverbs. "Fastly" is not a word.', x: ['✗ He ran fastly.', '✓ He ran fast.'] },
+      { r: 'Hardly means almost not. Lately means recently. They are not the adverbs of hard and late.', x: ['✓ He works hard. (with effort)', '✓ He hardly works. (almost never)'] },
+      { r: 'Friendly, lonely, lovely, cowardly, elderly are adjectives. Say "in a friendly way".', x: ['✗ He spoke friendly.', '✓ He spoke in a friendly way.'] },
+      { r: 'Too much + uncountable noun, much too + adjective.', x: ['✓ too much noise', '✓ much too noisy'] },
+      { r: 'Enough comes after an adjective and before a noun.', x: ['✓ tall enough', '✓ enough money'] },
+      { r: 'Order of adjectives: opinion, size, age, shape, colour, origin, material.', x: ['✓ a beautiful old Indian silver ring'] },
+    ],
+  },
+  {
+    key: 'usage',
+    title: 'Words that are often confused',
+    topic: 'error_spotting',
+    rules: [
+      { r: 'Affect is the verb, effect is the noun.', x: ['✓ Noise affects sleep.', '✓ Noise has an effect on sleep.'] },
+      { r: 'Deny = say that something is not true. Refuse = say no to doing it.', x: ['✓ He denied the charge.', '✓ He refused to come.'] },
+      { r: 'Say something (to a person). Tell a person something.', x: ['✗ He told that he was ill.', '✓ He said that he was ill.', '✓ He told me that he was ill.'] },
+      { r: 'Principal = main, or the head of a college. Principle = a rule.', x: ['✓ the principal reason', '✓ a man of principle'] },
+      { r: 'Access = right to enter or use. Excess = too much.', x: ['✓ access to the files', '✓ excess baggage'] },
+      { r: 'Drown is for living things. Ships and objects sink.', x: ['✓ The sailor drowned.', '✓ The ship sank.'] },
+      { r: 'Make a mistake, an effort, a decision, a suggestion. Do work, homework, business, a favour.', x: ['✓ She made an effort.', '✓ Do me a favour.'] },
+      { r: 'Rob a person or place. Steal a thing.', x: ['✓ They robbed the bank.', '✓ They stole the money.'] },
+      { r: 'Learn the small word in a phrasal verb: cope with (not cope up with), figure out, call off, put off, look into, give up.', x: ['✗ I cannot cope up with the work.', '✓ I cannot cope with the work.'] },
+      { r: 'Learn set phrases whole: by dint of, in accordance with, on behalf of, seldom if ever, take offence at.', x: ['✓ He succeeded by dint of hard work.'] },
+    ],
+  },
+  {
     key: 'voice',
     title: 'Active and passive voice',
     topic: 'voice',
@@ -175,3 +208,5 @@ export const NOTES: Note[] = [
     ],
   },
 ];
+
+export const NOTE_BY_KEY: Record<string, Note> = Object.fromEntries(NOTES.map((n) => [n.key, n]));

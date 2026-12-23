@@ -1,15 +1,17 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, AppState, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Colors, MOCK, ThemeProvider, useC, useStyles } from './src/theme';
-import { ALL_QUESTIONS, Level, Paper, QUESTION_BY_ID, Question, SourceFilter, TOPIC_BY_KEY, Topic, applyFilters, questionsOf } from './src/data/topics';
-import { Word, WordList } from './src/data/words';
+import { Colors, MOCK, TIER2, ThemeProvider, useC, useStyles } from './src/theme';
+import { ALL_QUESTIONS, Level, PAPERS, Paper, QUESTION_BY_ID, Question, SourceFilter, TOPIC_BY_KEY, Topic, applyFilters, questionsOf } from './src/data/topics';
+import { WORD_LISTS, Word, WordList } from './src/data/words';
+import { RULE_BY_KEY, Rule, RuleKey, questionsOfRule } from './src/data/rules';
 import { Note } from './src/data/notes';
-import { SessionItem, buildMixed, buildSession, itemsFromIds, paceMinutes, prepare, withOrder } from './src/lib/session';
+import { SessionItem, buildMixed, buildSession, buildTier2, itemsFromIds, paceMinutes, prepare, withOrder } from './src/lib/session';
 import { buildDaily, dueQuestions } from './src/lib/daily';
-import { TestRecord, addTest, getData, loadReview, recordAnswers, saveLive, useData } from './src/lib/store';
+import { TIER2_TITLE, currentPlan, makePlan, newOf, papersDone } from './src/lib/plan';
+import { PlanTask, TestRecord, addTest, getData, loadReview, recordAnswers, saveLive, savePlan, useData } from './src/lib/store';
 import { syncReminder } from './src/lib/reminder';
 import HomeScreen from './src/screens/HomeScreen';
 import TopicsScreen from './src/screens/TopicsScreen';
@@ -18,7 +20,10 @@ import PracticeScreen from './src/screens/PracticeScreen';
 import TestsScreen, { CustomTest, CustomTestScreen, customPool, paperName } from './src/screens/TestsScreen';
 import TestScreen, { TestConfig, TestOutcome } from './src/screens/TestScreen';
 import ResultScreen, { scoreTest } from './src/screens/ResultScreen';
-import LearnScreen, { CardsScreen, NoteScreen, WordFormScreen, WordListScreen } from './src/screens/LearnScreen';
+import RulesScreen, { RuleScreen } from './src/screens/RulesScreen';
+import PlanScreen from './src/screens/PlanScreen';
+import ListenScreen from './src/screens/ListenScreen';
+import LearnScreen, { buildDeck, CardsScreen, NoteScreen, WordFormScreen, WordListScreen } from './src/screens/LearnScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import SpeedScreen from './src/screens/SpeedScreen';
 import SavedScreen from './src/screens/SavedScreen';
@@ -36,6 +41,10 @@ type Route =
   | { name: 'word'; word?: Word }
   | { name: 'cards'; title: string; deck: Word[] }
   | { name: 'quiz'; list?: WordList }
+  | { name: 'listen'; list?: WordList }
+  | { name: 'rules' }
+  | { name: 'rule'; rule: Rule }
+  | { name: 'plan' }
   | { name: 'speed' }
   | { name: 'saved' }
   | { name: 'note'; note: Note }
@@ -86,6 +95,25 @@ function Main() {
     });
     return () => sub.remove();
   }, [route, tab, pop]);
+
+  // A new plan each day, and whenever the exam date changes
+  const all = useData();
+  const { exam } = all.settings;
+  const planned = currentPlan(all) !== null;
+  useEffect(() => {
+    const refresh = () => {
+      const d = getData();
+      if (!currentPlan(d)) {
+        const plan = makePlan(d);
+        if (plan || d.plan) savePlan(plan);
+      }
+    };
+    refresh();
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active') refresh();
+    });
+    return () => sub.remove();
+  }, [exam, planned]);
 
   const visible = (qs: Question[]) => {
     const flags = new Set(getData().flags);
@@ -148,12 +176,16 @@ function Main() {
       () => startMock(level),
     );
 
+  const startTier2 = () =>
+    openTest({ title: TIER2_TITLE, minutes: TIER2.minutes, plus: TIER2.plus, minus: TIER2.minus, items: buildTier2(visible(ALL_QUESTIONS), TIER2.questions) }, startTier2);
+
   const startCustom = (t: CustomTest) => {
     const pool = customPool(t, getData());
     openTest(
       {
         title: 'Custom test',
         minutes: t.minutes,
+        plus: t.plus,
         minus: t.minus,
         // A small personal set is used as it is; from the whole bank the topics are balanced
         items: t.from === 'all' || t.from === 'new' ? buildMixed(pool, t.count) : buildSession(pool, t.count),
@@ -171,23 +203,24 @@ function Main() {
       return;
     }
     const ids = live.items.map((i) => i.id);
-    const { title, paper, minutes, minus } = live;
+    const { title, paper, minutes, minus, plus } = live;
     openTest(
       {
         title,
         paper,
         minutes,
         minus,
+        plus,
         items: live.items.map((it) => withOrder(QUESTION_BY_ID[it.id], it.order)),
         resume: live,
         same: true,
       },
-      () => retake({ title, paper, minutes, minus }, ids),
+      () => retake({ title, paper, minutes, minus, plus }, ids),
     );
   };
 
   /** Starts a test again with the same questions. */
-  const retake = (t: { title: string; paper?: string; minutes: number; minus: number }, ids: string[]) =>
+  const retake = (t: { title: string; paper?: string; minutes: number; minus: number; plus?: number }, ids: string[]) =>
     openTest({ ...t, items: itemsFromIds(ids), same: true }, () => retake(t, ids));
 
   /** Opens the result of an earlier test. */
@@ -197,7 +230,7 @@ function Main() {
       Alert.alert('Answers not available', 'The answers of this test are not on this phone any more. Only the score was kept.');
       return;
     }
-    const base = { title: t.title ?? 'Mock test', paper: t.paper, minutes: r.minutes, minus: r.minus };
+    const base = { title: t.title ?? 'Mock test', paper: t.paper, minutes: r.minutes, minus: r.minus, plus: r.plus };
     push({
       name: 'result',
       config: { ...base, items: r.items.map((it) => withOrder(QUESTION_BY_ID[it.id], it.order)), same: true },
@@ -207,11 +240,11 @@ function Main() {
   };
 
   const finish = (config: TestConfig, again: () => void, outcome: TestOutcome) => {
-    const { items, minus, minutes } = config;
+    const { items, minus, plus, minutes } = config;
     const { answers, seconds, times } = outcome;
     addTest(
-      { date: Date.now(), ...scoreTest(items, answers, minus), seconds, title: config.title, paper: config.paper },
-      { items: items.map((it) => ({ id: it.question.id, order: it.order })), answers, times, seconds, minutes, minus },
+      { date: Date.now(), ...scoreTest(items, answers, minus, plus), seconds, title: config.title, paper: config.paper },
+      { items: items.map((it) => ({ id: it.question.id, order: it.order })), answers, times, seconds, minutes, minus, plus },
     );
     recordAnswers(
       items.flatMap((it, i) => (answers[i] === null ? [] : [{ id: it.question.id, correct: answers[i] === it.correct }])),
@@ -223,6 +256,43 @@ function Main() {
   const openQuestion = (q: Question) => practise(TOPIC_BY_KEY[q.topic].name, [prepare(q)], false);
   const openCards = (title: string, deck: Word[]) => push({ name: 'cards', title, deck });
   const openQuiz = (list?: WordList) => push({ name: 'quiz', list });
+  const openListen = (list?: WordList) => push({ name: 'listen', list });
+  const openNote = (note: Note) => push({ name: 'note', note });
+  const openRule = (rule: Rule) => push({ name: 'rule', rule });
+  const practisePool = (title: string, qs: Question[]) => practise(title, buildSession(visible(qs)));
+
+  /** Starts a task of the study plan with what is left of it. */
+  const startTask = (t: PlanTask, left: number) => {
+    const d = getData();
+    switch (t.kind) {
+      case 'revise':
+        return practise('Revision', buildSession(dueQuestions(d), left));
+      case 'topic': {
+        const topic = TOPIC_BY_KEY[t.key as Topic['key']];
+        return practise(topic.name, buildSession(newOf(d, topic.key), left), false);
+      }
+      case 'rule': {
+        const rule = RULE_BY_KEY[t.key as RuleKey];
+        // Wrong and new questions first
+        const qs = visible(questionsOfRule(rule.key));
+        const first = qs.filter((q) => !d.stats[q.id]?.last);
+        return practise(rule.name, buildSession(first.length >= left ? first : qs, left));
+      }
+      case 'words': {
+        const list = WORD_LISTS.find((l) => l.key === t.key);
+        if (list) openCards(list.name, buildDeck(list.items, d.words, left));
+        return;
+      }
+      case 'paper': {
+        const done = papersDone(d);
+        const next = PAPERS.find((p) => !done.has(p.key));
+        if (next) startPaper(next);
+        return;
+      }
+      case 'tier2':
+        return startTier2();
+    }
+  };
 
   const renderRoute = (r: Route) => {
     switch (r.name) {
@@ -249,6 +319,8 @@ function Main() {
             title={r.config.title}
             items={r.config.items}
             minus={r.config.minus}
+            plus={r.config.plus}
+            onRule={openRule}
             {...r.outcome}
             onHome={pop}
             onRetry={r.again}
@@ -257,13 +329,21 @@ function Main() {
           />
         );
       case 'words':
-        return <WordListScreen list={r.list} onBack={pop} onCards={openCards} onQuiz={openQuiz} onEdit={(word) => push({ name: 'word', word })} />;
+        return <WordListScreen list={r.list} onBack={pop} onCards={openCards} onQuiz={openQuiz} onListen={openListen} onEdit={(word) => push({ name: 'word', word })} />;
       case 'word':
         return <WordFormScreen word={r.word} onBack={pop} />;
       case 'cards':
         return <CardsScreen title={r.title} deck={r.deck} onExit={pop} />;
       case 'quiz':
         return <QuizScreen list={r.list} onBack={pop} />;
+      case 'listen':
+        return <ListenScreen list={r.list} onBack={pop} />;
+      case 'rules':
+        return <RulesScreen onBack={pop} onRule={openRule} />;
+      case 'rule':
+        return <RuleScreen rule={r.rule} onBack={pop} onPractise={practisePool} onTest={startPoolTest} onNote={openNote} />;
+      case 'plan':
+        return <PlanScreen onBack={pop} onTask={startTask} />;
       case 'speed':
         return <SpeedScreen onBack={pop} onReview={(wrong) => practise('Speed round', wrong.map((it) => prepare(it.question)))} />;
       case 'saved':
@@ -275,6 +355,7 @@ function Main() {
             onQuestion={openQuestion}
             onCards={openCards}
             onQuiz={openQuiz}
+            onListen={openListen}
           />
         );
       case 'note': {
@@ -299,6 +380,8 @@ function Main() {
             onSaved={() => push({ name: 'saved' })}
             onSpeed={() => push({ name: 'speed' })}
             onQuiz={() => openQuiz()}
+            onPlan={() => push({ name: 'plan' })}
+            onRule={openRule}
             onSearch={() => push({ name: 'search' })}
             onSettings={() => push({ name: 'settings' })}
             onTopic={openTopic}
@@ -306,13 +389,14 @@ function Main() {
           />
         );
       case 'Practice':
-        return <TopicsScreen onTopic={openTopic} />;
+        return <TopicsScreen onTopic={openTopic} onRules={() => push({ name: 'rules' })} />;
       case 'Tests':
         return (
           <TestsScreen
             onPaper={startPaper}
             onMock={startMock}
             onCustom={() => push({ name: 'custom' })}
+            onTier2={startTier2}
             onResume={resume}
             onDiscard={() =>
               Alert.alert('Discard this test?', 'Your answers in it will be lost.', [
@@ -323,7 +407,7 @@ function Main() {
           />
         );
       case 'Learn':
-        return <LearnScreen onList={(list) => push({ name: 'words', list })} onNote={(note) => push({ name: 'note', note })} onQuiz={() => openQuiz()} />;
+        return <LearnScreen onList={(list) => push({ name: 'words', list })} onNote={openNote} onQuiz={() => openQuiz()} onListen={() => openListen()} />;
       case 'Progress':
         return <ProgressScreen onTopic={openTopic} onTest={openResult} />;
     }

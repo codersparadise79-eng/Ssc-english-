@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, MOCK, useC, useStyles } from '../theme';
 import { SessionItem } from '../lib/session';
 import { TOPIC_BY_KEY, TopicKey } from '../data/topics';
+import { Rule, fullName, ruleOf } from '../data/rules';
 import { removeBookmarks, useData } from '../lib/store';
 import { LabelRow, QuestionTools } from '../components/tools';
 import { Button, Card, Chip, Explanation, Header, Muted, OptionButton, PassageCard, QuestionBlock, Section, Stat } from '../components/ui';
 
-export function scoreTest(items: SessionItem[], answers: (number | null)[], minus: number) {
+export function scoreTest(items: SessionItem[], answers: (number | null)[], minus: number, plus: number = MOCK.plus) {
   let correct = 0;
   let wrong = 0;
   answers.forEach((a, i) => {
@@ -19,8 +20,8 @@ export function scoreTest(items: SessionItem[], answers: (number | null)[], minu
     correct,
     wrong,
     skipped: items.length - correct - wrong,
-    score: correct * MOCK.plus - wrong * minus,
-    max: items.length * MOCK.plus,
+    score: correct * plus - wrong * minus,
+    max: items.length * plus,
   };
 }
 
@@ -35,10 +36,12 @@ export default function ResultScreen({
   seconds,
   times,
   minus,
+  plus,
   onHome,
   onRetry,
   retryLabel,
   fromBookmarks,
+  onRule,
 }: {
   title: string;
   items: SessionItem[];
@@ -46,16 +49,18 @@ export default function ResultScreen({
   seconds: number;
   times: number[];
   minus: number;
+  plus?: number;
   onHome: () => void;
   onRetry: () => void;
   retryLabel: string;
   /** A test made from bookmarks: offers to remove the ones answered correctly. */
   fromBookmarks?: boolean;
+  onRule: (r: Rule) => void;
 }) {
   const c = useC();
   const st = useStyles(make);
   const { bookmarks } = useData();
-  const r = scoreTest(items, answers, minus);
+  const r = scoreTest(items, answers, minus, plus);
   const learnt = !fromBookmarks ? [] : items.filter((it, i) => answers[i] === it.correct && bookmarks.includes(it.question.id)).map((it) => it.question.id);
   const [filter, setFilter] = useState<Filter>(r.wrong ? 'wrong' : r.skipped ? 'skipped' : 'all');
 
@@ -70,6 +75,15 @@ export default function ResultScreen({
     });
     return [...m.entries()].sort((a, b) => a[1].c / a[1].t - b[1].c / b[1].t);
   }, [items, answers, times]);
+
+  const missed = useMemo(() => {
+    const m = new Map<Rule, number>();
+    items.forEach((it, i) => {
+      const rule = answers[i] !== null && answers[i] !== it.correct ? ruleOf(it.question.id) : undefined;
+      if (rule) m.set(rule, (m.get(rule) ?? 0) + 1);
+    });
+    return [...m.entries()].map(([rule, n]) => ({ rule, n })).sort((a, b) => b.n - a.n);
+  }, [items, answers]);
 
   const all = items.map((it, i) => ({ it, i, a: answers[i], s: times[i] ?? 0 }));
   const lists: Record<Filter, typeof all> = {
@@ -126,6 +140,20 @@ export default function ResultScreen({
             </View>
           ))}
         </Card>
+
+        {missed.length ? (
+          <>
+            <Section title="Rules you missed" />
+            <Card style={{ paddingVertical: 8 }}>
+              {missed.map(({ rule, n }) => (
+                <Pressable key={rule.key} onPress={() => onRule(rule)} style={({ pressed }) => [st.topicRow, { minHeight: 44 }, pressed && { opacity: 0.6 }]} accessibilityRole="button">
+                  <Text style={[st.topicName, { color: c.primary, fontWeight: '700' }]}>{fullName(rule)}</Text>
+                  <Muted>{n === 1 ? '1 wrong' : `${n} wrong`}</Muted>
+                </Pressable>
+              ))}
+            </Card>
+          </>
+        ) : null}
 
         <Section title="Review answers" />
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>

@@ -51,8 +51,18 @@ for (const l of read('v2/words.json')) {
     if (wordIds.has(w.id)) problems.push(`words ${w.id}: duplicate id`);
     wordIds.add(w.id);
     if (!w.w?.trim() || !w.m?.trim()) problems.push(`words ${w.id}: missing word or meaning`);
+    if (!/[\u0900-\u097f]/.test(w.h ?? '')) problems.push(`words ${w.id}: missing Hindi meaning`);
   }
 }
+const tagged = new Set();
+for (const [rule, list] of Object.entries(read('ruleTags.json'))) {
+  for (const id of list) {
+    if (!ids.has(id)) problems.push(`rule ${rule}: unknown question ${id}`);
+    if (tagged.has(id)) problems.push(`rule ${rule}: ${id} has two rules`);
+    tagged.add(id);
+  }
+}
+console.log(`Questions with a grammar rule: ${tagged.size}`);
 console.log(`Total: ${total} questions, ${passages.size} passages, ${words} words and phrases`);
 if (problems.length) {
   console.error(problems.slice(0, 60).join('\n'), `\n${problems.length} problems`);

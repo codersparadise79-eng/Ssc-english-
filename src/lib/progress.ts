@@ -1,5 +1,6 @@
 import { ALL_QUESTIONS, PAPERS } from '../data/topics';
-import { AppData, DayRecord, dayNumber } from './store';
+import { RULES, Rule, questionsOfRule } from '../data/rules';
+import { AppData, DayRecord, QStat, dayNumber } from './store';
 
 const parse = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
@@ -35,6 +36,30 @@ export function longestStreak(days: Record<string, DayRecord>): number {
   });
   return best;
 }
+
+export type RuleStat = { rule: Rule; count: number; done: number; right: number; total: number; mistakes: number };
+
+export function ruleStats(stats: Record<string, QStat>): RuleStat[] {
+  return RULES.map((rule) => {
+    const r: RuleStat = { rule, count: 0, done: 0, right: 0, total: 0, mistakes: 0 };
+    for (const q of questionsOfRule(rule.key)) {
+      r.count++;
+      const s = stats[q.id];
+      if (!s) continue;
+      r.done++;
+      r.right += s.c;
+      r.total += s.c + s.w;
+      if (!s.last) r.mistakes++;
+    }
+    return r;
+  });
+}
+
+/** Rules below 75% with at least five answers, weakest first. */
+export const weakRules = (stats: Record<string, QStat>) =>
+  ruleStats(stats)
+    .filter((r) => r.total >= 5 && r.right / r.total < 0.75)
+    .sort((a, b) => a.right / a.total - b.right / b.total);
 
 export type Milestone = { name: string; now: number; goal: number };
 
